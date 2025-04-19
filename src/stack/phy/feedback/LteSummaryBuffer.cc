@@ -11,6 +11,10 @@
 
 #include "stack/phy/feedback/LteSummaryBuffer.h"
 
+namespace simu5g {
+
+using namespace omnetpp;
+
 void LteSummaryBuffer::createSummary(LteFeedback fb) {
     try {
         // RI
@@ -22,43 +26,37 @@ void LteSummaryBuffer::createSummary(LteFeedback fb) {
         }
 
         // CQI
-        if (fb.hasBandCqi()) // Per-band
-        {
+        if (fb.hasBandCqi()) { // Per-band
             std::vector<CqiVector> cqi = fb.getBandCqi();
-            unsigned int n = cqi.size();
-            for (Codeword cw = 0; cw < n; ++cw)
+            for (Codeword cw = 0; cw < cqi.size(); ++cw)
                 for (Band i = 0; i < totBands_; ++i)
                     cumulativeSummary_.setCqi(cqi.at(cw).at(i), cw, i);
-        } else {
-            if (fb.hasWbCqi()) // Wide-band
-            {
+        }
+        else {
+            if (fb.hasWbCqi()) { // Wide-band
                 CqiVector cqi(fb.getWbCqi());
-                unsigned int n = cqi.size();
-                for (Codeword cw = 0; cw < n; ++cw)
+                for (Codeword cw = 0; cw < cqi.size(); ++cw)
                     for (Band i = 0; i < totBands_; ++i)
-                        cumulativeSummary_.setCqi(cqi.at(cw), cw, i); // ripete lo stesso wb cqi su ogni banda della stessa cw
+                        cumulativeSummary_.setCqi(cqi.at(cw), cw, i); // repeats the same wb cqi on each band of the same cw
             }
-            if (fb.hasPreferredCqi()) // Preferred-band
-            {
+            if (fb.hasPreferredCqi()) { // Preferred-band
                 CqiVector cqi(fb.getPreferredCqi());
                 BandSet bands(fb.getPreferredBands());
-                unsigned int n = cqi.size();
-                BandSet::iterator et = bands.end();
-                for (Codeword cw = 0; cw < n; ++cw)
-                    for (BandSet::iterator it = bands.begin(); it != et; ++it)
-                        cumulativeSummary_.setCqi(cqi.at(cw), cw, *it); // mette lo stesso cqi solo sulle bande preferite della stessa cw
+                for (Codeword cw = 0; cw < cqi.size(); ++cw)
+                    for (const auto& band : bands)
+                        cumulativeSummary_.setCqi(cqi.at(cw), cw, band); // puts the same cqi only on the preferred bands of the same cw
             }
         }
 
-        // Per il PMI si comporta in modo analogo
+        // For the PMI it behaves similarly
 
         // PMI
-        if (fb.hasBandPmi()) // Per-band
-        {
+        if (fb.hasBandPmi()) { // Per-band
             PmiVector pmi(fb.getBandPmi());
             for (Band i = 0; i < totBands_; ++i)
                 cumulativeSummary_.setPmi(pmi.at(i), i);
-        } else {
+        }
+        else {
             if (fb.hasWbPmi()) {
                 // Wide-band
                 Pmi pmi(fb.getWbPmi());
@@ -69,15 +67,16 @@ void LteSummaryBuffer::createSummary(LteFeedback fb) {
                 // Preferred-band
                 Pmi pmi(fb.getPreferredPmi());
                 BandSet bands(fb.getPreferredBands());
-                BandSet::iterator et = bands.end();
-                for (BandSet::iterator it = bands.begin(); it != et; ++it)
-                    cumulativeSummary_.setPmi(pmi, *it);
+                for (const auto& band : bands)
+                    cumulativeSummary_.setPmi(pmi, band);
             }
         }
-    } catch (std::exception& e) {
-        throw omnetpp::cRuntimeError("Exception in LteSummaryBuffer::summarize(): %s",
+    }
+    catch (std::exception& e) {
+        throw cRuntimeError("Exception in LteSummaryBuffer::summarize(): %s",
                 e.what());
     }
 }
 
+} //namespace
 

@@ -15,9 +15,11 @@ package simu5g.nodes.mec.MECPlatform.MECServices.RNIService;
 import simu5g.nodes.mec.MECPlatform.MECServices.MECServiceBase.IMECService;
 import inet.applications.contract.IApp;
 
-//# RNI service module
-
-
+//
+// This module implements a subset of the Radio Network Information Service API defined by the ETSI
+// GS MEC 012 specification. It exposes a REST API that allows MEC applications to retrieve
+// layer-2 measurements related to a User Equipment (UE) or base station.
+//
 simple RNIService like IMECService, IApp
 {
     parameters:
@@ -25,35 +27,36 @@ simple RNIService like IMECService, IApp
         int subscriptionQueueSize = default(0);
         string localAddress = default(""); // local address; may be left empty ("")
         int localPort = default(1000);     // localPort number to listen on
-        string dataTransferMode @enum("bytecount","object","bytestream") = default("bytestream"); // bytestream for emulation
-        
+
         double requestServiceTime @unit(s) = default(0.5us);
         double subscriptionServiceTime @unit(s) = default(0.5us);
-        
+
         bool loadGenerator = default(false);
-    	double betaa = default(0);  // used only if loadGenerator is true
-    	int numBGApps = default(0); // used only if loadGenerator is true
-    	
-    	        
+        double betaa = default(0);  // used only if loadGenerator is true
+        int numBGApps = default(0); // used only if loadGenerator is true
+
+
         string serverThreadClass = default("simu5g.nodes.mec.MECPlatform.MECServices.MECServiceBase.SocketManager");
-        
-		string serviceName = default("RNIService");
-       	string serviceVersion = default("v2");
-       	string serviceSerialize = default("JSON");
-       	
-       	string transportId = default("RNIAPI");
-       	string transportName = default("RNIAPI");
-       	string transportType = default("REST_HTTP");
-       	string transportProtocol = default("HTTP");
-    
-    	string catId = default("");
-    	string catName = default("RNI");
-    	string catUri = default("");
-    	string catVersion = default("v2");	
-    	
-    	string scopeOfLocality = default("MEC_HOST");
-    	bool consumedLocalOnly = default(true);        
-        
+
+        string serviceName = default("RNIService");
+        string serviceVersion = default("v2");
+        string serviceSerialize = default("JSON");
+
+        string transportId = default("RNIAPI");
+        string transportName = default("RNIAPI");
+        string transportType = default("REST_HTTP");
+        string transportProtocol = default("HTTP");
+
+        string catId = default("");
+        string catName = default("RNI");
+        string catUri = default("");
+        string catVersion = default("v2");
+
+        string scopeOfLocality = default("MEC_HOST");
+        bool consumedLocalOnly = default(true);
+
+        string binderModule = default("binder");
+
         @display("i=block/app");
         @signal[requestQueueSize];
         @statistic[requestQueueSizeStat](title="Request queue size"; source="requestQueueSize"; record=mean,vector);

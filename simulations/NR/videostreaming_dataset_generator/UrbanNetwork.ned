@@ -1,31 +1,31 @@
-// 
+//
 //                  Simu5G
 //
 // Authors: Giovanni Nardini, Giovanni Stea, Antonio Virdis (University of Pisa)
-// 
+//
 // This file is part of a software released under the license included in file
 // "license.pdf". Please read LICENSE and README files before using it.
-// The above files and the present reference are part of the software itself, 
+// The above files and the present reference are part of the software itself,
 // and cannot be removed from it.
-// 
+//
 
 package simu5g.simulations.NR.videostreaming_dataset_generator;
 
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.networklayer.ipv4.RoutingTableRecorder;
 import inet.node.ethernet.Eth10G;
-import inet.node.inet.Router;
 import simu5g.common.binder.Binder;
 import simu5g.common.carrierAggregation.CarrierAggregation;
-import simu5g.nodes.Upf;
-import simu5g.nodes.NR.gNodeB;
+import simu5g.mobility.trafficLightMobility.TrafficLight;
 import simu5g.nodes.NR.NRUe;
+import simu5g.nodes.NR.gNodeB;
+import simu5g.nodes.Upf;
+import simu5g.nodes.backgroundCell.BackgroundCell;
 import simu5g.nodes.mec.MECHost;
 import simu5g.nodes.mec.MECOrchestrator.MecOrchestrator;
 import simu5g.nodes.mec.UALCMP.UALCMP;
-import simu5g.nodes.backgroundCell.BackgroundCell;
-import simu5g.mobility.trafficLightMobility.TrafficLight;
 import simu5g.world.radio.LteChannelControl;
+
 
 //
 // UrbanNetwork
@@ -39,48 +39,48 @@ network UrbanNetwork
     submodules:
 
         channelControl: LteChannelControl {
-            @display("p=114.647995,32.596;is=s");
+            @display("p=114,32;is=s");
         }
         routingRecorder: RoutingTableRecorder {
-            @display("p=114.647995,82.052;is=s");
+            @display("p=114,82;is=s");
         }
         configurator: Ipv4NetworkConfigurator {
-            @display("p=115.771996,143.872;is=s");
+            @display("p=115,143;is=s");
         }
         binder: Binder {
-            @display("p=115.0551,242.22125;is=s");
+            @display("p=115,242;is=s");
         }
         carrierAggregation: CarrierAggregation {
-            @display("p=114.647995,337.19998;is=s");
+            @display("p=114,337;is=s");
         }
 
         //# traffic lights
         tl1: TrafficLight {
-            @display("p=496.34155,2026.3016");
+            @display("p=500,2026");
         }
         tl2: TrafficLight {
-            @display("p=997.80005,2026.3016");
+            @display("p=1000,2026");
         }
         tl3: TrafficLight {
-            @display("p=1499.2585,2026.3016");
+            @display("p=1500,2026");
         }
         tl4: TrafficLight {
-            @display("p=496.34155,2026.3016");
+            @display("p=500,2026");
         }
         tl5: TrafficLight {
-            @display("p=997.80005,2026.3016");
+            @display("p=1000,2026");
         }
         tl6: TrafficLight {
-            @display("p=1499.2585,2026.3016");
+            @display("p=1500,2026");
         }
 
         //# CN modules
 
         upf: Upf {
-            @display("p=997.80005,1050");
+            @display("p=1000,1050");
         }
         iUpf: Upf {
-            @display("p=997.80005,1200");
+            @display("p=1000,1200");
         }
 
         //# MEC modules
@@ -107,11 +107,11 @@ network UrbanNetwork
         }
 
         bgCell[numBgCells]: BackgroundCell {
-            @display("p=1971.0754,1498.744;is=l");
+            @display("p=1971,1498;is=l");
         }
 
         ue[numUe]: NRUe {
-            @display("p=199.56001,2026.3016");
+            @display("p=200,2026");
         }
 
     connections:

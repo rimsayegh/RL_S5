@@ -18,7 +18,14 @@ import simu5g.corenetwork.gtp.GtpUser;
 import simu5g.corenetwork.trafficFlowFilter.TrafficFlowFilter;
 
 //
-// Implements a simplified EPC PDN Gateway (P-GW)
+// This module implements a simplified model of the EPC PDN Gateway (P-GW) of a 4G LTE network.
+// It serves as the entry point to the core network of an LTE network, thus bridging it to the rest
+// of the Internet. Packets arriving from the Internet are tunneled to the appropriate next hop in
+// the core network (e.g., the ~eNodeB that will transmit the packet to the destination User Equipment
+// through the radio access network) using the GPRS Tunneling Protocol (GTP). Conversely, packets
+// received from the core network are detunneled and sent to the Internet (e.g., towards a remote server).
+// To accomplish this, it utilizes a ~GtpUser module that handles GTP (de)tunneling, along with the
+// ~TrafficFlowFilter module, which classifies incoming packets.
 //
 module PgwStandard extends NetworkLayerNodeBase
 {
@@ -29,8 +36,8 @@ module PgwStandard extends NetworkLayerNodeBase
         @figure[transportLayer](type=rectangle; pos=250,156; size=1000,130; fillColor=#ff0000; lineColor=#808080; cornerRadius=5; fillOpacity=0.1);
         @figure[transportLayer.title](type=text; pos=1245,161; anchor=ne; text="transport layer");
         @figure[submodules];
-            
-        string nodeType = "PGW"; 
+
+        string nodeType = "PGW";
 
         forwarding = default(true);
         multicastForwarding = default(false);
@@ -46,7 +53,7 @@ module PgwStandard extends NetworkLayerNodeBase
         }
         udp: Udp {
             parameters:
-                @display("p=329,206");
+                @display("p=330,206");
         }
         trafficFlowFilter: TrafficFlowFilter {
             parameters:
@@ -59,7 +66,7 @@ module PgwStandard extends NetworkLayerNodeBase
         }
         tn: MessageDispatcher {
             parameters:
-                @display("p=750,296;b=1000,5,,,,1");
+                @display("p=750,300;b=1000,5,,,,1");
         }
         at: MessageDispatcher {
             parameters:
@@ -67,7 +74,7 @@ module PgwStandard extends NetworkLayerNodeBase
         }
 
     connections:
-        
+
         gtp_user.socketOut --> at.in++;
         gtp_user.socketIn <-- at.out++;
 
@@ -75,7 +82,7 @@ module PgwStandard extends NetworkLayerNodeBase
         pppIf.upperLayerIn <-- gtp_user.pppGate;
 
         trafficFlowFilter.gtpUserGateOut --> gtp_user.trafficFlowFilterGate;
-        
+
         // at dispatcher to transport layer connections
         at.out++ --> udp.appIn;
         at.in++ <-- udp.appOut;

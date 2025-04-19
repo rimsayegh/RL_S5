@@ -11,30 +11,32 @@
 
 #include "nodes/mec/MECPlatform/MECServices/LocationService/resources/LocationApiDefs.h"
 
+namespace simu5g {
+
 using namespace omnetpp;
-namespace LocationUtils
+namespace LocationUtils {
+
+inet::Coord getCoordinates(Binder *binder, const MacNodeId id)
 {
-
-
-    inet::Coord getCoordinates(const MacNodeId id)
-    {
-        Binder* binder = getBinder();
-        OmnetId omnetId = binder->getOmnetId(id);
-        if(omnetId == 0)
-            return inet::Coord::NIL; // or throw exception?
-        cModule* module = getSimulation()->getModule(omnetId);
-        inet::IMobility *mobility_ = check_and_cast<inet::IMobility *>(module->getSubmodule("mobility"));
-        return mobility_->getCurrentPosition();
-    }
-
-    inet::Coord getSpeed(const MacNodeId id)
-    {
-        Binder* binder = getBinder();
-        OmnetId omnetId = binder->getOmnetId(id);
-        if(omnetId == 0)
-            return inet::Coord::NIL; // or throw exception?
-        cModule* module = getSimulation()->getModule(omnetId);
-        inet::IMobility *mobility_ = check_and_cast<inet::IMobility *>(module->getSubmodule("mobility"));
-        return mobility_->getCurrentVelocity();
-    }
+    OmnetId omnetId = binder->getOmnetId(id);
+    if (omnetId == 0)
+        return inet::Coord::NIL; // or throw exception?
+    cModule *module = getSimulation()->getModule(omnetId);
+    inet::IMobility *mobility_ = check_and_cast<inet::IMobility *>(module->getSubmodule("mobility"));
+    return mobility_->getCurrentPosition();
 }
+
+inet::Coord getSpeed(Binder *binder, const MacNodeId id)
+{
+    OmnetId omnetId = binder->getOmnetId(id);
+    if (omnetId == 0)
+        return inet::Coord::NIL; // or throw exception?
+    cModule *module = getSimulation()->getModule(omnetId);
+    inet::IMobility *mobility_ = check_and_cast<inet::IMobility *>(module->getSubmodule("mobility"));
+    return mobility_->getCurrentVelocity();
+}
+
+} // namespace LocationUtils
+
+} //namespace
+

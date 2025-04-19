@@ -10,9 +10,11 @@
 //
 
 #ifndef DISTANCEBASEDCONFLICTGRAPH_H
-#define	DISTANCEBASEDCONFLICTGRAPH_H
+#define DISTANCEBASEDCONFLICTGRAPH_H
 
 #include "stack/mac/conflict_graph/ConflictGraph.h"
+
+namespace simu5g {
 
 class DistanceBasedConflictGraph : public ConflictGraph
 {
@@ -22,27 +24,25 @@ class DistanceBasedConflictGraph : public ConflictGraph
     double d2dMultiInterfDbmThreshold_;
 
     // distance-based thresholds
-    double d2dInterferenceRadius_;
-    double d2dMultiTransmissionRadius_;
-    double d2dMultiInterferenceRadius_;
-
-    // reference to the phy layer
-    LtePhyBase* phyEnb_;
+    double d2dInterferenceRadius_ = -1.0;
+    double d2dMultiTransmissionRadius_ = -1.0;
+    double d2dMultiInterferenceRadius_ = -1.0;
 
     // utility function to convert a distance to dBm according to the channel model
     double getDbmFromDistance(double distance);
 
     // overridden functions
-    virtual void findVertices(std::vector<CGVertex>& vertices);
-    virtual void findEdges(const std::vector<CGVertex>& vertices);
+    void findVertices(std::vector<CGVertex>& vertices) override;
+    void findEdges(const std::vector<CGVertex>& vertices) override;
 
-public:
-    DistanceBasedConflictGraph(LteMacEnbD2D* macEnb, bool reuseD2D, bool reuseD2DMulti, double dbmThresh);
-    virtual ~DistanceBasedConflictGraph() { }
+  public:
+    DistanceBasedConflictGraph(Binder *binder, LteMacEnbD2D *macEnb, bool reuseD2D, bool reuseD2DMulti, double dbmThresh);
 
     // set distance thresholds
     void setThresholds(double d2dInterferenceRadius = -1.0, double d2dMultiTransmissionRadius = -1.0, double d2dMultiInterferenceRadius = -1.0);
 };
 
-#endif	/* DISTANCEBASEDCONFLICTGRAPH_H */
+} //namespace
+
+#endif /* DISTANCEBASEDCONFLICTGRAPH_H */
 

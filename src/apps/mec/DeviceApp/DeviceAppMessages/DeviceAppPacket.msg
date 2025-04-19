@@ -19,6 +19,7 @@ import nodes.mec.MECPlatform.MECPackets;
 //}}
 //import lte.nodes.mec.MEPlatform.MECPackets.MECPacket;
 
+namespace simu5g;
 
 class DeviceAppPacket extends MECPacket {
 //    unsigned int sno;
@@ -35,8 +36,11 @@ class DeviceAppStartPacket extends DeviceAppPacket
 	string mecAppName;
 	string mecAppProvider;
 	string appPackageSource;
+    // determines whether the instantiated app should be unique for every UE or shared among them
+    bool shared = false;
+    // if the MEC app is shared, determines which DevAppId should be used
+    int associateDevAppId = -1;
 }
-
 
 class DeviceAppStopPacket extends DeviceAppPacket
 {
@@ -57,7 +61,3 @@ class DeviceAppStopAckPacket extends DeviceAppPacket
     bool result;
     string reason;
 }
-
-
-
-

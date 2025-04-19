@@ -14,18 +14,28 @@ package simu5g.nodes.backgroundCell;
 import inet.mobility.static.StationaryMobility;
 import simu5g.stack.backgroundTrafficGenerator.BackgroundTrafficGenerator;
 
-// 
-// BackgroundCell Module
 //
-// This background cell implements only one carrier.
-// If you want to simulate multiple carriers, deploy multiple background cells in the same position
-// and change carrierFrequency parameter  
+// This module implements a lightweight model for a 4G eNodeB or 5G gNodeB. It is used to generate
+// configurable inter-cell interference in the simulated network. Compared to the ~eNodeB and ~gNodeB
+// modules, this module occupies time-frequency resources in both the uplink and downlink bandwidth
+// without simulating the actual transmission or reception of data packets to or from User Equipments (UEs).
+// Therefore, it is significantly more efficient from a simulation speed perspective.
+// To achieve this, it includes a ~BackgroundTrafficGenerator to customize the level of background
+// traffic to be simulated, a ~BackgroundChannelModel to configure channel parameters, and a
+// ~BackgroundScheduler that manages the allocation of time-frequency resources based on the traffic
+// generator.
+// Note that this module can generate interference on only one Component Carrier, as configured
+// in the ~BackgroundScheduler module. To produce interference across multiple carriers, it is
+// possible to use multiple instances of this module, each configured with the desired carrier frequency.
+//
+// For further details, refer to:
+//     G. Nardini, G. Stea, A. Virdis, "Scalable Real-time Emulation of 5G Networks with Simu5G",
+//     IEEE Access, vol. 9, pp. 148504-148520, 2021
+//
 module BackgroundCell
 {
     parameters:
         @display("i=device/antennatower;bgb=430,163");
-
-        string bgTrafficManagerType = default("BackgroundCellTrafficManager");
 
     submodules:
         // mobility module for the background base station
@@ -41,106 +51,14 @@ module BackgroundCell
         // perform the scheduling for the BackgroundCell
         bgScheduler: BackgroundScheduler {
             @display("p=222,38,row");
+            trafficManagerModule = "^.bgTrafficGenerator.manager";
         }
 
         // traffic generator for the background UEs within the BackgroundCell
         bgTrafficGenerator: BackgroundTrafficGenerator {
             @display("p=347,38,row");
-            bgTrafficManagerType = parent.bgTrafficManagerType;
+            manager.typename = default("BackgroundCellTrafficManager");
         }
 }
 
 
-simple BackgroundScheduler
-{
-    parameters:
-        @display("i=block/control");
-        @class("BackgroundScheduler");
-
-        // transmission power
-        double txPower = default(46);
-
-        // transmission direction
-        string txDirection = default("OMNI");
-
-        // transmission angle
-        double txAngle = default(0);
-
-        // flag to indicate whether this is a NR base station 
-        bool isNr = default(false);
-
-        // operating carrier
-        int numerologyIndex = default(0);
-
-        // operating carrier
-        double carrierFrequency @unit(GHz) = default(2GHz);
-
-        // carrier bandwidth
-        int numBands = default(6);
-        
-        // statistics
-        @signal[bgAvgServedBlocksDl];
-        @statistic[bgAvgServedBlocksDl](title="Average DL served blocks for background cells"; unit=""; source="bgAvgServedBlocksDl"; record=mean, vector);
-        @signal[bgAvgServedBlocksUl];
-        @statistic[bgAvgServedBlocksUl](title="Average UL served blocks for background cells"; unit=""; source="bgAvgServedBlocksUl"; record=mean, vector);
-}
-
-simple BackgroundCellChannelModel
-{
-    parameters:
-        @display("i=block/control");
-        @class("BackgroundCellChannelModel");
-
-        // Enable/disable shadowing        
-        bool shadowing = default(true);
-
-        // Pathloss scenario from ITU -->   
-        string scenario = default("URBAN_MACROCELL");
-
-        // eNodeB height -->
-        double nodeb_height = default(25);
-        // Building height -->
-        double building_height = default(20);
-        // determines if the UE is inside a building
-        bool inside_building = default(false);
-
-        double street_wide = default(20);
-        double ue_height = default(1.5);
-        bool tolerateMaxDistViolation = default(false);
-
-        double correlation_distance = default(50);
-
-        // Antenna Gain of UE -->
-        double antennaGainUe = default(0);
-        // Antenna Gain of eNodeB -->
-        double antennGainEnB = default(18);
-        // Antenna Gain of Micro node -->
-        double antennGainMicro = default(5);
-        // Thermal Noise for 10 MHz of Bandwidth -->
-        double thermalNoise = default(-104.5);
-        // Ue noise figure -->
-        double ue_noise_figure = default(7);
-        // eNodeB noise figure -->
-        double bs_noise_figure = default(5);
-        // Cable Loss -->
-        double cable_loss = default(2);
-
-        // If true enable the possibility to switch dinamically the LOS/NLOS pathloss computation -->
-        bool dynamic_los = default(false);
-        // If dynamic-los is false this parameter, if true, compute LOS pathloss otherwise compute NLOS pathloss -->
-        bool fixed_los = default(false);
-        // Enable/disable fading -->  
-        bool fading = default(true);
-        // Fading type (JAKES or RAYGHLEY) -->  
-        string fading_type = default("JAKES");
-        // If jakes fading this parameter specify the number of path (tap channel) -->  
-        int fading_paths = default(6);
-        double delay_rms = default(363e-9);
-        
-        // if true, enables the inter-cell interference computation for UL and DL connections from background cells -->  
-        bool bgCell_interference = default(true);
-        // if true, enables the inter-cell interference computation for DL connections -->  
-        bool downlink_interference = default(true);
-        // if true, enables the interference computation for UL connections -->
-        bool uplink_interference = default(true);
-}

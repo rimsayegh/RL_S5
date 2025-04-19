@@ -17,6 +17,8 @@
 #include "nodes/backgroundCell/BackgroundCellAmc.h"
 #include "stack/mac/amc/NRMcs.h"
 
+namespace simu5g {
+
 class BackgroundCellAmcNr : public BackgroundCellAmc
 {
   protected:
@@ -33,10 +35,12 @@ class BackgroundCellAmcNr : public BackgroundCellAmc
     unsigned int computeTbsFromNinfo(double nInfo, double coderate);
 
   public:
-    BackgroundCellAmcNr();
-    virtual ~BackgroundCellAmcNr();
+    BackgroundCellAmcNr(Binder *binder);
 
-    virtual unsigned int computeBitsPerRbBackground(Cqi cqi, const Direction dir, double carrierFrequency);
+    unsigned int computeBitsPerRbBackground(Cqi cqi, const Direction dir, double carrierFrequency) override;
 };
 
+} //namespace
+
 #endif
+

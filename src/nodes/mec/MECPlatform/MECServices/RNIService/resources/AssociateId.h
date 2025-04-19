@@ -12,51 +12,49 @@
 #ifndef _ASSOCIATEID_H_
 #define _ASSOCIATEID_H_
 
-
 #include "nodes/mec/MECPlatform/MECServices/Resources/AttributeBase.h"
 
 #include <string>
 #include "nodes/mec/utils/MecCommon.h"
 
+namespace simu5g {
+
 /// <summary>
-/// 
+///
 /// </summary>
-class  AssociateId: public AttributeBase
+class AssociateId : public AttributeBase
 {
-    public:
-        AssociateId();
-        AssociateId(std::string& type,std::string& value);
-        AssociateId(mec::AssociateId& associateId);
+  public:
+    AssociateId();
+    AssociateId(const std::string& type, const std::string& value);
+    AssociateId(mec::AssociateId& associateId);
 
 
-        virtual ~AssociateId();
+    nlohmann::ordered_json toJson() const override;
+    /////////////////////////////////////////////
+    /// AssociateId members
 
-        nlohmann::ordered_json toJson() const override;
-        /////////////////////////////////////////////
-        /// AssociateId members
+    /// <summary>
+    /// Numeric value (0-255) corresponding to the specified type of identifier
+    /// </summary>
 
-        /// <summary>
-        /// Numeric value (0-255) corresponding to specified type of identifier
-        /// </summary>
-        
-        void setAssociateId(const mec::AssociateId& associateId);
-        
+    void setAssociateId(const mec::AssociateId& associateId);
 
-        std::string getType() const;
-        void setType(std::string value);
-            /// <summary>
-        /// Value for the identifier
-        /// </summary>
-        std::string getValue() const;
-        void setValue(std::string value);
-        
-        MacNodeId getNodeId();
+    std::string getType() const;
+    void setType(std::string value);
+    /// <summary>
+    /// Value for the identifier
+    /// </summary>
+    std::string getValue() const;
+    void setValue(std::string value);
 
-    protected:
-        std::string type_;
-
-        std::string value_;
+  protected:
+    std::string type_;
+    std::string value_;
 
 };
 
+} //namespace
+
 #endif /* _ASSOCIATEID_H_ */
+

@@ -19,60 +19,65 @@
 #include <inet/transportlayer/contract/udp/UdpSocket.h>
 #include "apps/voip/VoipPacket_m.h"
 
-class VoIPSender : public omnetpp::cSimpleModule
+namespace simu5g {
+
+using namespace omnetpp;
+
+class VoIPSender : public cSimpleModule
 {
     inet::UdpSocket socket;
 
     //source
-    omnetpp::simtime_t durTalk_;
-    omnetpp::simtime_t durSil_;
+    simtime_t durTalk_;
+    simtime_t durSil_;
     double scaleTalk_;
     double shapeTalk_;
     double scaleSil_;
     double shapeSil_;
     bool isTalk_;
-    omnetpp::cMessage* selfSource_;
+    cMessage *selfSource_ = nullptr;
     //sender
     int iDtalk_;
     int nframes_;
     int iDframe_;
     int nframesTmp_;
     int size_;
-    omnetpp::simtime_t sampling_time;
+    simtime_t sampling_time;
 
     bool silences_;
 
     unsigned int totalSentBytes_;
-    omnetpp::simtime_t warmUpPer_;
+    simtime_t warmUpPer_;
 
-    omnetpp::simsignal_t voIPGeneratedThroughtput_;
+    static simsignal_t voIPGeneratedThroughputSignal_;
     // ----------------------------
 
-    omnetpp::cMessage *selfSender_;
+    cMessage *selfSender_ = nullptr;
 
-    omnetpp::cMessage *initTraffic_;
+    cMessage *initTraffic_ = nullptr;
 
-    omnetpp::simtime_t timestamp_;
+    simtime_t timestamp_;
     int localPort_;
     int destPort_;
     inet::L3Address destAddress_;
 
     void initTraffic();
-    void talkspurt(omnetpp::simtime_t dur);
+    void talkspurt(simtime_t dur);
     void selectPeriodTime();
     void sendVoIPPacket();
 
   public:
-    ~VoIPSender();
-    VoIPSender();
+    ~VoIPSender() override;
 
   protected:
 
-    virtual int numInitStages() const  override { return inet::NUM_INIT_STAGES; }
+    int numInitStages() const override { return inet::NUM_INIT_STAGES; }
     void initialize(int stage) override;
-    void handleMessage(omnetpp::cMessage *msg) override;
+    void handleMessage(cMessage *msg) override;
 
 };
+
+} //namespace
 
 #endif
 

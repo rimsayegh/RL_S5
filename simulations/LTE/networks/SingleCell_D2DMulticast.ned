@@ -1,27 +1,25 @@
-// 
+//
 //                  Simu5G
 //
 // Authors: Giovanni Nardini, Giovanni Stea, Antonio Virdis (University of Pisa)
-// 
+//
 // This file is part of a software released under the license included in file
 // "license.pdf". Please read LICENSE and README files before using it.
-// The above files and the present reference are part of the software itself, 
+// The above files and the present reference are part of the software itself,
 // and cannot be removed from it.
-// 
+//
 package simu5g.simulations.LTE.networks;
 
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.networklayer.ipv4.RoutingTableRecorder;
 import inet.node.ethernet.Eth10G;
-import inet.node.ethernet.Eth10M;
 import inet.node.inet.Router;
 import inet.node.inet.StandardHost;
-import simu5g.world.radio.ChannelControl;
 import simu5g.common.binder.Binder;
 import simu5g.common.carrierAggregation.CarrierAggregation;
+import simu5g.nodes.PgwStandard;
 import simu5g.nodes.Ue;
 import simu5g.nodes.eNodeB;
-import simu5g.nodes.PgwStandard;
 import simu5g.world.radio.LteChannelControl;
 
 
@@ -45,7 +43,7 @@ network SingleCell_D2DMulticast
             @display("p=50,175;is=s");
         }
         carrierAggregation: CarrierAggregation {
-            @display("p=50.993748,258.7;is=s");
+            @display("p=50,258;is=s");
         }
         server: StandardHost {
             @display("p=212,118;is=n;i=device/server");
@@ -54,10 +52,10 @@ network SingleCell_D2DMulticast
             @display("p=321,136;i=device/smallrouter");
         }
         pgw: PgwStandard {
-            @display("p=519,175;is=l");
+            @display("p=520,175;is=l");
         }
         eNB: eNodeB {
-            @display("p=391,259;is=vl");
+            @display("p=391,260;is=vl");
         }
         ueCell[numUeCell]: Ue {
             @display("p=292,367");

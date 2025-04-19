@@ -12,45 +12,51 @@
 #ifndef _L2MEAS_H_
 #define _L2MEAS_H_
 
+#include "common/utils/utils.h"
 #include "common/LteCommon.h"
 #include <vector>
 #include <map>
 #include "nodes/mec/MECPlatform/MECServices/Resources/AttributeBase.h"
 #include "nodes/mec/MECPlatform/MECServices/Resources/TimeStamp.h"
 
+namespace simu5g {
+
+using namespace omnetpp;
+
 class BaseStationStatsCollector;
 class Binder;
 
 /*
-* This class is responsable to retrieve the L2 measures and create the JSON body
-* response. It maintains the list of all the eNB/gNBs associated with the MEC host
-* where the RNIS is running and keeps the pointers to the s.*
-*/
-
+ * This class is responsible for retrieving the L2 measures and creating the JSON body
+ * response. It maintains the list of all the eNB/gNBs associated with the MEC host
+ * where the RNIS is running and keeps the pointers to the s.*
+ */
 
 class L2Meas : public AttributeBase
 {
-	public:
-        L2Meas();
-		L2Meas(std::set<omnetpp::cModule*>& eNodeBs);
-		virtual ~L2Meas();
+  public:
+    L2Meas();
+    L2Meas(std::set<cModule *, simu5g::utils::cModule_LessId>& eNodeBs);
 
-		nlohmann::ordered_json toJson() const override;
+    void setBinder(Binder *binder) { binder_ = binder; }
 
-		void addEnodeB(std::set<omnetpp::cModule*>& eNodeBs);
-		void addEnodeB(omnetpp::cModule* eNodeB);
+    nlohmann::ordered_json toJson() const override;
 
-		nlohmann::ordered_json toJsonCell(std::vector<MacCellId>& cellsID) const;
-		nlohmann::ordered_json toJsonUe(std::vector<inet::Ipv4Address>& uesID) const;
-		nlohmann::ordered_json toJson(std::vector<MacNodeId>& cellsID, std::vector<inet::Ipv4Address>& uesID) const;
-		
+    void addEnodeB(std::set<cModule *, simu5g::utils::cModule_LessId>& eNodeBs);
+    void addEnodeB(cModule *eNodeB);
 
-	protected:
+    nlohmann::ordered_json toJsonCell(std::vector<MacCellId>& cellsID) const;
+    nlohmann::ordered_json toJsonUe(std::vector<inet::Ipv4Address>& uesID) const;
+    nlohmann::ordered_json toJson(std::vector<MacNodeId>& cellsID, std::vector<inet::Ipv4Address>& uesID) const;
 
-		TimeStamp timestamp_;
-		std::map<MacCellId, BaseStationStatsCollector*> eNodeBs_;
-		Binder *binder_;
+  protected:
+
+    TimeStamp timestamp_;
+    std::map<MacCellId, BaseStationStatsCollector *> eNodeBs_;
+    opp_component_ptr<Binder> binder_;
 };
 
+} //namespace
 
 #endif // _L2MEAS_H_
+

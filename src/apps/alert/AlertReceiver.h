@@ -19,25 +19,31 @@
 #include <inet/transportlayer/contract/udp/UdpSocket.h>
 #include "apps/alert/AlertPacket_m.h"
 
-class AlertReceiver : public omnetpp::cSimpleModule
+namespace simu5g {
+
+using namespace omnetpp;
+
+class AlertReceiver : public cSimpleModule
 {
     inet::UdpSocket socket;
 
-    omnetpp::simsignal_t alertDelay_;
-    omnetpp::simsignal_t alertRcvdMsg_;
+    static simsignal_t alertDelaySignal_;
+    static simsignal_t alertRcvdMsgSignal_;
 
-    omnetpp::simtime_t delaySum;
+    simtime_t delaySum;
     long nrReceived;
 
   protected:
 
-    virtual int numInitStages() const override { return inet::NUM_INIT_STAGES; }
+    int numInitStages() const override { return inet::NUM_INIT_STAGES; }
     void initialize(int stage) override;
-    void handleMessage(omnetpp::cMessage *msg) override;
+    void handleMessage(cMessage *msg) override;
 
     // utility: show current statistics above the icon
-    virtual void refreshDisplay() const override;
+    void refreshDisplay() const override;
 };
+
+} //namespace
 
 #endif
 

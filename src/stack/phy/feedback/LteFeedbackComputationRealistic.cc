@@ -15,36 +15,25 @@
 #include "common/blerCurves/PhyPisaData.h"
 #include "common/binder/Binder.h"
 
+namespace simu5g {
+
 using namespace omnetpp;
 
-LteFeedbackComputationRealistic::LteFeedbackComputationRealistic(double targetBler, std::map<MacNodeId, Lambda>* lambda,
-    double lambdaMinTh, double lambdaMaxTh, double lambdaRatioTh, unsigned int numBands)
+LteFeedbackComputationRealistic::LteFeedbackComputationRealistic(Binder *binder, double targetBler, std::map<MacNodeId, Lambda> *lambda,
+        double lambdaMinTh, double lambdaMaxTh, double lambdaRatioTh, unsigned int numBands) : lambda_(lambda), targetBler_(targetBler), numBands_(numBands), lambdaMinTh_(lambdaMinTh), lambdaMaxTh_(lambdaMaxTh), lambdaRatioTh_(lambdaRatioTh), phyPisaData_(&(binder->phyPisaData))
 {
-    targetBler_ = targetBler;
-    lambda_ = lambda;
-    numBands_ = numBands;
-    lambdaMinTh_ = lambdaMinTh;
-    lambdaMaxTh_ = lambdaMaxTh;
-    lambdaRatioTh_ = lambdaRatioTh;
-    phyPisaData_ = &(getBinder()->phyPisaData);
-
     baseMin_.resize(phyPisaData_->nMcs(), 2);
 }
 
-LteFeedbackComputationRealistic::~LteFeedbackComputationRealistic()
-{
-    // TODO Auto-generated destructor stub
-}
 
 void LteFeedbackComputationRealistic::generateBaseFeedback(int numBands, int numPreferredBands, LteFeedback& fb,
-    FeedbackType fbType, int cw, RbAllocationType rbAllocationType, TxMode txmode, std::vector<double> snr)
+        FeedbackType fbType, int cw, RbAllocationType rbAllocationType, TxMode txmode, std::vector<double> snr)
 {
     int layer = 1;
     std::vector<CqiVector> cqiTmp2;
     CqiVector cqiTmp;
-    if (txmode == OL_SPATIAL_MULTIPLEXING)
-    {
-        //if rank is 1 SMUX is not a valid choice as Tx Mode
+    if (txmode == OL_SPATIAL_MULTIPLEXING) {
+        // If rank is 1, SMUX is not a valid choice as Tx Mode
         if (fb.getRankIndicator() < 2)
             return;
         layer = fb.getRankIndicator();
@@ -55,47 +44,38 @@ void LteFeedbackComputationRealistic::generateBaseFeedback(int numBands, int num
     double mean = 0;
     if (fbType == WIDEBAND || rbAllocationType == TYPE2_DISTRIBUTED)
         mean = meanSnr(snr);
-    if (fbType == WIDEBAND)
-    {
+    if (fbType == WIDEBAND) {
         cqiTmp.resize(layer, 0);
         cqi = getCqi(txmode, mean);
-        for (unsigned int i = 0; i < cqiTmp.size(); i++)
-            cqiTmp[i] = cqi;
+        for (unsigned short & i : cqiTmp)
+            i = cqi;
         fb.setWideBandCqi(cqiTmp);
     }
-    else if (fbType == ALLBANDS)
-    {
-        if (rbAllocationType == TYPE2_LOCALIZED)
-        {
+    else if (fbType == ALLBANDS) {
+        if (rbAllocationType == TYPE2_LOCALIZED) {
             cqiTmp2.resize(layer);
-            for (unsigned int i = 0; i < cqiTmp2.size(); i++)
-            {
+            for (unsigned int i = 0; i < cqiTmp2.size(); i++) {
                 cqiTmp2[i].resize(numBands, 0);
-                for (int j = 0; j < numBands; j++)
-                {
+                for (int j = 0; j < numBands; j++) {
                     cqi = getCqi(txmode, snr[j]);
                     cqiTmp2[i][j] = cqi;
                 }
                 fb.setPerBandCqi(cqiTmp2[i], i);
             }
         }
-        else if (rbAllocationType == TYPE2_DISTRIBUTED)
-        {
+        else if (rbAllocationType == TYPE2_DISTRIBUTED) {
             cqi = getCqi(txmode, mean);
             cqiTmp2.resize(layer);
-            for (unsigned int i = 0; i < cqiTmp2.size(); i++)
-            {
+            for (unsigned int i = 0; i < cqiTmp2.size(); i++) {
                 cqiTmp2[i].resize(numBands, 0);
-                for (int j = 0; j < numBands; j++)
-                {
+                for (int j = 0; j < numBands; j++) {
                     cqiTmp2[i][j] = cqi;
                 }
                 fb.setPerBandCqi(cqiTmp2[i], i);
             }
         }
     }
-    else if (fbType == PREFERRED)
-    {
+    else if (fbType == PREFERRED) {
         //TODO
     }
 }
@@ -121,13 +101,11 @@ Cqi LteFeedbackComputationRealistic::getCqi(TxMode txmode, double snr)
     double low = 2;
 
     min = baseMin_;
-    for (int i = 0; i < phyPisaData_->nMcs(); i++)
-    {
+    for (int i = 0; i < phyPisaData_->nMcs(); i++) {
         double tmp = phyPisaData_->getBler(txm, i, newsnr);
         double diff = targetBler_ - tmp;
         min[i] = (diff > 0) ? diff : (diff * -1);
-        if (low >= min[i])
-        {
+        if (low >= min[i]) {
             found = i;
             low = min[i];
         }
@@ -136,47 +114,43 @@ Cqi LteFeedbackComputationRealistic::getCqi(TxMode txmode, double snr)
 }
 
 LteFeedbackDoubleVector LteFeedbackComputationRealistic::computeFeedback(FeedbackType fbType,
-    RbAllocationType rbAllocationType, TxMode currentTxMode,
-    std::map<Remote, int> antennaCws, int numPreferredBands, FeedbackGeneratorType feedbackGeneratortype, int numRus,
-    std::vector<double> snr, MacNodeId id)
+        RbAllocationType rbAllocationType, TxMode currentTxMode,
+        std::map<Remote, int> antennaCws, int numPreferredBands, FeedbackGeneratorType feedbackGeneratortype, int numRus,
+        std::vector<double> snr, MacNodeId id)
 {
-    //add enodeB to the number of antenna
+    // Add enodeB to the number of antennas
     numRus++;
     // New Feedback
     LteFeedbackDoubleVector fbvv;
     fbvv.resize(numRus);
-    //resize all the vectors
+    // Resize all the vectors
     for (int i = 0; i < numRus; i++)
         fbvv[i].resize(DL_NUM_TXMODE);
-    //for each Remote
-    for (int j = 0; j < numRus; j++)
-    {
+    // For each Remote
+    for (int j = 0; j < numRus; j++) {
         LteFeedback fb;
-        //for each txmode we generate a feedback exclude MU_MIMO because it is threated as siso
-        for (int z = 0; z < DL_NUM_TXMODE - 1; z++)
-        {
-            //reset the feedback object
+        // For each txmode we generate a feedback excluding MU_MIMO because it is treated as SISO
+        for (int z = 0; z < DL_NUM_TXMODE - 1; z++) {
+            // Reset the feedback object
             fb.reset();
-            fb.setTxMode((TxMode) z);
+            fb.setTxMode((TxMode)z);
             unsigned int rank = 1;
             if (z == OL_SPATIAL_MULTIPLEXING)
                 rank = computeRank(id);
-            if ((z == OL_SPATIAL_MULTIPLEXING && rank > 1) || z == TRANSMIT_DIVERSITY || z == SINGLE_ANTENNA_PORT0)
-            {
-                //set the rank
+            if ((z == OL_SPATIAL_MULTIPLEXING && rank > 1) || z == TRANSMIT_DIVERSITY || z == SINGLE_ANTENNA_PORT0) {
+                // Set the rank
                 fb.setRankIndicator(rank);
-                //set the remote
-                fb.setAntenna((Remote) j);
-                //set the pmi
-                fb.setWideBandPmi(intuniform(getEnvir()->getRNG(0), 1, pow(rank, (double) 2)));
-                //generate feedback for txmode z
-                generateBaseFeedback(numBands_, numPreferredBands, fb, fbType, antennaCws[(Remote) j], rbAllocationType,
-                    (TxMode) z, snr);
+                // Set the remote
+                fb.setAntenna((Remote)j);
+                // Set the PMI
+                fb.setWideBandPmi(intuniform(getEnvir()->getRNG(0), 1, pow(rank, (double)2)));
+                // Generate feedback for txmode z
+                generateBaseFeedback(numBands_, numPreferredBands, fb, fbType, antennaCws[(Remote)j], rbAllocationType,
+                        (TxMode)z, snr);
             }
-            // add the feedback to the feedback structure
+            // Add the feedback to the feedback structure
             LteFeedback fb2 = fb;
-            if (z == SINGLE_ANTENNA_PORT0)
-            {
+            if (z == SINGLE_ANTENNA_PORT0) {
                 fb2.setTxMode(MULTI_USER);
                 fbvv[j][MULTI_USER] = fb2;
             }
@@ -187,39 +161,36 @@ LteFeedbackDoubleVector LteFeedbackComputationRealistic::computeFeedback(Feedbac
 }
 
 LteFeedbackVector LteFeedbackComputationRealistic::computeFeedback(const Remote remote, FeedbackType fbType,
-    RbAllocationType rbAllocationType, TxMode currentTxMode,
-    int antennaCws, int numPreferredBands, FeedbackGeneratorType feedbackGeneratortype, int numRus,
-    std::vector<double> snr, MacNodeId id)
+        RbAllocationType rbAllocationType, TxMode currentTxMode,
+        int antennaCws, int numPreferredBands, FeedbackGeneratorType feedbackGeneratortype, int numRus,
+        std::vector<double> snr, MacNodeId id)
 {
     // New Feedback
     LteFeedbackVector fbv;
-    //resize
+    // Resize
     fbv.resize(DL_NUM_TXMODE);
     LteFeedback fb;
-    //for each txmode we generate a feedback
-    for (int z = 0; z < DL_NUM_TXMODE; z++)
-    {
+    // For each txmode we generate a feedback
+    for (int z = 0; z < DL_NUM_TXMODE; z++) {
         fb.reset();
-        fb.setTxMode((TxMode) z);
+        fb.setTxMode((TxMode)z);
         unsigned int rank = 1;
         if (z == OL_SPATIAL_MULTIPLEXING)
             rank = computeRank(id);
-        if ((z == OL_SPATIAL_MULTIPLEXING && rank > 1) || z == TRANSMIT_DIVERSITY || z == SINGLE_ANTENNA_PORT0)
-        {
-            //set the rank
+        if ((z == OL_SPATIAL_MULTIPLEXING && rank > 1) || z == TRANSMIT_DIVERSITY || z == SINGLE_ANTENNA_PORT0) {
+            // Set the rank
             fb.setRankIndicator(rank);
-            //set the remote
+            // Set the remote
             fb.setAntenna(remote);
-            //set the pmi
-            fb.setWideBandPmi(intuniform(getEnvir()->getRNG(0), 1, pow(rank, (double) 2)));
-            //generate feedback for txmode z
-            generateBaseFeedback(numBands_, numPreferredBands, fb, fbType, antennaCws, rbAllocationType, (TxMode) z,
-                snr);
+            // Set the PMI
+            fb.setWideBandPmi(intuniform(getEnvir()->getRNG(0), 1, pow(rank, (double)2)));
+            // Generate feedback for txmode z
+            generateBaseFeedback(numBands_, numPreferredBands, fb, fbType, antennaCws, rbAllocationType, (TxMode)z,
+                    snr);
         }
-        // add the feedback to the feedback structure
+        // Add the feedback to the feedback structure
         LteFeedback fb2 = fb;
-        if (z == SINGLE_ANTENNA_PORT0)
-        {
+        if (z == SINGLE_ANTENNA_PORT0) {
             fb2.setTxMode(MULTI_USER);
             fbv[MULTI_USER] = fb2;
         }
@@ -229,34 +200,32 @@ LteFeedbackVector LteFeedbackComputationRealistic::computeFeedback(const Remote 
 }
 
 LteFeedback LteFeedbackComputationRealistic::computeFeedback(const Remote remote, TxMode txmode, FeedbackType fbType,
-    RbAllocationType rbAllocationType,
-    int antennaCws, int numPreferredBands, FeedbackGeneratorType feedbackGeneratortype, int numRus,
-    std::vector<double> snr, MacNodeId id)
+        RbAllocationType rbAllocationType,
+        int antennaCws, int numPreferredBands, FeedbackGeneratorType feedbackGeneratortype, int numRus,
+        std::vector<double> snr, MacNodeId id)
 {
     // New Feedback
     LteFeedback fb;
     unsigned int rank = 1;
-    // set the rank for all the tx mode except for SISO, and Tx div
-    if (txmode == OL_SPATIAL_MULTIPLEXING || txmode == CL_SPATIAL_MULTIPLEXING || txmode == MULTI_USER)
-    {
+    // Set the rank for all the tx mode except for SISO and Tx diversity
+    if (txmode == OL_SPATIAL_MULTIPLEXING || txmode == CL_SPATIAL_MULTIPLEXING || txmode == MULTI_USER) {
         // Compute Rank Index
         rank = computeRank(id);
         if (rank < 2 && (txmode == OL_SPATIAL_MULTIPLEXING || txmode == CL_SPATIAL_MULTIPLEXING))
             return fb;
-        //Set Rank
+        // Set Rank
         fb.setRankIndicator(rank);
     }
     else
         fb.setRankIndicator(rank);
-    //set the remote in feedback object
+    // Set the remote in the feedback object
     fb.setAntenna(remote);
     fb.setTxMode(txmode);
     generateBaseFeedback(numBands_, numPreferredBands, fb, fbType, antennaCws, rbAllocationType, txmode, snr);
-    // set pmi only for cl smux and mumimo
-    if (txmode == CL_SPATIAL_MULTIPLEXING || txmode == MULTI_USER)
-    {
-        //Set PMI
-        fb.setWideBandPmi(intuniform(getEnvir()->getRNG(0), 1, pow(rank, (double) 2)));
+    // Set PMI only for CL SMUX and MUMIMO
+    if (txmode == CL_SPATIAL_MULTIPLEXING || txmode == MULTI_USER) {
+        // Set PMI
+        fb.setWideBandPmi(intuniform(getEnvir()->getRNG(0), 1, pow(rank, (double)2)));
     }
     return fb;
 }
@@ -264,9 +233,11 @@ LteFeedback LteFeedbackComputationRealistic::computeFeedback(const Remote remote
 double LteFeedbackComputationRealistic::meanSnr(std::vector<double> snr)
 {
     double mean = 0;
-    std::vector<double>::iterator it;
-    for (it = snr.begin(); it != snr.end(); ++it)
-        mean += *it;
+    for (const auto& value : snr)
+        mean += value;
     mean /= snr.size();
     return mean;
 }
+
+} //namespace
+

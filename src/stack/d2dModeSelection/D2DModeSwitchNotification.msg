@@ -13,11 +13,12 @@ import common.LteCommonEnum;
 import common.LteCommon;
 import inet.common.packet.chunk.Chunk;
 
-//packet D2DModeSwitchNotification
+namespace simu5g;
+
 class D2DModeSwitchNotification extends inet::FieldsChunk
 {
     chunkLength = inet::B(1); // TODO: size 0
-    unsigned int peerId;
+    MacNodeId peerId;
     bool txSide;
     LteD2DMode oldMode;
     LteD2DMode newMode;

@@ -15,50 +15,44 @@ package simu5g.apps.mec.WarningAlert;
 import inet.applications.contract.IApp;
 
 
- //
- //  This is a UE app that asks to a Device App to instantiate the MECWarningAlertApp.
- //  After a successful response, it asks to the MEC app to be notified when the car
- //  enters a circle zone described by x,y center position and the radius. When a danger
- //  event arrives, the car colors becomes red.
- //
- //  The event behavior flow of the app is:
- //  1) send create MEC app to the Device App
- //  2.1) ACK --> send coordinates to MEC app
- //  2.2) NACK --> do nothing
- //  3) wait for danger events
- //  4) send delete MEC app to the Device App
- //
-
-
+//
+// This application is to be instantiated on the UE side. It requires that a ~DeviceApp is
+// also instantiated on the UE. This module requests the ~DeviceApp to instantiate a
+// ~MECWarningAlertApp in the MEC system.
+// Once the peer MEC application is up and running, this module sends a message to the MEC
+// application, requesting that it be notified when the UE running this module enters
+// a circular area defined by its (configurable) center and radius.
+//
 simple UEWarningAlertApp like IApp
 {
-    parameters:       
-         @display("i=block/source");    
-        
+    parameters:
+        @display("i=block/source");
+
+        string mobilityModule;
+
         //connection infos
         int localPort = default(4000);
         int deviceAppPort = default(4000); // ipAddress of the DeviceApp
         string deviceAppAddress; // port of the DeviceApp
-                
-        int packetSize = default(10);
-        
+
+        int packetSize @unit(B) = default(10B);
+
         int tos = default(-1); // if not -1, set the Type Of Service (IPv4) / Traffic Class (IPv6) field of sent packets to this value
-        
+
         //autoscheduling infos
         double period @unit("s") = default(1s);
-        double startTime @unit("s") = default(0s); 
+        double startTime @unit("s") = default(0s);
         double stopTime @unit("s") = default(120s);
-        
+
         string mecAppName = default("MECWarningAlertApp"); // but could be MEWarningAlertApp_rest_External
-        
-        double positionX = default(210);
-        double positionY = default(260);
-        double positionZ = default(0);
-        double radius= default(60);
-        
+
+        double positionX @unit(m) = default(210m);
+        double positionY @unit(m) = default(260m);
+        double positionZ @unit(m) = default(0m);
+        double radius @unit(m) = default(60m);
+
         bool logger = default(false);
-        string interfaceTableModule;
-                    
+
     gates:
         output socketOut;
         input socketIn;

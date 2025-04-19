@@ -18,9 +18,11 @@
 #ifndef _HTTPRESPONSEMESSAGESERIALIZER_H_
 #define _HTTPRESPONSEMESSAGESERIALIZER_H_
 
-#include "inet/common/packet/serializer/FieldsChunkSerializer.h"
+#include <inet/common/packet/serializer/FieldsChunkSerializer.h>
 
-namespace inet {
+namespace simu5g {
+
+using namespace inet;
 
 /**
  * Converts between ApplicationPacket and binary (network byte order) application packet.
@@ -28,14 +30,11 @@ namespace inet {
 class HttpResponseMessageSerializer : public FieldsChunkSerializer
 {
   protected:
-    virtual void serialize(MemoryOutputStream& stream, const Ptr<const Chunk>& chunk) const override;
-    virtual const Ptr<Chunk> deserialize(MemoryInputStream& stream) const override;
-
-  public:
-    HttpResponseMessageSerializer() : FieldsChunkSerializer() {}
+    void serialize(MemoryOutputStream& stream, const Ptr<const Chunk>& chunk) const override;
+    const Ptr<Chunk> deserialize(MemoryInputStream& stream) const override;
 };
 
-} // namespace inet
+} //namespace
 
 #endif
 

@@ -16,6 +16,8 @@
 #include "x2/packet/LteX2MsgSerializer.h"
 #include "common/LteCommon.h"
 
+namespace simu5g {
+
 /**
  * @class X2CompMsg
  *
@@ -33,10 +35,11 @@ class X2CompMsg : public LteX2Message
 
     X2CompMsg& operator=(const X2CompMsg& other);
 
-    virtual X2CompMsg* dup() const;
+    X2CompMsg *dup() const override;
 
-    virtual ~X2CompMsg();
 };
+
+} //namespace
 
 #endif
 

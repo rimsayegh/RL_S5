@@ -20,39 +20,28 @@
 #include "corenetwork/statsCollector/UeStatsCollector.h"
 #include "corenetwork/statsCollector/BaseStationStatsCollector.h"
 
+namespace simu5g {
 
-
-class RNICellInfo : public AttributeBase {
+class RNICellInfo : public AttributeBase
+{
   protected:
-    BaseStationStatsCollector* collector_; // it has the cellCollector and the map <Ipue -> uecollector>
+    opp_component_ptr<BaseStationStatsCollector> collector_; // it has the cellCollector and the map <Ipue -> uecollector>
     Ecgi ecgi_;
 
-  /**
-   * 
-   * or std::map<ipv4, cellUeInfo>
-   * I prefer the pointer to the list of users in the cell to manage better
-//   * new/deleted users without the need of take care of them here
-//   */
-//    UeList* ueList_;
-//    //Ecgi ecgi_;
+    nlohmann::ordered_json toJsonCell() const; // should this be private?
 
-    nlohmann::ordered_json toJsonCell() const; //should be private?
-  /* data */
+  public:
+    RNICellInfo();
+    RNICellInfo(BaseStationStatsCollector *eNodeB);
 
+    UeStatsCollectorMap *getCollectorMap() const;
 
-public:
-  RNICellInfo();
-  RNICellInfo(BaseStationStatsCollector* eNodeB);
-  virtual ~RNICellInfo();
+    Ecgi getEcgi() const;
 
-  UeStatsCollectorMap* getCollectorMap() const;
-  
-  Ecgi getEcgi() const;
-
-  nlohmann::ordered_json toJson() const override;
-//  nlohmann::ordered_json toJson(std::vector<Ipv4>& uesID) const;
-
+    nlohmann::ordered_json toJson() const override;
 };
+
+} //namespace
 
 #endif // _RNICELLINFO_H_
 

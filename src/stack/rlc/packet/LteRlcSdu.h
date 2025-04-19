@@ -15,6 +15,10 @@
 #include "stack/rlc/packet/LteRlcSdu_m.h"
 #include "common/LteControlInfo.h"
 
+namespace simu5g {
+
+using namespace omnetpp;
+
 class LteRlcSdu : public LteRlcSdu_Base
 {
 
@@ -25,21 +29,23 @@ class LteRlcSdu : public LteRlcSdu_Base
         this->lengthMainPacket = other.lengthMainPacket;
 
         // copy the attached control info, if any
-        if (other.getControlInfo() != NULL)
-        {
-            FlowControlInfo* info = omnetpp::check_and_cast<FlowControlInfo*>(other.getControlInfo());
-            FlowControlInfo* info_dup = info->dup();
+        if (other.getControlInfo() != nullptr) {
+            FlowControlInfo *info = check_and_cast<FlowControlInfo *>(other.getControlInfo());
+            FlowControlInfo *info_dup = info->dup();
             this->setControlInfo(info_dup);
         }
     }
 
   public:
-    LteRlcSdu(const char *name=NULL, int kind=0) : LteRlcSdu_Base(name,kind) {}
-    LteRlcSdu(const LteRlcSdu& other) : LteRlcSdu_Base(other) {copy(other);}
-    LteRlcSdu& operator=(const LteRlcSdu& other) {if (this==&other) return *this; LteRlcSdu_Base::operator=(other); copy(other); return *this;}
-    virtual LteRlcSdu *dup() const {return new LteRlcSdu(*this);}
+    LteRlcSdu(const char *name = nullptr, int kind = 0) : LteRlcSdu_Base(name, kind) {}
+    LteRlcSdu(const LteRlcSdu& other) : LteRlcSdu_Base(other) { copy(other); }
+    LteRlcSdu& operator=(const LteRlcSdu& other) { if (this == &other) return *this; LteRlcSdu_Base::operator=(other); copy(other); return *this; }
+    virtual LteRlcSdu *dup() const { return new LteRlcSdu(*this); }
 };
 
 Register_Class(LteRlcSdu);
 
+} //namespace
+
 #endif /* LTERLCSDU_H_ */
+

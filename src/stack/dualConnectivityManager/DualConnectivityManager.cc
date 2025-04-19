@@ -10,20 +10,25 @@
 //
 
 #include "stack/dualConnectivityManager/DualConnectivityManager.h"
-#include "inet/common/ProtocolTag_m.h"
+
+#include <inet/common/ProtocolTag_m.h>
+
+namespace simu5g {
+
+using namespace omnetpp;
 
 Define_Module(DualConnectivityManager);
 
 void DualConnectivityManager::initialize()
 {
-    pdcp_ = check_and_cast<LtePdcpRrcBase*>(getParentModule()->getSubmodule("pdcpRrc"));
+    pdcp_.reference(this, "pdcpRrcModule", true);
 
     // get the node id
-    nodeId_ = getAncestorPar("macCellId");
+    nodeId_ = MacNodeId(inet::getContainingNode(this)->par("macCellId").intValue());
 
     // get reference to the gates
-    x2Manager_[IN_GATE] = gate("x2ManagerIn");
-    x2Manager_[OUT_GATE] = gate("x2ManagerOut");
+    x2ManagerInGate_ = gate("x2ManagerIn");
+    x2ManagerOutGate_ = gate("x2ManagerOut");
 
     // register to the X2 Manager
     auto x2packet = new inet::Packet("X2DualConnectivityDataMsg");
@@ -32,14 +37,12 @@ void DualConnectivityManager::initialize()
     ctrlInfo->setInit(true);
     x2packet->insertAtFront(initMsg);
 
-    send(x2packet, x2Manager_[OUT_GATE]);
+    send(x2packet, x2ManagerOutGate_);
 }
 
 void DualConnectivityManager::handleMessage(cMessage *msg)
 {
-    cGate* incoming = msg->getArrivalGate();
-    if (incoming == x2Manager_[IN_GATE])
-    {
+    if (msg->getArrivalGate() == x2ManagerInGate_) {
         // incoming data from X2 Manager
         EV << "DualConnectivityManager::handleMessage - Received message from X2 manager" << endl;
         handleX2Message(msg);
@@ -48,14 +51,13 @@ void DualConnectivityManager::handleMessage(cMessage *msg)
         delete msg;
 }
 
-void DualConnectivityManager::handleX2Message(cMessage* msg)
+void DualConnectivityManager::handleX2Message(cMessage *msg)
 {
-    inet::Packet* packet = check_and_cast<inet::Packet*>(msg);
+    inet::Packet *packet = check_and_cast<inet::Packet *>(msg);
 
     packet->trim();
     auto x2Msg = packet->peekAtFront<LteX2Message>();
-    if (x2Msg->getType() == X2_DUALCONNECTIVITY_DATA_MSG)
-    {
+    if (x2Msg->getType() == X2_DUALCONNECTIVITY_DATA_MSG) {
         auto dcMsg = packet->removeAtFront<X2DualConnectivityDataMsg>();
 
         // forward packet to the PDCP layer
@@ -70,13 +72,12 @@ void DualConnectivityManager::handleX2Message(cMessage* msg)
         return;
     }
     else
-        throw omnetpp::cRuntimeError("DualConnectivityManager::handleX2Message - Message type not valid. Abort.");
+        throw cRuntimeError("DualConnectivityManager::handleX2Message - Message type not valid. Abort.");
 
     delete packet;
 }
 
-
-void DualConnectivityManager::forwardDataToTargetNode(inet::Packet* pkt, MacNodeId targetNode)
+void DualConnectivityManager::forwardDataToTargetNode(inet::Packet *pkt, MacNodeId targetNode)
 {
     Enter_Method("forwardDataToTargetNode");
     take(pkt);
@@ -91,23 +92,25 @@ void DualConnectivityManager::forwardDataToTargetNode(inet::Packet* pkt, MacNode
     auto dcMsg = inet::makeShared<X2DualConnectivityDataMsg>();
 
     // copy FlowControlInfo Tag to the dcMsg region
-    // this is necessary because otherwise it will be removed (?) during the transmission over the X2
+    // this is necessary because otherwise it will be removed during the transmission over the X2
     auto pktTag = pkt->removeTag<FlowControlInfo>();
     auto dcMsgTag = dcMsg->addTagIfAbsent<FlowControlInfo>();
     *dcMsgTag = *pktTag;
 
     pkt->insertAtFront(dcMsg);
 
-    EV<<NOW<<" DualConnectivityManager::forwardDataToTargetNode - Send packet to node " << targetNode << endl;
+    EV << NOW << " DualConnectivityManager::forwardDataToTargetNode - Send packet to node " << targetNode << endl;
 
     // send to X2 Manager
-    send(pkt,x2Manager_[OUT_GATE]);
+    send(pkt, x2ManagerOutGate_);
 }
 
-void DualConnectivityManager::receiveDataFromSourceNode(inet::Packet* pkt, MacNodeId sourceNode)
+void DualConnectivityManager::receiveDataFromSourceNode(inet::Packet *pkt, MacNodeId sourceNode)
 {
-    EV<<NOW<<" DualConnectivityManager::receiveDataFromSourceNode - Received packet from node " << sourceNode << endl;
+    EV << NOW << " DualConnectivityManager::receiveDataFromSourceNode - Received packet from node " << sourceNode << endl;
     // send data to PDCP
     pdcp_->receiveDataFromSourceNode(pkt, sourceNode);
 }
+
+} //namespace
 

@@ -11,17 +11,21 @@
 package simu5g.stack.ip2nic;
 
 //
-// INetworkLayer2CellularNic performs as a bridge between the network layer and the LTE/NR protocol stack
+// The INetworkLayer2CellularNic module interface serves as an intermediary between the network layer
+// and the cellular (LTE/NR) protocol stack. It facilitates interactions between the cellular stack and the
+// network layer, enabling the transmission of IP packets through the protocol layers of
+// LTE and NR technologies.
 //
-moduleinterface INetworkLayer2CellularNic {
+moduleinterface INetworkLayer2CellularNic
+{
     parameters:
-        string nodeType;    
+        string nodeType;
         string interfaceTableModule;
         string routingTableModule;
         @display("i=block/layer");
     gates:
         // connection to network layer.
-        // These gate names are recognized by the network layer (same as the ones in the INetworkInterface interface) 
+        // These gate names are recognized by the network layer (same as the ones in the INetworkInterface interface)
         input upperLayerIn;
         output upperLayerOut;
 

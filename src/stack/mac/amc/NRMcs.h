@@ -15,24 +15,25 @@
 #include "common/LteCommon.h"
 #include "stack/mac/amc/LteMcs.h"
 
+namespace simu5g {
+
 // This file contains MCS types and constants; MCS and ITBS tables;
 // and functions related to MCS and Tx-Modes.
 
 struct NRMCSelem
 {
     LteMod mod_;       /// modulation (Qm)
-    double coderate_;  /// coderate (R)
+    double coderate_;  /// code rate (R)
 
-    NRMCSelem(LteMod mod = _QPSK, double coderate = 0.0)
+    NRMCSelem(LteMod mod = _QPSK, double coderate = 0.0) : mod_(mod), coderate_(coderate)
     {
-        mod_ = mod;
-        coderate_ = coderate;
     }
+
 };
 
 /**
- * <MCS Index> , <Modulation> , <coderate>
- * This table contains value taken from table 5.1.3.1-1 and 5.1.3.1-2 (TS 38.214)
+ * <MCS Index> , <Modulation> , <code rate>
+ * This table contains values taken from tables 5.1.3.1-1 and 5.1.3.1-2 (TS 38.214)
  */
 class NRMcsTable
 {
@@ -42,17 +43,13 @@ class NRMcsTable
 
     /**
      * <CQI Index [0-15]> , <Modulation> , <Code Rate x 1024>
-     * This table contains value taken from the table 7.2.3-1 (TS 38.214)
+     * This table contains values taken from table 7.2.3-1 (TS 38.214)
      */
-    CQIelem cqiTable[MAXCQI+1];
-
+    CQIelem cqiTable[MAXCQI + 1];
 
     NRMCSelem table[CQI2ITBSSIZE];
 
-    NRMcsTable(bool extended=true);
-    ~NRMcsTable()
-    {
-    }
+    NRMcsTable(bool extended = true);
 
     CQIelem getCqiElem(int i)
     {
@@ -68,12 +65,12 @@ class NRMcsTable
         return table[tbs];
     }
 
-//    /// MCS Table re-scaling function
-//    void rescale(const double scale);
 };
 
 const unsigned int TBSTABLESIZE = 94;
 extern const unsigned int nInfoToTbs[TBSTABLESIZE];
 
+} //namespace
 
 #endif
+

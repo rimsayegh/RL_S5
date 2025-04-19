@@ -9,9 +9,13 @@
 // and cannot be removed from it.
 //
 
-#include "corenetwork/gtp/GtpUserMsg_m.h"
 #include "corenetwork/gtp/GtpUserMsgSerializer.h"
-#include "inet/common/packet/serializer/ChunkSerializerRegistry.h"
+
+#include <inet/common/packet/serializer/ChunkSerializerRegistry.h>
+
+#include "corenetwork/gtp/GtpUserMsg_m.h"
+
+namespace simu5g {
 
 using namespace inet;
 
@@ -43,4 +47,5 @@ const Ptr<Chunk> GtpUserMsgSerializer::deserialize(MemoryInputStream& stream) co
     return gtpUserMsg;
 }
 
+} //namespace
 

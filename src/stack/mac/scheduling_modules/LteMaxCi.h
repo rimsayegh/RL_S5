@@ -14,6 +14,8 @@
 
 #include "stack/mac/scheduler/LteScheduler.h"
 
+namespace simu5g {
+
 class LteMaxCi : public virtual LteScheduler
 {
   protected:
@@ -22,11 +24,15 @@ class LteMaxCi : public virtual LteScheduler
     typedef std::priority_queue<ScoreDesc> ScoreList;
 
   public:
+    LteMaxCi(Binder *binder) : LteScheduler(binder) {}
 
-    virtual void prepareSchedule();
+    void prepareSchedule() override;
 
-    virtual void commitSchedule();
+    void commitSchedule() override;
 
 };
 
+} //namespace
+
 #endif // _LTE_LTEMAXCI_H_
+

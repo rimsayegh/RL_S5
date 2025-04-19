@@ -14,6 +14,8 @@
 
 #include "stack/mac/scheduler/LteSchedulerEnb.h"
 
+namespace simu5g {
+
 /**
  * @class LteSchedulerEnbUl
  *
@@ -31,18 +33,18 @@ class LteSchedulerEnbUl : public LteSchedulerEnb
     //---------------------------------------------
 
     /**
-     * Checks Harq Descriptors and return the first free codeword.
+     * Checks Harq Descriptors and returns the first free codeword.
      *
      * @param id
      * @param cw
      * @return
      */
-    virtual bool checkEligibility(MacNodeId id, Codeword& cw, double carrierFrequency);
+    bool checkEligibility(MacNodeId id, Codeword& cw, double carrierFrequency) override;
 
-    //! Uplink Synchronous H-ARQ process counter - keeps track of currently active process on connected UES.
+    //! Uplink Synchronous H-ARQ process counter - keeps track of currently active process on connected UEs.
     std::map<double, HarqStatus> harqStatus_;
 
-    //! RAC requests flags: signals wheter an UE shall be granted the RAC allocation
+    //! RAC request flags: signals whether a UE shall be granted the RAC allocation
     std::map<double, RacStatus> racStatus_;
 
   public:
@@ -54,28 +56,27 @@ class LteSchedulerEnbUl : public LteSchedulerEnb
      * Updates current schedule list with RAC grant responses.
      * @return TRUE if OFDM space is exhausted.
      */
-    virtual bool racschedule(double carrierFrequency, BandLimitVector* bandLim = NULL);
-    virtual void racscheduleBackground(unsigned int& racAllocatedBlocks, double carrierFrequency, BandLimitVector* bandLim = NULL);
+    bool racschedule(double carrierFrequency, BandLimitVector *bandLim = nullptr) override;
+    virtual void racscheduleBackground(unsigned int& racAllocatedBlocks, double carrierFrequency, BandLimitVector *bandLim = nullptr);
 
     /**
      * Updates current schedule list with HARQ retransmissions.
      * @return TRUE if OFDM space is exhausted.
      */
-    virtual bool rtxschedule(double carrierFrequency, BandLimitVector* bandLim = NULL);
+    bool rtxschedule(double carrierFrequency, BandLimitVector *bandLim = nullptr) override;
 
     /**
      * Schedule retransmissions for background UEs
      * @return TRUE if OFDM space is exhausted.
      */
-    virtual bool rtxscheduleBackground(double carrierFrequency, BandLimitVector* bandLim = NULL);
+    bool rtxscheduleBackground(double carrierFrequency, BandLimitVector *bandLim = nullptr) override;
 
     /**
      * signals RAC request to the scheduler (called by e/gNb)
      */
     virtual void signalRac(MacNodeId nodeId, double carrierFrequency)
     {
-        if (racStatus_.find(carrierFrequency) == racStatus_.end())
-        {
+        if (racStatus_.find(carrierFrequency) == racStatus_.end()) {
             RacStatus newMap;
             racStatus_[carrierFrequency] = newMap;
         }
@@ -94,16 +95,19 @@ class LteSchedulerEnbUl : public LteSchedulerEnb
      * @param acid The ACID
      * @return The allocated bytes. 0 if retransmission was not possible
      */
-    virtual unsigned int schedulePerAcidRtx(MacNodeId nodeId, double carrierFrequency, Codeword cw, unsigned char acid,
-        std::vector<BandLimit>* bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false);
+    unsigned int schedulePerAcidRtx(MacNodeId nodeId, double carrierFrequency, Codeword cw, unsigned char acid,
+            std::vector<BandLimit> *bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false) override;
 
     unsigned int schedulePerAcidRtxD2D(MacNodeId destId, MacNodeId senderId, double carrierFrequency, Codeword cw, unsigned char acid,
-        std::vector<BandLimit>* bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false);
+            std::vector<BandLimit> *bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false);
 
-    virtual unsigned int scheduleBgRtx(MacNodeId bgUeId, double carrierFrequency, Codeword cw, std::vector<BandLimit>* bandLim = nullptr,
-            Remote antenna = MACRO, bool limitBl = false);
+    unsigned int scheduleBgRtx(MacNodeId bgUeId, double carrierFrequency, Codeword cw, std::vector<BandLimit> *bandLim = nullptr,
+            Remote antenna = MACRO, bool limitBl = false) override;
 
     void removePendingRac(MacNodeId nodeId);
 };
 
+} //namespace
+
 #endif // _LTE_LTE_SCHEDULER_ENB_UL_H_
+

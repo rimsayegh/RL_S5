@@ -9,9 +9,10 @@
 // and cannot be removed from it.
 //
 
+namespace simu5g;
 
 message MigrationTimer
-{       
+{
     unsigned int oldAppId;
     unsigned int newAppId;
 }

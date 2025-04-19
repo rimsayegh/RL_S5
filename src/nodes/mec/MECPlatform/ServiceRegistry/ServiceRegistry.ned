@@ -12,36 +12,40 @@
 package simu5g.nodes.mec.MECPlatform.ServiceRegistry;
 import inet.applications.contract.IApp;
 
-// This module aims to provide essential functionalities of the Service Registry entity of 
-// the MEC architecture (ETSI GS MEC 003).
-// Service discovery is available via REST api, according to the ETSI GS MEC 011
-// Each Service Registry maintains the MEC service end point of each MEC service in the
-// MEC system.
-// Mec services register themself with:
-// 	- ServiceName -> IpAddress and port
-
+//
+// This module models the functionalities of the Service Registry entity in
+// the MEC architecture (ETSI GS MEC 003). It exposes a REST API
+// compliant with ETSI GS MEC 011, allowing MEC applications to discover MEC services
+// available in the MEC host. In particular, MEC applications can obtain the IP address
+// and port number for each instantiated MEC service, so that they can start sending
+// requests to it
+//
 simple ServiceRegistry like IApp
 {
-        parameters:
+    parameters:
         @display("i=block/source");
         @class("ServiceRegistry");
-        
+
         string serviceName = default("ServiceRegistry");
         int requestQueueSize = default(0);
         int subscriptionQueueSize = default(0);
         string localAddress = default(""); // local address; may be left empty ("")
         int localPort = default(1000);     // localPort number to listen on
-        string dataTransferMode @enum("bytecount","object","bytestream") = default("bytestream"); // bytestream for emulation
-        
-        double requestServiceTime  @unit(s) = default(15us);
+
+        double requestServiceTime @unit(s) = default(15us);
         double subscriptionServiceTime @unit(s) = default(20us);
-        
+
         string serverThreadClass = default("simu5g.nodes.mec.MECPlatform.MECServices.MECServiceBase.SocketManager");
-        
-        int destPort = default(4000);
+
         int tos = default(-1); // if not -1, set the Type Of Service (IPv4) / Traffic Class (IPv6) field of sent packets to this value
 
-                
+        string binderModule = default("binder");
+
+        @signal[requestQueueSize];
+        @statistic[requestQueueSizeStat](title="Request queue size"; source="requestQueueSize"; record=mean,vector);
+        @signal[responseTime];
+        @statistic[responseTimeStat](title="Response time of foreground requests"; source="responseTime"; record=mean,vector);
+
     gates:
         output socketOut;
         input socketIn;

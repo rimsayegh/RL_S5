@@ -12,35 +12,39 @@
 #ifndef APPS_MEC_MESERVICES_RNISERVICE_RESOURCES_MEASREPUESUBSCRIPTION_H_
 #define APPS_MEC_MESERVICES_RNISERVICE_RESOURCES_MEASREPUESUBSCRIPTION_H_
 
+#include "common/utils/utils.h"
 #include "nodes/mec/MECPlatform/MECServices/Resources/SubscriptionBase.h"
 #include "nodes/mec/MECPlatform/MECServices/RNIService/resources/Ecgi.h"
 #include "nodes/mec/MECPlatform/MECServices/RNIService/resources/AssociateId.h"
 #include "nodes/mec/utils/MecCommon.h"
 
+namespace simu5g {
+
+using namespace omnetpp;
+
 class MeasRepUeSubscription : public SubscriptionBase
 {
 
-    typedef struct
-    {
-        std::string appIstanceId;
-        AssociateId associteId_;
+    struct FilterCriteriaAssocTri {
+        std::string appInstanceId; // Fixed spelling from "appIstanceId" to "appInstanceId"
+        AssociateId associateId_; // Fixed spelling from "associteId_" to "associateId_"
         Ecgi ecgi;
-    }FilterCriteriaAssocTri;
+    };
 
-    public:
-        MeasRepUeSubscription();
-        MeasRepUeSubscription(unsigned int subId, inet::TcpSocket *socket, const std::string& baseResLocation,  std::set<omnetpp::cModule*>& eNodeBs);
-        virtual ~MeasRepUeSubscription();
-        virtual bool fromJson(const nlohmann::ordered_json& json) override;
-        virtual void sendSubscriptionResponse() override;
-        virtual void sendNotification(EventNotification *event) override;
-        virtual EventNotification* handleSubscription() override {return nullptr;};
-    protected:
-        FilterCriteriaAssocTri filterCriteria_;
+  public:
+    MeasRepUeSubscription();
+    MeasRepUeSubscription(unsigned int subId, inet::TcpSocket *socket, const std::string& baseResLocation, std::set<cModule *, simu5g::utils::cModule_LessId>& eNodeBs);
+    bool fromJson(const nlohmann::ordered_json& json) override;
+    void sendSubscriptionResponse() override;
+    void sendNotification(EventNotification *event) override;
+    EventNotification *handleSubscription() override { return nullptr; };
+
+  protected:
+    FilterCriteriaAssocTri filterCriteria_;
 
 };
 
-
-
+} //namespace
 
 #endif /* APPS_MEC_MESERVICES_RNISERVICE_RESOURCES_MEASREPUESUBSCRIPTION_H_ */
+

@@ -9,6 +9,8 @@
 // and cannot be removed from it.
 //
 
+namespace simu5g;
+
 /// Link Directions
 enum Direction
 {
@@ -38,13 +40,6 @@ enum RbAllocationType
 {
     TYPE2_DISTRIBUTED = 0;
     TYPE2_LOCALIZED = 1;
-};
-
-/// Gate Direction
-enum GateDirection
-{
-    IN_GATE = 0;
-    OUT_GATE = 1;
 };
 
 /// Lte Traffic Classes
@@ -140,6 +135,7 @@ enum TxDirectionType
 {
     ANISOTROPIC = 0;
     OMNI = 1;
+    UNKNOWN_TX_DIRECTION = -1;
 };
 
 // Lte feedback type
@@ -270,6 +266,3 @@ enum EnbType
     // micro eNb
     MICRO_ENB = 1;
 };
-
-
-

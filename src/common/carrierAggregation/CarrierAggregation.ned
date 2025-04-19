@@ -11,38 +11,22 @@
 
 package simu5g.common.carrierAggregation;
 
-module CarrierAggregation 
+//
+// This module implements the Carrier Aggregation (CA) functionality used at the
+// Medium Access Control (MAC) layer of e/gNodeBs and UEs. CA allows multiple frequency bands -
+// referred to as Component Carriers (CCs) - to be aggregated in order to increase the overall
+// available bandwidth of the system. Each CC is implemented as a submodule and can be
+// configured independently from each other. e/gNodeB and UE can be configured to use
+// one or more CCs among those configured in this module.
+// There must be one (and only one) instance of this module in the network.
+//
+module CarrierAggregation
 {
-  parameters:
-    @display("i=block/control");
-    int numComponentCarriers = default(1);
- 
-  submodules:
-    componentCarrier[numComponentCarriers] : ComponentCarrier {}
-}
+    parameters:
+        @display("i=block/control");
+        int numComponentCarriers = default(1);
 
-simple ComponentCarrier 
-{
-  parameters:
-    @display("i=block/control");
-    @class("ComponentCarrier");
-    
-    // Carrier Frequency (GHz) -->
-    double carrierFrequency @unit("GHz")= default(2GHz);
-    
-    // number of bands for this channel
-    int numBands = default(6);
-    
-    // numerology index
-    int numerologyIndex = default(0);
-    
-    // TDD slot format index
-    // values in the range [0,61], according to 3GPP TS38.213
-    // THIS IS TO BE DONE 
-//    int tddSlotFormatIndex = default(-1); // -1 stands for FDD
-
-    bool useTdd = default(false);
-    int tddNumSymbolsDl = default(7);
-    int tddNumSymbolsUl = default(7);
+    submodules:
+        componentCarrier[numComponentCarriers]: ComponentCarrier;
 }
 

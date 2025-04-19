@@ -1,13 +1,13 @@
-// 
+//
 //                  Simu5G
 //
 // Authors: Giovanni Nardini, Giovanni Stea, Antonio Virdis (University of Pisa)
-// 
+//
 // This file is part of a software released under the license included in file
 // "license.pdf". Please read LICENSE and README files before using it.
-// The above files and the present reference are part of the software itself, 
+// The above files and the present reference are part of the software itself,
 // and cannot be removed from it.
-// 
+//
 package simu5g.simulations.LTE.networks;
 
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
@@ -17,11 +17,12 @@ import inet.node.inet.Router;
 import inet.node.inet.StandardHost;
 import simu5g.common.binder.Binder;
 import simu5g.common.carrierAggregation.CarrierAggregation;
-import simu5g.nodes.eNodeB;
-import simu5g.nodes.Ue;
 import simu5g.nodes.ExtCell;
 import simu5g.nodes.PgwStandard;
+import simu5g.nodes.Ue;
+import simu5g.nodes.eNodeB;
 import simu5g.world.radio.LteChannelControl;
+
 
 network MultiCell_X2Mesh
 {
@@ -45,7 +46,7 @@ network MultiCell_X2Mesh
             @display("p=50,175;is=s");
         }
         carrierAggregation: CarrierAggregation {
-            @display("p=50.993748,258.7;is=s");
+            @display("p=50,258;is=s");
         }
         server: StandardHost {
             @display("p=173,48;is=n;i=device/server");

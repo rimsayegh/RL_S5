@@ -12,24 +12,30 @@
 #include "common/carrierAggregation/ComponentCarrier.h"
 #include "common/binder/Binder.h"
 
+namespace simu5g {
+
+using namespace omnetpp;
+
 Define_Module(ComponentCarrier);
 
 void ComponentCarrier::initialize()
 {
-    binder_ = getBinder();
+    binder_.reference(this, "binderModule", true);
     numBands_ = par("numBands");
     carrierFrequency_ = par("carrierFrequency");
     numerologyIndex_ = par("numerologyIndex");
     if (numerologyIndex_ > 4)
-        throw omnetpp::cRuntimeError("ComponentCarrier::initialize - numerology index [%d] not valid. It must be in the range between 0-4.", numerologyIndex_);
+        throw cRuntimeError("ComponentCarrier::initialize - numerology index [%d] not valid. It must be in the range between 0-4.", numerologyIndex_);
 
     useTdd_ = par("useTdd").boolValue();
-    if (useTdd_)
-    {
+    if (useTdd_) {
         tddNumSymbolsDl_ = par("tddNumSymbolsDl");
         tddNumSymbolsUl_ = par("tddNumSymbolsUl");
     }
 
-    // register the carrier to the binder
+    // Register the carrier to the binder
     binder_->registerCarrier(carrierFrequency_, numBands_, numerologyIndex_, useTdd_, tddNumSymbolsDl_, tddNumSymbolsUl_);
 }
+
+} //namespace
+

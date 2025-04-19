@@ -15,15 +15,20 @@
 #include "common/LteCommon.h"
 #include "stack/mac/allocator/LteAllocationModule.h"
 
+namespace simu5g {
+
 class LteAllocationModuleFrequencyReuse : public LteAllocationModule
 {
-    public:
+  public:
     /// Default constructor.
-    LteAllocationModuleFrequencyReuse(LteMacEnb *mac, const Direction direction);
-    // Store the Allocation based on passed paremeter
-    virtual void storeAllocation( std::vector<std::vector<AllocatedRbsPerBandMapA> > allocatedRbsPerBand,std::set<Band>* untouchableBands = nullptr);
-    // Get the bands already allocated by RAC and RTX ( Debug purpose)
-    virtual std::set<Band> getAllocatorOccupiedBands();
+    LteAllocationModuleFrequencyReuse(LteMacEnb *mac, Direction direction);
+    // Store the allocation based on the passed parameter
+    void storeAllocation(std::vector<std::vector<AllocatedRbsPerBandMapA>> allocatedRbsPerBand, std::set<Band> *untouchableBands = nullptr) override;
+    // Get the bands already allocated by RAC and RTX (Debug purpose)
+    std::set<Band> getAllocatorOccupiedBands() override;
 };
 
+} //namespace
+
 #endif
+

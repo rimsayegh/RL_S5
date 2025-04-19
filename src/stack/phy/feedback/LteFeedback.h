@@ -19,6 +19,8 @@
 #include "stack/mac/amc/UserTxParams.h"
 #include "stack/phy/feedback/LteSummaryFeedback.h"
 
+namespace simu5g {
+
 class LteFeedback;
 typedef std::vector<LteFeedback> LteFeedbackVector;
 typedef std::vector<LteFeedbackVector> LteFeedbackDoubleVector;
@@ -30,14 +32,14 @@ class LteFeedback
     //! Feedback status type enumerator.
     enum
     {
-        EMPTY = 0x0000,
+        EMPTY           = 0x0000,
         RANK_INDICATION = 0x0001,
-        WB_CQI = 0x0002,
-        WB_PMI = 0x0004,
-        BAND_CQI = 0x0008,
-        BAND_PMI = 0x0010,
-        PREFERRED_CQI = 0x0020,
-        PREFERRED_PMI = 0x0040
+        WB_CQI          = 0x0002,
+        WB_PMI          = 0x0004,
+        BAND_CQI        = 0x0008,
+        BAND_PMI        = 0x0010,
+        PREFERRED_CQI   = 0x0020,
+        PREFERRED_PMI   = 0x0040
     };
 
     //! Rank indicator.
@@ -61,19 +63,18 @@ class LteFeedback
     BandSet preferredBands_;
 
     //! Current status.
-    unsigned int status_;
+    unsigned int status_ = EMPTY;
     //! Current transmission mode.
-    TxMode txMode_;
+    TxMode txMode_ = SINGLE_ANTENNA_PORT0;
 
     //! Periodicity of the feedback message.
-    bool periodicFeedback_;
+    bool periodicFeedback_ = true;
     //! \test DAS SUPPORT - Antenna identifier
-    Remote remoteAntennaId_;
+    Remote remoteAntennaId_ = MACRO;
 
   public:
 
     //! Create an empty feedback message.
-    LteFeedback();
 
     //! Reset this feedback message as empty.
     void reset();
@@ -83,7 +84,8 @@ class LteFeedback
     {
         return !(status_);
     }
-    //! Return true if is periodic.
+
+    //! Return true if it is periodic.
     bool isPeriodicFeedback() const
     {
         return periodicFeedback_;
@@ -92,31 +94,37 @@ class LteFeedback
     /// check existence of elements
     bool hasRankIndicator() const
     {
-        return (status_ & RANK_INDICATION);
+        return status_ & RANK_INDICATION;
     }
+
     bool hasWbCqi() const
     {
-        return (status_ & WB_CQI);
+        return status_ & WB_CQI;
     }
+
     bool hasWbPmi() const
     {
-        return (status_ & WB_PMI);
+        return status_ & WB_PMI;
     }
+
     bool hasBandCqi() const
     {
-        return (status_ & BAND_CQI);
+        return status_ & BAND_CQI;
     }
+
     bool hasBandPmi() const
     {
-        return (status_ & BAND_PMI);
+        return status_ & BAND_PMI;
     }
+
     bool hasPreferredCqi() const
     {
-        return (status_ & PREFERRED_CQI);
+        return status_ & PREFERRED_CQI;
     }
+
     bool hasPreferredPmi() const
     {
-        return (status_ & PREFERRED_PMI);
+        return status_ & PREFERRED_PMI;
     }
 
     // **************** GETTERS ****************
@@ -125,66 +133,79 @@ class LteFeedback
     {
         return rank_;
     }
+
     //! Get the wide-band CQI. Does not check if valid.
     CqiVector getWbCqi() const
     {
         return wideBandCqi_;
     }
+
     //! Get the wide-band CQI for one codeword. Does not check if valid.
     Cqi getWbCqi(Codeword cw) const
     {
         return wideBandCqi_[cw];
     }
+
     //! Get the wide-band PMI. Does not check if valid.
     Pmi getWbPmi() const
     {
         return wideBandPmi_;
     }
+
     //! Get the per-band CQI. Does not check if valid.
     std::vector<CqiVector> getBandCqi() const
     {
         return perBandCqi_;
     }
+
     //! Get the per-band CQI for one codeword. Does not check if valid.
     CqiVector getBandCqi(Codeword cw) const
     {
         return perBandCqi_[cw];
     }
+
     //! Get the per-band PMI. Does not check if valid.
     PmiVector getBandPmi() const
     {
         return perBandPmi_;
     }
+
     //! Get the per preferred band CQI. Does not check if valid.
     CqiVector getPreferredCqi() const
     {
         return preferredCqi_;
     }
+
     //! Get the per preferred band CQI for one codeword. Does not check if valid.
     Cqi getPreferredCqi(Codeword cw) const
     {
         return preferredCqi_[cw];
     }
+
     //! Get the per preferred band PMI. Does not check if valid.
     Pmi getPreferredPmi() const
     {
         return preferredPmi_;
     }
+
     //! Get the set of preferred bands. Does not check if valid.
     BandSet getPreferredBands() const
     {
         return preferredBands_;
     }
+
     //! Get the transmission mode.
     TxMode getTxMode() const
     {
         return txMode_;
     }
+
     //! \test DAS support - Get the remote Antenna identifier
     Remote getAntennaId() const
     {
         return remoteAntennaId_;
     }
+
     // *****************************************
 
     // **************** SETTERS ****************
@@ -194,12 +215,14 @@ class LteFeedback
         rank_ = rank;
         status_ |= RANK_INDICATION;
     }
+
     //! Set the wide-band CQI.
     void setWideBandCqi(const CqiVector wbCqi)
     {
         wideBandCqi_ = wbCqi;
         status_ |= WB_CQI;
     }
+
     //! Set the wide-band CQI for one codeword. Does not check if valid.
     void setWideBandCqi(const Cqi cqi, const Codeword cw)
     {
@@ -210,18 +233,21 @@ class LteFeedback
 
         status_ |= WB_CQI;
     }
+
     //! Set the wide-band PMI.
     void setWideBandPmi(const Pmi wbPmi)
     {
         wideBandPmi_ = wbPmi;
         status_ |= WB_PMI;
     }
+
     //! Set the per-band CQI.
     void setPerBandCqi(const std::vector<CqiVector> bandCqi)
     {
         perBandCqi_ = bandCqi;
         status_ |= BAND_CQI;
     }
+
     //! Set the per-band CQI for one codeword. Does not check if valid.
     void setPerBandCqi(const CqiVector bandCqi, const Codeword cw)
     {
@@ -232,6 +258,7 @@ class LteFeedback
 
         status_ |= BAND_CQI;
     }
+
     //! Set the per-band PMI.
     void setPerBandPmi(const PmiVector bandPmi)
     {
@@ -245,6 +272,7 @@ class LteFeedback
         preferredCqi_ = preferredCqi;
         status_ |= PREFERRED_CQI;
     }
+
     //! Set the per preferred band CQI for one codeword. Does not check if valid.
     void setPreferredCqi(const Cqi preferredCqi, const Codeword cw)
     {
@@ -255,13 +283,15 @@ class LteFeedback
 
         status_ |= PREFERRED_CQI;
     }
+
     //! Set the per preferred band PMI. Invoke this function only after setPreferredCqi().
     void setPreferredPmi(const Pmi preferredPmi)
     {
         preferredPmi_ = preferredPmi;
         status_ |= PREFERRED_PMI;
     }
-    //! Set the per preferred bands. Invoke this function everytime you invoke setPreferredCqi().
+
+    //! Set the per preferred bands. Invoke this function every time you invoke setPreferredCqi().
     void setPreferredBands(const BandSet preferredBands)
     {
         preferredBands_ = preferredBands;
@@ -284,6 +314,7 @@ class LteFeedback
     {
         periodicFeedback_ = type;
     }
+
     // *****************************************
 
     /** Print debug information about the LteFeedback instance.
@@ -292,40 +323,39 @@ class LteFeedback
      *  @param dir The link direction.
      *  @param s The name of the function that requested the debug.
      */
-    void print(MacCellId cellId, MacNodeId nodeId, Direction dir, const char* s) const;
+    void print(MacCellId cellId, MacNodeId nodeId, Direction dir, const char *s) const;
 };
 
 /**
  * @class LteMuMimoMatrix
  *
- * MU-MIMO compatibility matrix structure .
- * it holds MU-MIMO pairings computed by the MU-MIMO matching function
+ * MU-MIMO compatibility matrix structure.
+ * It holds MU-MIMO pairings computed by the MU-MIMO matching function.
  */
 class LteMuMimoMatrix
 {
     typedef std::vector<MacNodeId> MuMatrix;
-    protected:
+
+  protected:
     MuMatrix muMatrix_;
-    MacNodeId maxNodeId_;
+    MacNodeId maxNodeId_ = NODEID_NONE;
 
     MacNodeId toNodeId(unsigned int i)
     {
-        return i + UE_MIN_ID;
+        return UE_MIN_ID + i;
     }
-    unsigned int toIndex(MacNodeId node)
+
+    unsigned int toIndex(MacNodeId nodeId)
     {
-        return node - UE_MIN_ID;
+        return nodeId - UE_MIN_ID;
     }
+
   public:
-    LteMuMimoMatrix()
-    {
-        maxNodeId_ = 0;
-    }
 
     void initialize(MacNodeId node)
     {
         muMatrix_.clear();
-        muMatrix_.resize(toIndex(node) + 1, 0);
+        muMatrix_.resize(toIndex(node) + 1, NODEID_NONE);
     }
 
     void addPair(MacNodeId id1, MacNodeId id2)
@@ -333,11 +363,16 @@ class LteMuMimoMatrix
         muMatrix_[toIndex(id1)] = id2;
         muMatrix_[toIndex(id2)] = id1;
     }
+
     MacNodeId getMuMimoPair(MacNodeId id)
     {
         return muMatrix_[toIndex(id)];
     }
+
     void print(const char *s) const;
 };
 
+} //namespace
+
 #endif
+

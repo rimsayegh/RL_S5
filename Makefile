@@ -24,10 +24,12 @@ PROJECT_OUTPUT_DIR = out
 PROJECTRELATIVE_PATH =
 O = $(PROJECT_OUTPUT_DIR)/$(CONFIGNAME)/$(PROJECTRELATIVE_PATH)
 
+
 # Other makefile variables (-K)
 INET4_5_PROJ=/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/samples/inet4.5
 
 #------------------------------------------------------------------------------
+
 
 # Pull in OMNeT++ configuration (Makefile.inc)
 

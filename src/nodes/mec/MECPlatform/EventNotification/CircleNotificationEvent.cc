@@ -11,13 +11,16 @@
 
 #include "CircleNotificationEvent.h"
 
-CircleNotificationEvent::CircleNotificationEvent() {
-    // TODO Auto-generated constructor stub
+namespace simu5g {
 
+CircleNotificationEvent::CircleNotificationEvent()
+{
 }
 
 CircleNotificationEvent::CircleNotificationEvent(const std::string& type, const int& subId, const std::vector<TerminalLocation>& terminalLocations)
-        : EventNotification(type, subId), terminalLocations_(terminalLocations){}
+    : EventNotification(type, subId), terminalLocations_(terminalLocations)
+{
+}
 
 const std::vector<TerminalLocation>& CircleNotificationEvent::getTerminalLocations() const
 {
@@ -25,7 +28,5 @@ const std::vector<TerminalLocation>& CircleNotificationEvent::getTerminalLocatio
 }
 
 
-CircleNotificationEvent::~CircleNotificationEvent() {
-    // TODO Auto-generated destructor stub
-}
+} //namespace
 

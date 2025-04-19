@@ -16,7 +16,9 @@
 #include "common/LteCommon.h"
 #include "stack/mac/packet/LteHarqFeedback_m.h"
 #include "stack/mac/buffer/harq_d2d/LteHarqProcessMirrorD2D.h"
-#include "stack/mac/layer/LteMacEnb.h"
+#include "stack/mac/LteMacEnb.h"
+
+namespace simu5g {
 
 /*
  * LteHarqBufferMirrorD2D represents a "copy" of the H-ARQ TX buffers of
@@ -29,14 +31,11 @@ class LteHarqBufferMirrorD2D
     /// number of contained H-ARQ processes
     unsigned int numProc_;
 
-    //Max number of harq retransmission
+    // Max number of HARQ retransmissions
     unsigned char maxHarqRtx_;
 
     /// processes vector
-    std::vector<LteHarqProcessMirrorD2D*> processes_;
-
-    // reference to the MAC module
-    LteMacEnb* macOwner_;
+    std::vector<LteHarqProcessMirrorD2D *> processes_;
 
   public:
 
@@ -47,7 +46,7 @@ class LteHarqBufferMirrorD2D
      * @param owner simple module instantiating an H-ARQ TX buffer
      * @param nodeId UE nodeId for which this buffer has been created
      */
-    LteHarqBufferMirrorD2D(unsigned int numProc, unsigned char maxHarqRtx, LteMacEnb* macOwner);
+    LteHarqBufferMirrorD2D(unsigned int numProc, unsigned char maxHarqRtx, LteMacEnb *macOwner);
 
     /**
      * Manages H-ARQ feedback sent to a certain H-ARQ unit and checks if
@@ -57,11 +56,13 @@ class LteHarqBufferMirrorD2D
      */
     void receiveHarqFeedback(inet::Packet *pkt);
 
-    LteHarqProcessMirrorD2D* getProcess(int proc) { return processes_[proc]; }
+    LteHarqProcessMirrorD2D *getProcess(int proc) { return processes_[proc]; }
     unsigned int getProcesses() { return numProc_; }
     void markSelectedAsWaiting();
 
-    virtual ~LteHarqBufferMirrorD2D();
 };
 
+} //namespace
+
 #endif
+

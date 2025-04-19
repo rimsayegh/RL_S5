@@ -12,29 +12,31 @@
 #ifndef APPS_MEC_MESERVICES_LOCATIONSERVICE_RESOURCES_LOCATIONAPIDEFS_H_
 #define APPS_MEC_MESERVICES_LOCATIONSERVICE_RESOURCES_LOCATIONAPIDEFS_H_
 
+#include <inet/common/geometry/common/Coord.h>
+#include <inet/mobility/base/MovingMobilityBase.h>
+#include <inet/mobility/contract/IMobility.h>
+
 #include "common/binder/Binder.h"
-#include "inet/common/geometry/common/Coord.h"
-#include "inet/mobility/base/MovingMobilityBase.h"
-#include "inet/mobility/contract/IMobility.h"
 
+namespace simu5g {
 
+namespace LocationUtils {
 
-namespace LocationUtils{
+/* From: RESTful Network API for Terminal Location
+ * section 5.2.3.1
+ */
+enum EnteringLeavingCriteria { Entering, Leaving };
+/* From: RESTful Network API for Terminal Location
+ * section 5.2.3.2
+ */
+enum DistanceCriteria { AllWithinDistance, AnyWithinDistance, AllBeyondDistance, AnyBeyondDistance };
 
-    /* From: RESTful Network APIforTerminal Location
-    * section 5.2.3.1
-    */
-    enum EnteringLeavingCriteria {Entering, Leaving};
-    /* From: RESTful Network APIforTerminal Location
-    * section 5.2.3.2
-    */
-    enum DistanceCriteria {AllWithinDistance, AnyWithinDistance, AllBeyondDistance, AnyBeyondDistance};
+inet::Coord getCoordinates(Binder *binder, const MacNodeId id);
+inet::Coord getSpeed(Binder *binder, const MacNodeId id);
 
-    inet::Coord getCoordinates(const MacNodeId id);
-    inet::Coord getSpeed(const MacNodeId id);
+} // namespace LocationUtils
 
-}
-
-
+} //namespace
 
 #endif /* APPS_MEC_MESERVICES_LOCATIONSERVICE_RESOURCES_LOCATIONAPIDEFS_H_ */
+

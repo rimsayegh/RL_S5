@@ -10,22 +10,24 @@
 //
 
 #include "stack/compManager/X2CompMsg.h"
+
+#include <inet/common/packet/serializer/ChunkSerializerRegistry.h>
+
 #include "x2/packet/LteX2MsgSerializer.h"
-#include "inet/common/packet/serializer/ChunkSerializerRegistry.h"
+
+namespace simu5g {
 
 using namespace omnetpp;
 using namespace inet;
-
 
 Register_Class(X2CompMsg);
 Register_Serializer(X2CompMsg, LteX2MsgSerializer);
 
 X2CompMsg::X2CompMsg() :
-        LteX2Message()
-    {
-        type_ = X2_COMP_MSG;
-    }
-
+    LteX2Message()
+{
+    type_ = X2_COMP_MSG;
+}
 
 X2CompMsg::X2CompMsg(const X2CompMsg& other) : LteX2Message() { operator=(other); }
 
@@ -37,6 +39,8 @@ X2CompMsg& X2CompMsg::operator=(const X2CompMsg& other)
     return *this;
 }
 
-X2CompMsg* X2CompMsg::dup() const { return new X2CompMsg(*this); }
+X2CompMsg *X2CompMsg::dup() const { return new X2CompMsg(*this); }
 
-X2CompMsg::~X2CompMsg() { }
+
+} //namespace
+

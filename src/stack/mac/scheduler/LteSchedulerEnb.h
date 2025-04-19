@@ -15,6 +15,11 @@
 #include "common/LteCommon.h"
 #include "stack/mac/buffer/harq/LteHarqBufferTx.h"
 #include "stack/mac/allocator/LteAllocatorUtils.h"
+#include "stack/mac/LteMacEnb.h"
+
+namespace simu5g {
+
+using namespace omnetpp;
 
 /// forward declarations
 class LteScheduler;
@@ -28,8 +33,8 @@ class LteMacEnb;
 class LteSchedulerEnb
 {
     /******************
-     * Friend classes
-     ******************/
+    * Friend classes
+    ******************/
 
     // Lte Scheduler Modules access grants
     friend class LteScheduler;
@@ -44,8 +49,8 @@ class LteSchedulerEnb
   protected:
 
     /*******************
-     * Data structures
-     *******************/
+    * Data structures
+    *******************/
 
     // booked requests list : Band, bytes, blocks
     struct Request
@@ -54,11 +59,8 @@ class LteSchedulerEnb
         unsigned int bytes_;
         unsigned int blocks_;
 
-        Request(Band b, unsigned int bytes, unsigned int blocks)
+        Request(Band b, unsigned int bytes, unsigned int blocks) : b_(b), bytes_(bytes), blocks_(blocks)
         {
-            b_ = b;
-            bytes_ = bytes;
-            blocks_ = blocks;
         }
 
         Request()
@@ -68,19 +70,19 @@ class LteSchedulerEnb
     };
 
     // Owner MAC module. Set via initialize().
-    LteMacEnb *mac_;
+    opp_component_ptr<LteMacEnb> mac_;
 
     // Reference to the LTE Binder
-    Binder *binder_;
+    opp_component_ptr<Binder> binder_;
 
     // System allocator, carries out the block-allocation functions.
-    LteAllocationModule *allocator_;
+    LteAllocationModule *allocator_ = nullptr;
 
     // Scheduling agent. One per carrier
-    std::vector<LteScheduler*> scheduler_;
+    std::vector<LteScheduler *> scheduler_;
 
     // Operational Direction. Set via initialize().
-    Direction direction_;
+    Direction direction_ = DL;
 
     //! Set of active connections.
     ActiveSet activeConnectionSet_;
@@ -92,30 +94,30 @@ class LteSchedulerEnb
     LteMacAllocatedCws allocatedCws_;
 
     // Pointer to downlink virtual buffers (that are in LteMacBase)
-    LteMacBufferMap* vbuf_;
+    LteMacBufferMap *vbuf_ = nullptr;
 
     // Pointer to uplink virtual buffers (that are in LteMacBase)
-    LteMacBufferMap* bsrbuf_;
+    LteMacBufferMap *bsrbuf_ = nullptr;
 
     // Pointer to Harq Tx Buffers (that are in LteMacBase)
-    std::map<double, HarqTxBuffers>* harqTxBuffers_;
+    std::map<double, HarqTxBuffers> *harqTxBuffers_ = nullptr;
 
     // Pointer to Harq Rx Buffers (that are in LteMacBase)
-    std::map<double, HarqRxBuffers>* harqRxBuffers_;
+    std::map<double, HarqRxBuffers> *harqRxBuffers_ = nullptr;
 
     /// Total available resource blocks (switch on direction)
     /// Initialized by LteMacEnb::handleSelfMessage() using resourceBlocks()
-    unsigned int resourceBlocks_;
+    unsigned int resourceBlocks_ = 0;
 
     /// Statistics
-    omnetpp::simsignal_t avgServedBlocksDl_;
-    omnetpp::simsignal_t avgServedBlocksUl_;
+    static simsignal_t avgServedBlocksDlSignal_;
+    static simsignal_t avgServedBlocksUlSignal_;
 
-    // pre-made BandLimit structure used when the no band limit is given to the scheduler
+    // pre-made BandLimit structure used when no band limit is given to the scheduler
     std::vector<BandLimit> emptyBandLim_;
 
     // @author Alessandro Noferi
-    double utilization_; // it records the utilization in the last TTI
+    double utilization_ = 0; // it records the utilization in the last TTI
 
   public:
 
@@ -131,6 +133,7 @@ class LteSchedulerEnb
     {
         operator=(other);
     }
+
     LteSchedulerEnb& operator=(const LteSchedulerEnb& other);
 
     /**
@@ -142,8 +145,9 @@ class LteSchedulerEnb
      * Set Direction and bind the internal pointers to the MAC objects.
      * @param dir link direction
      * @param mac pointer to MAC module
+     * @param binder pointer to Binder module
      */
-    void initialize(Direction dir, LteMacEnb* mac);
+    void initialize(Direction dir, LteMacEnb *mac, Binder *binder);
 
     /*
      * Initialize counters for schedulers
@@ -154,7 +158,7 @@ class LteSchedulerEnb
      * Schedule data. Returns one schedule list per carrier
      * @param list
      */
-    virtual std::map<double, LteMacScheduleList>* schedule();
+    virtual std::map<double, LteMacScheduleList> *schedule();
 
     /**
      * Adds an entry (if not already in) to scheduling list.
@@ -201,7 +205,7 @@ class LteSchedulerEnb
     /*
      * Returns the amount of blocks allocated on a logical band
      */
-    unsigned int getInterferringBlocks(Plane plane, const Remote antenna, const Band band);
+    unsigned int getInterferingBlocks(Plane plane, const Remote antenna, const Band band);
 
     /**
      * Returns the number of available blocks for the UE on the given antenna
@@ -221,7 +225,7 @@ class LteSchedulerEnb
 
     /**
      * Schedules retransmission for the Harq Process of the given UE on a set of logical bands.
-     * Each band has also assigned a band limit amount of bytes: no more than the specified
+     * Each band also has an assigned limit amount of bytes: no more than the specified
      * amount will be served on the given band for the acid.
      *
      * @param nodeId The node ID
@@ -231,17 +235,17 @@ class LteSchedulerEnb
      * @return The allocated bytes. 0 if retransmission was not possible
      */
     virtual unsigned int schedulePerAcidRtx(MacNodeId nodeId, double carrierFrequency, Codeword cw, unsigned char acid,
-        std::vector<BandLimit>* bandLim = nullptr, Remote antenna = MACRO, bool limibBl = false) = 0;
+            std::vector<BandLimit> *bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false) = 0;
 
-    virtual unsigned int scheduleBgRtx(MacNodeId bgUeId, double carrierFrequency, Codeword cw, std::vector<BandLimit>* bandLim = nullptr,
+    virtual unsigned int scheduleBgRtx(MacNodeId bgUeId, double carrierFrequency, Codeword cw, std::vector<BandLimit> *bandLim = nullptr,
             Remote antenna = MACRO, bool limitBl = false) = 0;
 
     /**
-     * Schedules capacity for a given connection without effectively perform the operation on the
+     * Schedules capacity for a given connection without effectively performing the operation on the
      * real downlink/uplink buffer: instead, it performs the operation on a virtual buffer,
      * which is used during the finalize() operation in order to commit the decision performed
      * by the grant function.
-     * Each band has also assigned a band limit amount of bytes: no more than the
+     * Each band also has an assigned limit amount of bytes: no more than the
      * specified amount will be served on the given band for the cid
      *
      * @param cid Identifier of the connection that is granted capacity
@@ -251,31 +255,31 @@ class LteSchedulerEnb
      * @param terminate Set to true if scheduling has to stop now
      * @param active Set to false if the current queue becomes inactive
      * @param eligible Set to false if the current queue becomes ineligible
-     * @param limitBl if true bandLim vector express the limit of allocation for each band in block
+     * @param limitBl if true bandLim vector express the limit of allocation for each band in blocks
      * @return The number of bytes that have been actually granted.
      */
     virtual unsigned int scheduleGrant(MacCid cid, unsigned int bytes, bool& terminate, bool& active, bool& eligible, double carrierFrequency,
-            BandLimitVector* bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false);
+            BandLimitVector *bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false);
 
     virtual unsigned int scheduleGrantBackground(MacCid bgCid, unsigned int bytes, bool& terminate, bool& active, bool& eligible, double carrierFrequency,
-            BandLimitVector* bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false);
+            BandLimitVector *bandLim = nullptr, Remote antenna = MACRO, bool limitBl = false);
     /*
      * Getter for active connection set
      */
-    ActiveSet* readActiveConnections();
+    ActiveSet *readActiveConnections();
 
     void removeActiveConnections(MacNodeId nodeId);
 
   protected:
 
     /**
-     * Checks Harq Descriptors and return the first free codeword.
+     * Checks Harq Descriptors and returns the first free codeword.
      *
      * @param id
      * @param cw
      * @return
      */
-    virtual bool checkEligibility(MacNodeId id, Codeword& cw, double carrierFrequency) =0;
+    virtual bool checkEligibility(MacNodeId id, Codeword& cw, double carrierFrequency) = 0;
 
     /*
      * Schedule and related methods.
@@ -286,22 +290,22 @@ class LteSchedulerEnb
      */
 
     /**
-     * Updates current schedule list with RAC requests (only for UL).
+     * Updates the current schedule list with RAC requests (only for UL).
      * @return TRUE if OFDM space is exhausted.
      */
-    virtual bool racschedule(double carrierFrequency, BandLimitVector* bandLim = NULL) = 0;
+    virtual bool racschedule(double carrierFrequency, BandLimitVector *bandLim = nullptr) = 0;
 
     /**
-     * Updates current schedule list with HARQ retransmissions.
+     * Updates the current schedule list with HARQ retransmissions.
      * @return TRUE if OFDM space is exhausted.
      */
-    virtual bool rtxschedule(double carrierFrequency, BandLimitVector* bandLim = NULL) = 0;
+    virtual bool rtxschedule(double carrierFrequency, BandLimitVector *bandLim = nullptr) = 0;
 
     /**
      * Schedule retransmissions for background UEs
      * @return TRUE if OFDM space is exhausted.
      */
-    virtual bool rtxscheduleBackground(double carrierFrequency, BandLimitVector* bandLim = NULL) = 0;
+    virtual bool rtxscheduleBackground(double carrierFrequency, BandLimitVector *bandLim = nullptr) = 0;
 
     /*
      * OFDMA frame management
@@ -318,12 +322,12 @@ class LteSchedulerEnb
     void initializeAllocator();
 
     /**
-     * Reset the blocks-related structures allocation
+     * Resets the blocks-related structures allocation
      */
     void resetAllocator();
 
     /**
-     * Returns the available space for a given user, antenna, logical band and codeword, in bytes.
+     * Returns the available space for a given user, antenna, logical band, and codeword, in bytes.
      *
      * @param id MAC node Id
      * @param antenna antenna
@@ -333,7 +337,7 @@ class LteSchedulerEnb
      */
     unsigned int availableBytes(const MacNodeId id, const Remote antenna, Band b, Codeword cw, Direction dir, double carrierFrequency, int limit = -1);
     /**
-     * Returns the available space for a given (background) user, antenna, logical band and codeword, in bytes.
+     * Returns the available space for a given (background) user, antenna, logical band, and codeword, in bytes.
      *
      * @param id MAC node Id
      * @param antenna antenna
@@ -351,23 +355,26 @@ class LteSchedulerEnb
     // Get the bands already allocated
     std::set<Band> getOccupiedBands();
 
-    void storeAllocationEnb(std::vector<std::vector<AllocatedRbsPerBandMapA> > allocatedRbsPerBand, std::set<Band>* untouchableBands = nullptr);
+    void storeAllocationEnb(std::vector<std::vector<AllocatedRbsPerBandMapA>> allocatedRbsPerBand, std::set<Band> *untouchableBands = nullptr);
 
     // store an element in the schedule list
-    void storeScListId(double carrierFrequency,std::pair<unsigned int, Codeword> scList,unsigned int num_blocks);
+    void storeScListId(double carrierFrequency, std::pair<unsigned int, Codeword> scList, unsigned int num_blocks);
 
   private:
 
     /*****************
-     * UTILITIES
-     *****************/
+    * UTILITIES
+    *****************/
 
     /**
      * Returns a particular LteScheduler subclass,
      * implementing the given discipline.
      * @param discipline scheduler discipline
      */
-    LteScheduler* getScheduler(SchedDiscipline discipline);
+    LteScheduler *getScheduler(SchedDiscipline discipline);
 };
 
+} //namespace
+
 #endif // _LTE_LTESCHEDULERENB_H_
+

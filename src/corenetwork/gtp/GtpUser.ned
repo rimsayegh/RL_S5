@@ -12,17 +12,26 @@
 package simu5g.corenetwork.gtp;
 
 //
-// Implements a simplified version of the GTP-U protocol
+// This module implements a simplified version of the user plane of the GPRS Tunneling
+// Protocol (GTP). On one hand, this module encapsulates incoming IP datagrams into GTP
+// packets and sends them to the tunnel destination endpoint (GTP operates on top of
+// UDP). The destination endpoint is identified by utilizing information from the
+// ~TrafficFlowFilter module. On the other hand, when this module receives GTP packets
+// from a tunnel source endpoint, it decapsulates the included IP datagram and sends it
+// to the intended destination according to normal IP forwarding.
+// This module is used by all entities that need to communicate within the cellular core
+// network, such as ~eNodeB, ~gNodeB, ~PgwStandard, ~Upf, and ~MECHost modules.
 //
 simple GtpUser
 {
     parameters:
+        string binderModule = default("binder");
         string interfaceTableModule;            // path to the InterfaceTable module
-        string ipOutInterface = default("");    // optional: manual specification of outgoing interface for received IP 
+        string ipOutInterface = default("");    // optional: manual specification of outgoing interface for received IP
         int localPort = default(31);
         int tunnelPeerPort = default(31);
-        bool filter = default(true);
-        
+        string gateway = default("");			// optional
+
         @display("i=block/tunnel");
 
     gates:
@@ -33,21 +42,3 @@ simple GtpUser
         output pppGate;
 }
 
-//
-// Implements a simplified version of the GTP-U protocol for tunneling packets over X2 (for handover)
-//
-simple GtpUserX2
-{
-    parameters:
-        int localPort = default(32);
-        int tunnelPeerPort = default(32);
-        
-        @display("i=block/tunnel");
-
-    gates:
-        output socketOut;
-        input socketIn;
-
-        output lteStackOut;
-        input lteStackIn;
-}

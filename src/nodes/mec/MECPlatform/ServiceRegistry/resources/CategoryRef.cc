@@ -11,13 +11,11 @@
 
 #include "nodes/mec/MECPlatform/ServiceRegistry/resources/CategoryRef.h"
 
-CategoryRef::CategoryRef(const std::string& href, const std::string& id, const std::string& name, const std::string& version)
+namespace simu5g {
+
+CategoryRef::CategoryRef(const std::string& href, const std::string& id, const std::string& name, const std::string& version) : href_(href), id_(id), name_(name), version_(version)
 {
-    href_  = href;
-    id_   = id;
-    name_ = name;
-    version_  = version;
-    }
+}
 
 nlohmann::ordered_json CategoryRef::toJson() const
 {
@@ -30,5 +28,5 @@ nlohmann::ordered_json CategoryRef::toJson() const
     return val;
 }
 
-
+} //namespace
 

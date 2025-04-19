@@ -9,18 +9,22 @@
 // and cannot be removed from it.
 //
 
-
 #ifndef  _MECCOMMON_H_
 #define _MECCOMMON_H_
 
 #include <string>
+
+#include <inet/networklayer/common/L3Address.h>
+
 #include "common/LteCommon.h"
-#include "inet/networklayer/common/L3Address.h"
+
+namespace simu5g {
+
+using namespace omnetpp;
 
 /*
  * Header file containing some structs used to manage MEC-related information
  */
-
 
 class ResourceManager;
 
@@ -31,12 +35,12 @@ enum RlcBurstStatus
 
 struct Delay {
     unsigned int pktCount = 0;
-    omnetpp::simtime_t time = 0;
+    simtime_t time = 0;
 };
 
 struct Throughput {
     unsigned int pktSizeCount = 0;
-    omnetpp::simtime_t time = 0;
+    simtime_t time = 0;
 };
 
 struct DiscardedPkts {
@@ -52,9 +56,8 @@ struct DataVolume {
 struct SockAddr {
     inet::L3Address addr;
     int port;
-    std::string str() const { return addr.str() + ":" + std::to_string(port);}
+    std::string str() const { return addr.str() + ":" + std::to_string(port); }
 };
-
 
 /*
  * Structure representing some useful information of the MEC service ServiceInfo
@@ -82,10 +85,8 @@ struct ServiceDescriptor {
 
     inet::L3Address addr;
     int port;
-    std::string str() const { return addr.str() + ":" + std::to_string(port);}
+    std::string str() const { return addr.str() + ":" + std::to_string(port); }
 };
-
-
 
 struct ResourceDescriptor {
     double ram;
@@ -93,60 +94,61 @@ struct ResourceDescriptor {
     double cpu;
 };
 
-
-
 namespace mec {
 
-    /*
-     * associated identifier for a UE
-     *
-     * type:
-     *      0 = reserved.
-     *      1 = UE_IPv4_ADDRESS.
-     *      2 = UE_IPV6_ADDRESS.
-     *      3 = NATED_IP_ADDRESS.
-     *      4 = GTP_TEID.
-     *
-     * value:
-     *       Value for the identifier.
-     */
-    struct AssociateId 
-    {
-        std::string type;
-        std::string value;
-    };
+/*
+ * associated identifier for a UE
+ *
+ * type:
+ *      0 = reserved.
+ *      1 = UE_IPV4_ADDRESS.
+ *      2 = UE_IPV6_ADDRESS.
+ *      3 = NATED_IP_ADDRESS.
+ *      4 = GTP_TEID.
+ *
+ * value:
+ *       Value for the identifier.
+ */
+struct AssociateId
+{
+    std::string type;
+    std::string value;
+};
 
-    /*
-     * Public Land Mobile Network Identity as defined in ETSI TS 136 413
-     *
-     * mcc: The Mobile Country Code part of PLMN Identity
-     * mnc: The Mobile Network Code part of PLMN Identity
-     */
-    struct Plmn
-    {
-        std::string mcc;
-        std::string mnc;
-    };
+/*
+ * Public Land Mobile Network Identity as defined in ETSI TS 136 413
+ *
+ * mcc: The Mobile Country Code part of PLMN Identity
+ * mnc: The Mobile Network Code part of PLMN Identity
+ */
+struct Plmn
+{
+    std::string mcc;
+    std::string mnc;
+};
 
-    /*
-     * E-UTRAN CelI Global Identifier as defined in ETSI TS 136 413
-     *
-     *  plmn: Public Land Mobile Network Identity.
-     *  cellid: E-UTRAN CelI Global Identifier (CellId in our case)
-     *
-     */
-    struct Ecgi
-    {
-        Plmn plmn;
-        MacCellId cellId;
-    };
+/*
+ * E-UTRAN Cell Global Identifier as defined in ETSI TS 136 413
+ *
+ *  plmn: Public Land Mobile Network Identity.
+ *  cellid: E-UTRAN Cell Global Identifier (CellId in our case)
+ *
+ */
+struct Ecgi
+{
+    Plmn plmn;
+    MacCellId cellId;
+};
 
-    struct Timestamp
-    {
-        int secods;
-        int nanoSecods;
-        
-    };
-}
+struct Timestamp
+{
+    int seconds;
+    int nanoSeconds;
+};
+
+} // namespace mec
+
+} //namespace
 
 #endif
+

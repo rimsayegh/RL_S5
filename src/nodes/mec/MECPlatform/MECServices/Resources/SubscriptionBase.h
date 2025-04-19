@@ -12,74 +12,63 @@
 #ifndef APPS_MEC_MESERVICES_RESOURCES_SUBSCRIPTIONBASE_H_
 #define APPS_MEC_MESERVICES_RESOURCES_SUBSCRIPTIONBASE_H_
 
+#include <inet/transportlayer/contract/tcp/TcpSocket.h>
+
+#include "common/utils/utils.h"
+#include "nodes/mec/MECPlatform/EventNotification/EventNotification.h"
+#include "nodes/mec/MECPlatform/MECServices/packets/AperiodicSubscriptionTimer_m.h"
 #include "nodes/mec/MECPlatform/MECServices/Resources/AttributeBase.h"
 #include "nodes/mec/MECPlatform/MECServices/Resources/TimeStamp.h"
-#include "inet/transportlayer/contract/tcp/TcpSocket.h"
 #include "nodes/mec/utils/httpUtils/httpUtils.h"
-#include "nodes/mec/MECPlatform/MECServices/packets/AperiodicSubscriptionTimer_m.h"
-#include "nodes/mec/MECPlatform/EventNotification/EventNotification.h"
 
+namespace simu5g {
+
+using namespace omnetpp;
 
 class LteCellInfo;
 
 class SubscriptionBase
 {
-    public:
-        SubscriptionBase();
-        SubscriptionBase(unsigned int subId, inet::TcpSocket *socket , const std::string& baseResLocation,  std::set<omnetpp::cModule*>& eNodeBs);
-        virtual ~SubscriptionBase();
+  public:
+    SubscriptionBase();
+    SubscriptionBase(unsigned int subId, inet::TcpSocket *socket, const std::string& baseResLocation, std::set<cModule *, simu5g::utils::cModule_LessId>& eNodeBs);
+    virtual ~SubscriptionBase();
 
-//        nlohmann::ordered_json toJson() const override;
+    void addEnodeB(std::set<cModule *, simu5g::utils::cModule_LessId>& eNodeBs);
+    void addEnodeB(cModule *eNodeB);
 
-        void addEnodeB(std::set<omnetpp::cModule*>& eNodeBs);
-        void addEnodeB(omnetpp::cModule* eNodeB);
+    virtual void set_links(const std::string& link);
 
-//        virtual nlohmann::ordered_json toJsonCell(std::vector<MacCellId>& cellsID) const = 0;
-//        virtual nlohmann::ordered_json toJsonUe(std::vector<MacNodeId>& uesID) const = 0;
-//        virtual nlohmann::ordered_json toJson(std::vector<MacCellId>& cellsID, std::vector<MacNodeId>& uesID) const = 0;
+    virtual bool fromJson(const nlohmann::ordered_json& json);
+    virtual void sendSubscriptionResponse() = 0;
+    virtual void sendNotification(EventNotification *event) = 0;
+    virtual EventNotification *handleSubscription() = 0;
 
-        virtual void set_links(std::string& link);
+    virtual std::string getSubscriptionType() const;
+    virtual int getSubscriptionId() const;
+    virtual int getSocketConnId() const;
+  protected:
 
-        virtual bool fromJson(const nlohmann::ordered_json& json);
-        virtual void sendSubscriptionResponse() = 0;
-        virtual void sendNotification(EventNotification *event) = 0;
-        virtual EventNotification* handleSubscription() = 0;
+    inet::TcpSocket *socket_ = nullptr;
+    TimeStamp timestamp_;
 
+    std::string baseResLocation_;
 
-        virtual std::string getSubscriptionType() const;
-        virtual int getSubscriptionId() const;
-        virtual int getSocketConnId() const;
-//        virtual void setNotificationTrigger(subscriptionTimer *nt) { notificationTrigger = nt;}
-//        virtual subscriptionTimer*  getNotificationTrigger() { return notificationTrigger;}
+    std::string clientHost_;
+    std::string clientUri_;
 
+    std::map<MacCellId, CellInfo *> eNodeBs_;
+    unsigned int subscriptionId_;
 
-    protected:
+    std::string subscriptionType_;
+    std::string notificationType_;
+    std::string links_;
 
-//        subscriptionTimer *notificationTrigger;
-        inet::TcpSocket *socket_;
-        TimeStamp timestamp_;
-
-        std::string baseResLocation_;
-
-        std::string clientHost_;
-        std::string clientUri_;
-
-
-        std::map<MacCellId, CellInfo*> eNodeBs_;
-        unsigned int subscriptionId_;
-
-        std::string subscriptionType_;
-        std::string notificationType_;
-        std::string links_;
-
-        std::string callbackReference_;
-        TimeStamp expiryTime_;
+    std::string callbackReference_;
+    TimeStamp expiryTime_;
 };
 
-
-
-
-
-
+} //namespace
 
 #endif /* APPS_MEC_MESERVICES_RESOURCES_SUBSCRIPTIONBASE_H_ */
+

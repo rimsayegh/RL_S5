@@ -18,35 +18,38 @@
 
 #include "common/blerCurves/BLERvsSINR_15CQI_TU.h"
 
+namespace simu5g {
+
 class PhyPisaData
 {
     double lambdaTable_[10000][3];
     double blerCurves_[3][15][49];
     std::vector<double> channel_;
 
-    int blerShift_;
+    int blerShift_ = 0;
 
-    public:
+  public:
     PhyPisaData();
     virtual ~PhyPisaData();
 
-    double getLambda(int i, int j){return lambdaTable_[i][j];}
-    int nTxMode(){return 3;}
-    int nMcs(){return 15;}
+    double getLambda(int i, int j) { return lambdaTable_[i][j]; }
+    int nTxMode() { return 3; }
+    int nMcs() { return 15; }
 
-    int maxChannel(){return 10000;}
-    int maxChannel2(){return 1000;}
+    int maxChannel() { return 10000; }
+    int maxChannel2() { return 1000; }
 
     // getBler gets the following parameters: (txMode , CQI, SINR)
     //double getBler(int i, int j, int k){if (j==0) return 1; else return blerCurves_[i][j][k-1+blerShift_];}
-//    int minSnr(){return 0-blerShift_;}
-//    int maxSnr(){return 49-blerShift_;}
-    double getBler(int i, int j, int k) { return GetBLER_TU(k+blerShift_, j);};
-    int minSnr(){return -14-blerShift_;}//SINR_15_CQI_TU [0] [0];}
-    int maxSnr(){return 40-blerShift_;}//SINR_15_CQI_TU [14] [15];}
+    double getBler(int i, int j, int k) { return GetBLER_TU(k + blerShift_, j); };
+    int minSnr() { return -14 - blerShift_; }//SINR_15_CQI_TU [0] [0];}
+    int maxSnr() { return 40 - blerShift_; }//SINR_15_CQI_TU [14] [15];}
 
-    void setBlerShift( int shift ) { blerShift_ = shift; }
+    void setBlerShift(int shift) { blerShift_ = shift; }
     double getChannel(unsigned int i);
 };
 
+} //namespace
+
 #endif
+

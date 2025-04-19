@@ -14,6 +14,8 @@
 
 #include "stack/compManager/X2CompRequestIE.h"
 
+namespace simu5g {
+
 //
 // X2CompProportionalRequestIE
 //
@@ -30,6 +32,7 @@ class X2CompProportionalRequestIE : public X2CompRequestIE
         type_ = COMP_PROP_REQUEST_IE;
         length_ = sizeof(uint32_t);
     }
+
     X2CompProportionalRequestIE(const X2CompProportionalRequestIE& other) :
         X2CompRequestIE()
     {
@@ -44,11 +47,12 @@ class X2CompProportionalRequestIE : public X2CompRequestIE
         X2CompRequestIE::operator=(other);
         return *this;
     }
-    virtual X2CompProportionalRequestIE *dup() const
+
+    X2CompProportionalRequestIE *dup() const override
     {
         return new X2CompProportionalRequestIE(*this);
     }
-    virtual ~X2CompProportionalRequestIE() {}
+
 
     // getter/setter methods
     void setNumBlocks(unsigned int numBlocks) { numBlocks_ = numBlocks; }
@@ -56,4 +60,7 @@ class X2CompProportionalRequestIE : public X2CompRequestIE
 
 };
 
+} //namespace
+
 #endif
+

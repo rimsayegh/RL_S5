@@ -14,14 +14,19 @@
 
 #include <inet/networklayer/common/L3Address.h>
 
+namespace simu5g {
+
 /**
  * Stores information on a video stream
  */
 struct Media1
 {
     inet::L3Address clientAddr;   // client address
-    int clientPort;           // client Udp port
-    long numPkSent;           // number of packets sent
+    int clientPort;               // client UDP port
+    long numPkSent;               // number of packets sent
 };
 
+} //namespace
+
 #endif
+

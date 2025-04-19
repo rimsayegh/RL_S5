@@ -12,24 +12,23 @@
 #ifndef _SPLITBEARERSTABLE_H_
 #define _SPLITBEARERSTABLE_H_
 
-/// This is the maximum number of allowed connections * 2
-#define TABLE_SIZE 2048
-
 #include "common/LteCommon.h"
+
+namespace simu5g {
 
 /**
  * @class SplitBearersTable
  * @brief Hash table to keep track of connections
  *
- * This is an hash table used by the RRC layer
+ * This is a hash table used by the RRC layer
  * to assign CIDs to different connections.
  * The table is in the format:
  *  _____________________________________________
  * | srcAddr | dstAddr | typeOfService | number
  *
- * A 4-tuple is used to check if connection was already
- * established and return the number of sent packets, otherwise a
- * new entry is added to the table
+ * A 4-tuple is used to check if the connection was already
+ * established and return the number of sent packets; otherwise, a
+ * new entry is added to the table.
  */
 class SplitBearersTable
 {
@@ -40,7 +39,7 @@ class SplitBearersTable
     /**
      * find_entry() checks if an entry is in the
      * table and, if found, increments the number and returns it
-     * @return number of number fiels in hash table:
+     * @return number of number fields in hash table:
      *             - -1 if no entry was found
      *             - number if it was found
      */
@@ -80,8 +79,15 @@ class SplitBearersTable
         uint16_t typeOfService_;
         int number_;
     };
+
+    /// This is the maximum number of allowed connections * 2
+    static constexpr int TABLE_SIZE = 2048;
+
     /// Hash table of size TABLE_SIZE
     entry_ ht_[TABLE_SIZE];
 };
 
+} //namespace
+
 #endif
+

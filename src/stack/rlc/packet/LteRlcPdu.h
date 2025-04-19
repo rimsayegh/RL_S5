@@ -15,37 +15,44 @@
 #include "stack/rlc/packet/LteRlcPdu_m.h"
 #include "common/LteControlInfo.h"
 
-class LteRlcPdu : public LteRlcPdu_Base {
-   private:
+namespace simu5g {
 
-     void copy(const LteRlcPdu& other)
-     {
-         this->totalFragments = other.totalFragments;
-         this->snoFragment = other.snoFragment;
-         this->snoMainPacket = other.snoMainPacket;
-     }
+class LteRlcPdu : public LteRlcPdu_Base
+{
+  private:
+    void copy(const LteRlcPdu& other)
+    {
+        this->totalFragments = other.totalFragments;
+        this->snoFragment = other.snoFragment;
+        this->snoMainPacket = other.snoMainPacket;
+    }
 
-   public:
-     LteRlcPdu(const char *name=NULL, int kind=0) : LteRlcPdu_Base(name,kind) {}
-     LteRlcPdu(const LteRlcPdu& other) : LteRlcPdu_Base(other) {copy(other);}
+  public:
+    LteRlcPdu(const char *name = nullptr, int kind = 0) : LteRlcPdu_Base(name, kind) {}
+    LteRlcPdu(const LteRlcPdu& other) : LteRlcPdu_Base(other) { copy(other); }
 
-     LteRlcPdu& operator=(const LteRlcPdu& other)
-     {
-         if (this==&other)
-             return *this;
-         LteRlcPdu_Base::operator=(other);
-         copy(other);
-         return *this;
-     }
-     virtual LteRlcPdu *dup() const {return new LteRlcPdu(*this);}
-     virtual ~LteRlcPdu(){
-         cObject* ctrlInfo = removeControlInfo();
-         if(ctrlInfo){
-             delete ctrlInfo;
-         }
-     }
+    LteRlcPdu& operator=(const LteRlcPdu& other)
+    {
+        if (this == &other)
+            return *this;
+        LteRlcPdu_Base::operator=(other);
+        copy(other);
+        return *this;
+    }
+
+    virtual LteRlcPdu *dup() const { return new LteRlcPdu(*this); }
+    virtual ~LteRlcPdu() {
+        cObject *ctrlInfo = removeControlInfo();
+        if (ctrlInfo != nullptr) {
+            delete ctrlInfo;
+        }
+    }
+
 };
 
 Register_Class(LteRlcPdu);
 
+} //namespace
+
 #endif /* LTERLCPDU_H_ */
+
