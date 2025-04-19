@@ -28,7 +28,7 @@
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/AvailableResourcesSelectionBased.h"
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/MecHostSelectionBased.h"
 
-
+#include <zmq.hpp>
 //emulation debug
 #include <iostream>
 
@@ -39,6 +39,12 @@ MecOrchestrator::MecOrchestrator()
     meAppMap.clear();
     mecApplicationDescriptors_.clear();
     mecHostSelectionPolicy_ = nullptr;
+
+    // Inside a function:
+    zmq::context_t context(1);
+    zmq::socket_t socket(context, zmq::socket_type::rep);
+    socket.bind("tcp://*:5555");
+
 }
 
 void MecOrchestrator::initialize(int stage)
