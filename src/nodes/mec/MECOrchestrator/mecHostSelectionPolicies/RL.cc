@@ -11,6 +11,7 @@
 
 #include "nodes/mec/MECPlatformManager/MecPlatformManager.h"
 #include "nodes/mec/VirtualisationInfrastructureManager/VirtualisationInfrastructureManager.h"
+#include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/RLCommHandler/RLCommHandler.h"
 #include <chrono>
 #include <thread>
 #include <future>
@@ -42,12 +43,17 @@ std::vector<double> pastLBDs_; // Store the past LBD values globally
 std::vector<double> pastLoads_;
 std::vector<double> pastDistances_;
 
+
+RLCommHandler rlComm;  // single reusable instance
+
 inline double calculateDistance(double x1, double y1, double x2, double y2)
 {
     return std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
 }
 void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC,
                          double LBD, double LBDThreshold) {
+
+
     // 1. Read vehicle state from file
     auto [vid, currentMEC, speed] = readAndRemoveStateLine();
     //std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY))  = readAndRemoveStateLine();
@@ -89,17 +95,8 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     rlState["lbd_threshold"] = LBDThreshold;
 
     // 3. Send via ZeroMQ
-    try {
-        zmq::context_t ctx(1);
-        zmq::socket_t socket(ctx, ZMQ_PUSH);
-        socket.connect("tcp://localhost:5555");
+    rlComm.sendState(rlState);
 
-        std::string jsonStr = rlState.dump();
-        zmq::message_t msg(jsonStr.begin(), jsonStr.end());
-        socket.send(msg, zmq::send_flags::none);
-    } catch (const std::exception& e) {
-        EV_ERROR << "ZeroMQ error: " << e.what() << endl;
-    }
 }
 
 cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
@@ -254,28 +251,15 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     buildAndSendRLState(MEC, LBD, LBDThreshold);
 
    ////Receive Action
-    zmq::context_t context(1);
-    zmq::socket_t pullSocket(context, ZMQ_PULL);
-    pullSocket.bind("tcp://*:5556");  // This is now waiting for Python's response
-
-    zmq::message_t msg;
-    pullSocket.recv(msg, zmq::recv_flags::none);
-
-    std::string reply = std::string(static_cast<char*>(msg.data()), msg.size());
-    nlohmann::json response = nlohmann::json::parse(reply);
-
-    //int vid = response["vid"];
-    //std::string selectedMecName = response["selected_mec"];
-
+    nlohmann::json response = rlComm.receiveAction();
     int selectedIndex = response["selected_mec"];
     bestHost = indexToMECMap[selectedIndex];
-
 
    ////Send Reward
     double power = 10;
     double delay = 0.5;
 
-    //sendReward(LBD, delay, power);
+    rlComm.sendReward(LBD, delay, power);
 
 
 

@@ -327,7 +327,7 @@ void sendReward(double lbd, double delay, double power) {
     try {
         zmq::context_t context(1);
         zmq::socket_t socket(context, ZMQ_PUSH);
-        socket.connect("tcp://localhost:5557");  // Python must bind here to receive rewards
+        socket.connect("tcp://localhost:5558");  // Python must bind here to receive rewards
 
         std::string payload = rewardjson.dump();
         zmq::message_t msg(payload.begin(), payload.end());
