@@ -76,6 +76,11 @@ class UALCMPApp: public MecServiceBase
      */
     void handleCreateContextAppAckMessage(UALCMPMessage *msg);
     void handleDeleteContextAppAckMessage(UALCMPMessage *msg);
+    void handleTerminateContextAppMessage(UALCMPMessage *msg);
+
+    //L2S-ESME
+    //find the key by contextId in the JSON
+
 
 
     /*

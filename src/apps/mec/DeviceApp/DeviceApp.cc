@@ -26,10 +26,14 @@
 #include "nodes/mec/utils/httpUtils/json.hpp"
 #include "nodes/mec/utils/httpUtils/httpUtils.h"
 
+#include <fstream>
+#include <iostream>
 
 using namespace inet;
 using namespace omnetpp;
 Define_Module(DeviceApp);
+
+std::ofstream DFile;
 
 DeviceApp::DeviceApp()
 {
@@ -170,6 +174,112 @@ void DeviceApp::handleUALCMPMessage()
 
                     ueAppSocket_.sendTo(packet, ueAppAddress, ueAppPort);
 
+                   //L2S-ESME (change the state from Appcreated to RELOCATING)
+                    appState = RELOCATING;
+                    return;
+                }
+                else if(response->getCode() == 500)
+                {
+                    //ERROR
+                    EV << "DeviceApp::handleUALCMPMessage - ERROR (on CREATE "<<  response->getCode() << ") - Mec Application Context not created, i.e. the MEC app has not been instantiated"<< endl;
+                    auto nack = inet::makeShared<DeviceAppStartAckPacket>();
+
+                    //instantiation requirements and info
+                    nack->setType(ACK_START_MECAPP);
+
+                    //connection info
+                    nack->setResult(false);
+                    nack->setReason(response->getPayload().c_str());
+                    if(strlen(nack->getReason()))
+                    {
+                       nack->setChunkLength(inet::B(2 + strlen(nack->getReason()))); //just code and data length = 0
+                    }
+                    else
+                    {
+                       nack->setChunkLength(inet::B(2)); //just code and data length = 0
+                    }
+                    nack->addTagIfAbsent<inet::CreationTimeTag>()->setCreationTime(simTime());
+
+                    inet::Packet* packet = new inet::Packet("DeviceAppStartAckPacket");
+                    packet->insertAtBack(nack);
+                    //throw cRuntimeError("LCM proxy responded 500");
+                    ueAppSocket_.sendTo(packet, ueAppAddress, ueAppPort);
+
+
+                    appState = IDLE;
+                    return;
+                }
+                else
+                {
+                    // in state create only 201 and 500 code are allowed, if other code arrives, something went wrong...
+                    EV << "DeviceApp::handleUALCMPMessage - HTTP code " << response->getCode() << " not allowe in CREATE state" << endl;
+                }
+                break;
+            }
+            //L2S-ESME
+            case RELOCATING:
+            {
+                EV << "DeviceApp::handleUALCMPMessage - CREATING" << endl;
+                if(response->getCode() == 201) // Successful response of the post
+                {
+                    nlohmann::json jsonBody =  nlohmann::json::parse(UALCMPMessage->getBody());
+
+                    inet::Packet* packet = new inet::Packet("DeviceAppStartAckPacket");
+
+                    std::string contextUri = response->getHeaderField("Location");
+
+                    if(contextUri.empty())
+                    {
+                        //ERROR
+                        EV << "DeviceApp::handleUALCMPMessage - ERROR (on CREATE 201) - Mec Application Context not created, i.e. the MEC app has not been instantiated"<< endl;
+
+                        auto nack = inet::makeShared<DeviceAppStartAckPacket>();
+
+                        //instantiation requirements and info
+                        nack->setType(ACK_START_MECAPP);
+
+                        //connection info
+                        nack->setResult(false);
+                        // TODO add reason?
+                        throw cRuntimeError("201 vuoto");
+                        nack->setChunkLength(inet::B(2)); //just code and data length = 0
+                        nack->addTagIfAbsent<inet::CreationTimeTag>()->setCreationTime(simTime());
+
+                        packet->insertAtBack(nack);
+
+                    }
+                    else
+                    {
+                        //appContextUri = contextUri;
+                        mecAppEndPoint = jsonBody["appInfo"]["userAppInstanceInfo"]["referenceURI"];
+
+                        EV << "DeviceApp::handleUALCMPMessage - reference URI of the application instance context is: " << appContextUri << endl;
+                        EV << "DeviceApp::handleUALCMPMessage - endPOint of the mec application instance is: " << mecAppEndPoint << endl;
+
+                        std::vector<std::string> endPoint =  cStringTokenizer(mecAppEndPoint.c_str(), ":").asVector();
+                        EV << "vectore size: " << endPoint[0] << " e " << atoi(endPoint[1].c_str()) << endl;
+
+                        auto ack = inet::makeShared<DeviceAppStartAckPacket>();
+
+                        //instantiation requirements and info
+                        ack->setType(ACK_START_MECAPP);
+
+                        //connection info
+                        std::string contextId = jsonBody["contextId"];
+                        ack->setContextId(contextId.c_str());
+                        ack->setResult(true);
+                        ack->setIpAddress(endPoint[0].c_str());
+                        ack->setPort(atoi(endPoint[1].c_str()));
+
+                        ack->setChunkLength(inet::B(2+mecAppEndPoint.size()+contextId.size()+1));
+                        ack->addTagIfAbsent<inet::CreationTimeTag>()->setCreationTime(simTime());
+
+                        packet->insertAtBack(ack);
+                    }
+
+                    ueAppSocket_.sendTo(packet, ueAppAddress, ueAppPort);
+
+                   //L2S-ESME (change the state from Appcreated to RELOCATING)
                     appState = APPCREATED;
                     return;
                 }
@@ -184,7 +294,7 @@ void DeviceApp::handleUALCMPMessage()
 
                     //connection info
                     nack->setResult(false);
-                    nack->setReason("LCM proxy responded 500");
+                    nack->setReason(response->getPayload().c_str());
                     if(strlen(nack->getReason()))
                     {
                        nack->setChunkLength(inet::B(2 + strlen(nack->getReason()))); //just code and data length = 0
@@ -197,20 +307,22 @@ void DeviceApp::handleUALCMPMessage()
 
                     inet::Packet* packet = new inet::Packet("DeviceAppStartAckPacket");
                     packet->insertAtBack(nack);
-                    throw cRuntimeError("LCM proxy responded 500");
+                    //throw cRuntimeError("LCM proxy responded 500");
                     ueAppSocket_.sendTo(packet, ueAppAddress, ueAppPort);
+
 
                     appState = IDLE;
                     return;
+
                 }
                 else
                 {
-                    // in state create only 201 and 500 code are allowed, if other code arrives, something went wrong...
-                    EV << "DeviceApp::handleUALCMPMessage - HTTP code " << response->getCode() << " not allowe in CREATE state" << endl;
+                    EV << "Relocation failed. Handling failure." << endl;
+                    //handleRelocationFailure(response);
                 }
                 break;
             }
-
+            //L2S-ESME
             case DELETING:
             {
                 inet::Packet* packet = new inet::Packet("DeviceAppStopAckPacket");
@@ -431,6 +543,31 @@ void DeviceApp::sendStartAppContext(inet::Ptr<const DeviceAppPacket> pk)
     return;
 }
 
+//L2S-ESME
+
+/*void DeviceApp::setState(AppState newState)
+{
+    EV << "Transitioning from " << appStateToString(appState) << " to " << appStateToString(newState) << endl;
+    appState = newState;
+}*/
+//L2S-ESME
+
+
+//L2S-ESME
+/*std::string DeviceApp::appStateToString(AppState state)
+{
+    switch(state)
+    {
+        case IDLE: return "IDLE";
+        case START: return "START";
+        case CREATING: return "CREATING";
+        case APPCREATED: return "APPCREATED";
+        case RELOCATING: return "RELOCATING";
+        case DELETING: return "DELETING";
+    }
+}*/
+//L2S-ESME
+
 void DeviceApp::sendStopAppContext(inet::Ptr<const DeviceAppPacket> pk)
 {
     auto stopPk = dynamicPtrCast<const DeviceAppStopPacket>(pk);
@@ -446,11 +583,19 @@ void DeviceApp::sendStopAppContext(inet::Ptr<const DeviceAppPacket> pk)
 
     std::string host = UALCMPSocket_.getRemoteAddress().str()+":"+std::to_string(UALCMPSocket_.getRemotePort());
 
+
     if(UALCMPSocket_.getState() == inet::TcpSocket::CONNECTED && appState == APPCREATED)
     {
         EV << "DeviceApp::sendStopAppContext - send DELETE for MEC app: " << appContextUri << endl;
         Http::sendDeleteRequest(&UALCMPSocket_, host.c_str(), appContextUri.c_str());
         appState = DELETING;
+
+        DFile.open("device.txt", std::ios::app);  // Open file for appending
+
+        if (DFile.is_open()) {
+             DFile << "Send stop app in the Device App to the ualcmp, the context id is:"<< appContextUri << std::endl;
+             DFile.close();
+        }
     }
     else if(appState == DELETING)
     {

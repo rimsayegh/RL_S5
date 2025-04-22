@@ -34,7 +34,14 @@ simple UEWarningAlertApp like IApp
 {
     parameters:       
          @display("i=block/source");    
-        
+         @signal[alertMECDelay];
+         @statistic[alertMECDelay](title="Alert Message Delay"; unit="s"; source="alertMECDelay"; record=mean,vector);  
+         @signal[alertRcvdMsg]; 
+         @statistic[alertRcvdMsg](title="Alert Messages Received"; unit="s"; source="alertRcvdMsg"; record=sum,vector); 
+         @signal[initDelay];
+         @statistic[initDelay](title="Alert Instantiation Delay"; unit="s"; source="initDelay"; record=mean,vector);       
+         @signal[stopDelay];
+         @statistic[stopDelay](title="Alert Stop Delay"; unit="s"; source="stopDelay"; record=mean,vector);       
         //connection infos
         int localPort = default(4000);
         int deviceAppPort = default(4000); // ipAddress of the DeviceApp

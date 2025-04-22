@@ -26,6 +26,7 @@ class WarningAlertPacket extends WarningAppPacket
     double positionY;
     double positionZ;
     bool danger;
+    simtime_t payloadTimestamp;
 }
 
 class WarningStartPacket extends WarningAppPacket
@@ -33,7 +34,7 @@ class WarningStartPacket extends WarningAppPacket
 	double centerPositionX;
 	double centerPositionY;
 	double centerPositionZ;
-	
+	simtime_t payloadTimestamp;
 	double radius;
 }
 

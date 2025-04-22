@@ -20,10 +20,19 @@
 #include "inet/common/ProtocolGroup.h"
 #include "inet/common/Protocol.h"
 
+#include <fstream>
+#include <iomanip>
+#include <string>
+#include <map>
+#include <random>
+#include <iostream>
+#include <sys/stat.h>
+#include "common/binder/Binder.h"
+
 
 using namespace omnetpp;
 using namespace inet;
-
+using namespace std;
 
 MecAppBase::MecAppBase()
 {
@@ -101,6 +110,17 @@ void MecAppBase::initialize(int stage)
     serviceRegistry = check_and_cast<ServiceRegistry *>(mecPlatform->getSubmodule("serviceRegistry"));
 
     processMessage_ = new cMessage("processedMessage");
+
+
+
+   //Added by ESME-L2S
+    processingDelay_ = registerSignal("processingDelay");
+
+    processingDelaySum = 0;
+
+    pnrReceived = 1;
+
+    temp=0;
 }
 
 void MecAppBase::connect(inet::TcpSocket* socket, const inet::L3Address& address, const int port)
@@ -133,9 +153,12 @@ void MecAppBase::connect(inet::TcpSocket* socket, const inet::L3Address& address
 void MecAppBase::handleMessage(cMessage *msg)
 {
     if (msg->isSelfMessage())
+
     {
+        EV <<" HelloS" << endl;
         if(strcmp(msg->getName(), "processedMessage") == 0)
         {
+            EV <<" Hello11" << endl;
             handleProcessedMessage((cMessage*)packetQueue_.pop());
             //delete packetQueue_.pop();
             if(!packetQueue_.isEmpty())
@@ -143,20 +166,30 @@ void MecAppBase::handleMessage(cMessage *msg)
                 double processingTime = scheduleNextMsg((cMessage *)packetQueue_.front());
                 EV <<"MecAppBase::scheduleNextMsg() - next msg is processed in " << processingTime << "s" << endl;
                 scheduleAt(simTime() + processingTime, processMessage_);
+                temp++;
+
+//                //Added by ESME-L2S
+                //emit(processingDelay_, processingTime);
+                processingDelaySum+=processingTime;
+                EV <<" Hello111" << processingDelaySum << endl;
+//                //
             }
             else
             {
                 EV << "MecAppBase::handleMessage - no more messages are present in the queue" << endl;
+                EV <<" Hello1111111" << endl;
             }
         }
         else if(strcmp(msg->getName(), "processedHttpMsg") == 0)
         {
+            EV <<" Hello22" << endl;
             EV << "MecAppBase::handleMessage(): processedHttpMsg " << endl;
             ProcessingTimeMessage * procMsg = check_and_cast<ProcessingTimeMessage*>(msg);
             int connId = procMsg->getSocketId();
             TcpSocket* sock = (TcpSocket*)sockets_.getSocketById(connId);
             if(sock != nullptr)
             {
+                EV <<" Hello222" << endl;
                 HttpMessageStatus* msgStatus = (HttpMessageStatus *)sock->getUserData();
                 handleHttpMessage(connId);
                 delete msgStatus->httpMessageQueue.pop();
@@ -165,42 +198,121 @@ void MecAppBase::handleMessage(cMessage *msg)
                     EV << "MecAppBase::handleMessage(): processedHttpMsg - the httpMessageQueue is not empty, schedule next HTTP message" << endl;
                     double time = vim->calculateProcessingTime(mecAppId, 150);
                     scheduleAt(simTime()+time, msg);
+                    temp++;
+                    EV <<" Hello2222"<<mecAppId << endl;
+//                    //Added by ESME-L2S
+                    //emit(processingDelay_, time);
+                    processingDelaySum+=time;
+                    EV <<" Hello22221"<<processingDelaySum << endl;
+//                    //
                 }
             }
         }
         else
         {
+            EV <<" HelloNO2" << endl;
             handleSelfMessage(msg);
         }
     }
     else
+
     {
+        EV <<" HelloNOS" << endl;
         if(!processMessage_->isScheduled() && packetQueue_.isEmpty())
         {
+            EV <<" Hello3" << endl;
             packetQueue_.insert(msg);
             double processingTime;
             if(strcmp(msg->getFullName(), "data") == 0)
+            {
+                EV <<" Hello33" << endl;
                 processingTime = MecAppBase::scheduleNextMsg(msg);
+                temp++;
+            }
             else
+            {
+               EV <<" Hello333" << endl;
                processingTime = scheduleNextMsg(msg);
+               temp++;
+            }
             EV <<"MecAppBase::scheduleNextMsg() - next msg is processed in " << processingTime << "s" << endl;
             scheduleAt(simTime() + processingTime, processMessage_);
+            EV <<" Hello4" <<simTime() + processingTime<<"s"<< endl;
+//            //Added by ESME-L2S
+            //emit(processingDelay_, processingTime);
+            processingDelaySum+=processingTime;
+            EV <<" Hello4" <<processingDelaySum<<"s"<< endl;
+//            //
 
         }
         else if (processMessage_->isScheduled() && !packetQueue_.isEmpty())
         {
+            EV <<" Hello42" << endl;
             packetQueue_.insert(msg);
         }
         else
         {
+            EV <<" Hello43" << endl;
             throw cRuntimeError("MecAppBase::handleMessage - This situation is not possible");
         }
     }
+    EV<<"temp: "<< temp<<endl;
 }
+
+//double exponentialGenerator(double lambda) {
+//    std::random_device rd;
+//    std::mt19937 gen(rd());
+//    std::exponential_distribution<> exponential(lambda);
+//    double generated;
+//    generated = exponential(gen);
+//    return generated;
+//}
 
 double MecAppBase::scheduleNextMsg(cMessage* msg)
 {
-    double processingTime = vim->calculateProcessingTime(mecAppId, 20);// int(uniform(200, 400))); this cause machines to invert orders!
+//    // determine its source address/port
+//
+//    if (!strcmp(msg->getName(), "WarningAlertPacketStart"))
+//            {
+//        try {
+//
+//        double ins;
+//        ins = exponentialGenerator(1.0 / (200*pow(10, 6)));
+//        ins = (ins<0)? 0:ins;
+//        double processingTime = vim->calculateProcessingTime(mecAppId, ins);
+//        EV<<"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"<<processingTime<<endl;
+//
+//        return processingTime;
+//
+//            }
+//
+//        catch (const cRuntimeError& error){
+//                //myLogger->info(fmt::format("ERROR {}///{}///{}///{}///{}///{}///{}///",error.what(),error.what(),error.what(),error.what(),error.what(),error.what(),error.what()));
+//                delete msg;
+//            }
+//
+//            }
+//    else if (!strcmp(msg->getName(), "RealTimeVideoStreamingAppSegment")) {
+//        double INS;
+//        int frameSize;
+//        frameSize = 5000;
+//        INS = frameSize * 2;
+//        double processingTime = vim->calculateProcessingTime(mecAppId, INS);
+//        EV<<"VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"<<processingTime<<endl;
+//        //processingVideoDelaySum+=processingTime;
+//
+//
+//        return processingTime;
+//    }
+//    else {
+//        double processingTime = vim->calculateProcessingTime(mecAppId, 20);// int(uniform(200, 400))); this cause machines to invert orders!
+//        EV<<"mecAppId "<<mecAppId<<endl;
+//        return processingTime;
+//    }
+//
+
+    double processingTime = vim->calculateProcessingTime(mecAppId, 30);// int(uniform(200, 400))); this cause machines to invert orders!
+    EV<<"mecAppId "<<mecAppId<<endl;
     return processingTime;
 }
 
@@ -262,9 +374,19 @@ void MecAppBase::socketDataArrived(inet::TcpSocket *socket, inet::Packet *msg, b
         if(vim == nullptr)
             throw cRuntimeError("MecAppBase::socketDataArrived - vim is null!");
         double time = vim->calculateProcessingTime(mecAppId, 150);
+        temp++;
+        EV <<" Test 4" << endl;
+//        //Added by ESME-L2S
+        //emit(processingDelay_, time);
+        processingDelaySum+=time;
+        EV <<" Test 4" << processingDelaySum << endl;
+//               //
         if(!msgStatus->processMsgTimer->isScheduled())
             scheduleAt(simTime()+time, msgStatus->processMsgTimer);
+
     }
+
+    EV<<"temp: "<< temp<<endl;
 
     delete msg;
 }
@@ -323,10 +445,12 @@ void MecAppBase::removeSocket(inet::TcpSocket* tcpSock)
 void MecAppBase::finish()
 {
     EV << "MecAppBase::finish()" << endl;
+    emit(processingDelay_, processingDelaySum);
 //    if(serviceSocket_.getState() == inet::TcpSocket::CONNECTED)
 //        serviceSocket_.close();
 //    if(mp1Socket_.getState() == inet::TcpSocket::CONNECTED)
 //        mp1Socket_.close();
+
 }
 
 

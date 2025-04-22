@@ -19,6 +19,8 @@
 #include "nodes/mec/MECPlatform/MECServices/LocationService/resources/LocationApiDefs.h"
 #include "nodes/mec/MECPlatform/MECServices/LocationService/resources/TerminalLocation.h"
 
+#include "nodes/mec/MECPlatform/MECServices/LocationService/resources/LocationResource.h"
+
 class LteBinder;
 class CircleNotificationSubscription : public SubscriptionBase
 {
@@ -46,7 +48,27 @@ class CircleNotificationSubscription : public SubscriptionBase
 
         std::string getResourceUrl() const { return resourceURL;}
 
+        //L2S-ESME
+        std::string address_;
+
+        //L2S-ESME
+        MacNodeId getVID() const{ return vID;}
+        //LocationUtils::EnteringLeavingCriteria getCriteria() const {return actionCriteria}
+
+        int mecAppID; //L2S-ESME
+
+        int count; //L2S-ESME
+        int getAPPID() const{ return mecAppID;} //L2S-ESME
+        int getcount() const{ return count;} //L2S-ESME
+
+
+
+        std::string getActionCriteria() const { return isEnter; }
+        //L2S-ESME
+        //LocationUtils::EnteringLeavingCriteria actionCriteria; // public to read the actionCriteria in LocationService
+
         bool findUe(MacNodeId nodeId);
+
 
     protected:
 
@@ -75,11 +97,17 @@ class CircleNotificationSubscription : public SubscriptionBase
         double latitude; // optional: NO, used for simulation
         double longitude;// optional: NO, used for simulation
 
+        MacNodeId vID; //L2S-ESME
+
+        std::string isEnter = "No"; //L2S-ESME
+
 
         double radius; // optional: NO
 
         int trackingAccuracy; // optional: NO
         LocationUtils::EnteringLeavingCriteria actionCriteria;// optional: NO
+
+
 
 };
 

@@ -92,6 +92,17 @@ class  MecAppBase : public omnetpp::cSimpleModule, public inet::TcpSocket::ICall
     double requiredCpu;
 
 
+    //Added by ESME-L2S
+    omnetpp::simsignal_t processingDelay_;
+    omnetpp::simtime_t processingDelaySum;
+    long pnrReceived;
+
+    //Added by ESME-L2S
+    omnetpp::simsignal_t processingVideoDelay_;
+    omnetpp::simtime_t processingVideoDelaySum;
+    long pnbReceived;
+
+    double temp;
 
 protected:
     virtual void initialize(int stage) override;

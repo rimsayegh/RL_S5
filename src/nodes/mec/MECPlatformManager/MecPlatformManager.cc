@@ -11,16 +11,20 @@
 
 #include "nodes/mec/MECPlatformManager/MecPlatformManager.h"
 #include "nodes/mec/MECOrchestrator/MecOrchestrator.h"
-
+#include "nodes/mec/MECPlatform/MECServices/LocationService/LocationService.h"
 #include "nodes/mec/MECOrchestrator/MECOMessages/MECOrchestratorMessages_m.h"
+#include <fstream>
 
 Define_Module(MecPlatformManager);
+
+std::ofstream PFile;
 
 MecPlatformManager::MecPlatformManager()
 {
     vim = nullptr;
     serviceRegistry = nullptr;
     mecOrchestrator = nullptr;
+    locationService = nullptr;
 }
 
 void MecPlatformManager::initialize(int stage)
@@ -35,8 +39,34 @@ void MecPlatformManager::initialize(int stage)
     if(mecPlatform->findSubmodule("serviceRegistry") != -1)
     {
         serviceRegistry = check_and_cast<ServiceRegistry*>(mecPlatform->getSubmodule("serviceRegistry"));
-    }
+        /*PFile.open("output.txt", std::ios::app);
 
+       if (PFile.is_open()) {
+           PFile << "The service Registry in the mecPlatform manager:"<< mecPlatform->getSubmodule("serviceRegistry") << std::endl;
+
+           PFile.close();
+       }*/
+
+       cModule* Lservice = mecPlatform->getSubmodule("LocationService");
+             /*PFile.open("output.txt", std::ios::app);
+
+            if (PFile.is_open()) {
+                PFile << "The location service in the mecPlatform manager:"<< Lservice << std::endl;
+
+                PFile.close();
+            }*/
+    }
+     //L2S-ESME
+    //cModule* mecPlatform = getParentModule()->getSubmodule("mecPlatform");
+
+
+
+    if(mecPlatform->findSubmodule("LocationService") != -1)
+    {
+        locationService = check_and_cast<LocationService*>(mecPlatform->getSubmodule("LocationService"));
+
+    }
+    //L2S-ESME
     const char * mecOrche = par("mecOrchestrator").stringValue();
     cModule* module = getSimulation()->findModuleByPath(mecOrche);
 
@@ -80,6 +110,15 @@ bool MecPlatformManager::terminateMEApp(DeleteAppMessage* msg)
     return res;
 }
 
+//L2S-ESME
+bool MecPlatformManager::terminateR(DeleteAppMessage* msg ,cModule* mecHost)
+{
+    bool res = vim->terminateR(msg, mecHost);
+    delete msg;
+    return res;
+
+}
+//L2S-ESME
 const std::vector<ServiceInfo>* MecPlatformManager::getAvailableMecServices() const
 {
     if(serviceRegistry == nullptr)
@@ -87,13 +126,34 @@ const std::vector<ServiceInfo>* MecPlatformManager::getAvailableMecServices() co
     else
     {
        return serviceRegistry->getAvailableMecServices();
+
     }
 }
 
 void MecPlatformManager::registerMecService(ServiceDescriptor& serviceDescriptor) const
 {
-    if(mecOrchestrator != nullptr)
+    if(mecOrchestrator != nullptr){
         mecOrchestrator->registerMecService(serviceDescriptor);
+        EV << "ServiceRegistry::Rim11 - Hela11" << endl;
+    }
+
+}
+
+//L2S-ESME
+void MecPlatformManager::sendMigrationNotification(int vehicleId) const
+{
+    if(mecOrchestrator != nullptr){
+        mecOrchestrator->sendMigrationNotification(vehicleId);
+
+        PFile.open("output.txt", std::ios::app);  // Open file for appending
+
+        if (PFile.is_open()) {
+            PFile << "The vehicle Id successfully received by the mecPlatformManager, it is : "<< vehicleId << std::endl;
+            PFile.close();
+        }
+
+    }
+
 }
 
 

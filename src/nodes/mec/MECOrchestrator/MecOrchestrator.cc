@@ -27,24 +27,31 @@
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/MecServiceSelectionBased.h"
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/AvailableResourcesSelectionBased.h"
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/MecHostSelectionBased.h"
+#include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/BestSelectionBased.h"
+#include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/DLBM.h"
+#include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/RL.h"
 
-#include <zmq.hpp>
+#include <fstream>
 //emulation debug
 #include <iostream>
+#include <thread>  // For std::this_thread::sleep_for
+#include <chrono>  // For std::chrono::seconds, std::chrono::milliseconds
+#include <zmq.hpp>
+#include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/InfoFunctions.h"
 
 Define_Module(MecOrchestrator);
+
+std::ofstream OFile;
 
 MecOrchestrator::MecOrchestrator()
 {
     meAppMap.clear();
     mecApplicationDescriptors_.clear();
     mecHostSelectionPolicy_ = nullptr;
-
-    // Inside a function:
+     // Inside a function:
     zmq::context_t context(1);
     zmq::socket_t socket(context, zmq::socket_type::rep);
     socket.bind("tcp://*:5555");
-
 }
 
 void MecOrchestrator::initialize(int stage)
@@ -63,10 +70,23 @@ void MecOrchestrator::initialize(int stage)
         mecHostSelectionPolicy_ = new AvailableResourcesSelectionBased(this);
     else if(!strcmp(par("selectionPolicy"), "MecHostBased"))
             mecHostSelectionPolicy_ = new MecHostSelectionBased(this, par("mecHostIndex"));
+    //L2S-ESME
+    else if(!strcmp(par("selectionPolicy"), "BestHostBased"))
+        mecHostSelectionPolicy_ = new BestSelectionBased(this);
+
+    else if(!strcmp(par("selectionPolicy"), "DLBM"))
+        mecHostSelectionPolicy_ = new DLBM(this, par("alpha"), par("betta"), par("lamda"));
+
+    else if(!strcmp(par("selectionPolicy"), "RL"))
+        mecHostSelectionPolicy_ = new RL(this);
+
+    //L2S-ESME
     else
         throw cRuntimeError("MecOrchestrator::initialize - Selection policy %s not present!" , par("selectionPolicy").stringValue());
 
     onboardingTime = par("onboardingTime").doubleValue();
+    EV << "ESME " << onboardingTime << endl;
+
     instantiationTime = par("instantiationTime").doubleValue();
     terminationTime = par("terminationTime").doubleValue();
 
@@ -117,8 +137,42 @@ void MecOrchestrator::handleUALCMPMessage(cMessage* msg)
 
     /* Handling DELETE_CONTEXT_APP */
     else if(!strcmp(lcmMsg->getType(), DELETE_CONTEXT_APP))
+    {
         stopMECApp(lcmMsg);
+    }
+
 }
+
+//L2S-ESME
+void MecOrchestrator::preCopyMECApp(int contextId, cModule* targetMecHost) {
+    EV << "MecOrchestrator::preCopyMECApp - Pre-copying MEC app, contextId: " << contextId << " to target MEC host: " << targetMecHost->getName() << endl;
+
+    // Retrieve the application data using contextId
+    if (meAppMap.find(contextId) == meAppMap.end()) {
+        EV << "MecOrchestrator::preCopyMECApp - ERROR: Context ID not found in meAppMap." << endl;
+        return;
+    }
+    mecAppMapEntry& appEntry = meAppMap[contextId];
+    /////////////Soon
+
+    OFile.open("output.txt", std::ios::app);
+    if (OFile.is_open()) {
+        OFile << "Pre-copying application state for contextId: " << contextId << " to MEC host: " << targetMecHost->getName() << std::endl;
+        OFile.close();
+    }
+    EV << "MecOrchestrator::preCopyMECApp - Pre-copying completed." << endl;
+}
+/*   EV << "MecOrchestrator::preCopyMECApp - Pre-copying MEC app, contextId: " << contextId << " to target MEC host: " << targetMecHost->getName() << endl;
+
+    OFile.open("output.txt", std::ios::app);
+    if (OFile.is_open()) {
+        OFile << "Pre-copying application state for contextId: " << contextId << " to MEC host: " << targetMecHost->getName() << std::endl;
+        OFile.close();
+    }
+    EV << "MecOrchestrator::preCopyMECApp - Pre-copying completed." << endl; */
+
+
+//L2S-ESME
 
 void MecOrchestrator::startMECApp(UALCMPMessage* msg)
 {
@@ -126,9 +180,25 @@ void MecOrchestrator::startMECApp(UALCMPMessage* msg)
 
     EV << "MecOrchestrator::createMeApp - processing... request id: " << contAppMsg->getRequestId() << endl;
 
+
+    OFile.open("output.txt", std::ios::app);  // Open file for appending
+
+    if (OFile.is_open()) {
+        OFile << "The request Id in the Orchestrator is : "<< contAppMsg->getRequestId() << std::endl;
+        OFile.close();
+    }
+
+
     //retrieve UE App ID
     int ueAppID = atoi(contAppMsg->getDevAppId());
+    EV << "MecOrchestrator:: UE Id: " << ueAppID << endl;
 
+    OFile.open("output.txt", std::ios::app);  // Open file for appending
+
+    if (OFile.is_open()) {
+        OFile << "The ueAppID in the Orchestrator- StartMecApp- is : "<< ueAppID << std::endl;
+        OFile.close();
+    }
     /*
      * The Mec orchestrator has to decide where to deploy the MEC application.
      * - It checks if the MEC app has been already deployed
@@ -166,6 +236,7 @@ void MecOrchestrator::startMECApp(UALCMPMessage* msg)
         const ApplicationDescriptor& appDesc = onboardApplicationPackage(contAppMsg->getAppPackagePath());
         appDid = appDesc.getAppDId();
         processingTime += onboardingTime;
+        EV << " The OnboardingTime"<< onboardingTime<< endl;
     }
     else
     {
@@ -186,6 +257,12 @@ void MecOrchestrator::startMECApp(UALCMPMessage* msg)
 
     if(bestHost != nullptr)
     {
+        //L2S-ESME
+        // Performing pre-copy migration before instantiation
+        preCopyMECApp(contextIdCounter, bestHost);
+
+        //L2S-ESME
+
         CreateAppMessage * createAppMsg = new CreateAppMessage();
 
         createAppMsg->setUeAppID(atoi(contAppMsg->getDevAppId()));
@@ -261,6 +338,8 @@ void MecOrchestrator::startMECApp(UALCMPMessage* msg)
              msg->setSuccess(false);
              processingTime += instantiationTime;
              scheduleAt(simTime() + processingTime, msg);
+
+             EV << "ESME:processingTime " << processingTime << endl;
              return;
          }
 
@@ -298,6 +377,7 @@ void MecOrchestrator::startMECApp(UALCMPMessage* msg)
     }
 
 }
+
 
 void MecOrchestrator::stopMECApp(UALCMPMessage* msg){
     EV << "MecOrchestrator::stopMECApp - processing..." << endl;
@@ -338,12 +418,21 @@ void MecOrchestrator::stopMECApp(UALCMPMessage* msg){
      MECOrchestratorMessage *mecoMsg = new MECOrchestratorMessage("MECOrchestratorMessage");
      mecoMsg->setType(DELETE_CONTEXT_APP);
      mecoMsg->setRequestId(contAppMsg->getRequestId());
-     mecoMsg->setContextId(contAppMsg->getContextId());
+     mecoMsg->setContextId(contAppMsg->getContextId()); //L2S-ESME (test decrease the context 1)
+     //mecoMsg->setContextId(3);
      if(isTerminated)
      {
          EV << "MecOrchestrator::stopMECApp - mec Application ["<< meAppMap[contextId].mecUeAppID << "] removed"<< endl;
          meAppMap.erase(contextId);
+         //meAppMap.erase(3);
          mecoMsg->setSuccess(true);
+
+         OFile.open("output.txt", std::ios::app);
+
+         if (OFile.is_open()) {
+             OFile << "The application deleted with context Id: "<< contextId << std::endl;
+             OFile.close();
+         }
      }
      else
      {
@@ -367,11 +456,282 @@ void MecOrchestrator::sendDeleteAppContextAck(bool result, unsigned int requestS
     send(ack, "toUALCMP");
 }
 
+//L2S-ESME
+bool MecOrchestrator::relocateMECApp(UALCMPMessage* msg){
+    CreateContextAppMessage* contAppMsg = check_and_cast<CreateContextAppMessage*>(msg);
+
+    EV << "MecOrchestrator::createMeApp - processing... request id: " << contAppMsg->getRequestId() << endl;
+
+    //retrieve UE App ID
+    int ueAppID = atoi(contAppMsg->getDevAppId());
+
+    OFile.open("output.txt", std::ios::app);
+
+    if (OFile.is_open()) {
+        OFile << "The ueAppID  -Relocation- : "<< ueAppID << std::endl;
+        OFile.close();
+    }
+
+    std::string appDid;
+    double processingTime = 0.0;
+    //retrieve App Descriptor Id
+    appDid = contAppMsg->getAppDId();
+
+    auto it = mecApplicationDescriptors_.find(appDid);
+
+    const ApplicationDescriptor& desc = it->second;
+
+    cModule* bestHost = mecHostSelectionPolicy_->findBestMecHost(desc);
+
+    int same = checkMecHost(ueAppID, bestHost,meAppMap);
+
+    if(bestHost != nullptr && same == -1)
+    {
+        //L2S-ESME
+        // Performing pre-copy migration before instantiation
+        //preCopyMECApp(contextIdCounter, bestHost);
+
+        //L2S-ESME
+
+        CreateAppMessage * createAppMsg = new CreateAppMessage();
+
+        createAppMsg->setUeAppID(atoi(contAppMsg->getDevAppId()));
+        createAppMsg->setMEModuleName(desc.getAppName().c_str());
+        createAppMsg->setMEModuleType(desc.getAppProvider().c_str());
+
+        createAppMsg->setRequiredCpu(desc.getVirtualResources().cpu);
+        createAppMsg->setRequiredRam(desc.getVirtualResources().ram);
+        createAppMsg->setRequiredDisk(desc.getVirtualResources().disk);
+
+        // insert OMNeT like services, only one is supported, for now
+        if(!desc.getOmnetppServiceRequired().empty())
+            createAppMsg->setRequiredService(desc.getOmnetppServiceRequired().c_str());
+        else
+            createAppMsg->setRequiredService("NULL");
+
+        createAppMsg->setContextId(contextIdCounter);
+
+        OFile.open("output.txt", std::ios::app);
+
+        if (OFile.is_open()) {
+            OFile << "ContextId after relocate: "<< contextIdCounter << std::endl;
+            OFile.close();
+        }
+
+
+     // add the new mec app in the map structure
+        mecAppMapEntry newMecApp;
+        newMecApp.appDId = appDid;
+        newMecApp.mecUeAppID =  ueAppID;
+        newMecApp.mecHost = bestHost;
+        newMecApp.ueAddress = inet::L3AddressResolver().resolve(contAppMsg->getUeIpAddress());
+        newMecApp.vim = bestHost->getSubmodule("vim");
+        newMecApp.mecpm = bestHost->getSubmodule("mecPlatformManager");
+
+        newMecApp.mecAppName = desc.getAppName().c_str();
+//        newMecApp.lastAckStartSeqNum = pkt->getSno();
+
+
+         MecPlatformManager* mecpm = check_and_cast<MecPlatformManager*>(newMecApp.mecpm);
+
+         MecAppInstanceInfo* appInfo = nullptr;
+
+         appInfo = mecpm->instantiateMEApp(createAppMsg);
+         newMecApp.isEmulated = false;
+
+         OFile.open("output.txt", std::ios::app);
+
+         if (OFile.is_open()) {
+               OFile << "Relocation- best Host: "<< bestHost << std::endl;
+               OFile.close();
+           }
+
+
+
+        if(!appInfo->status)
+         {
+             EV << "MecOrchestrator::startMECApp - something went wrong during MEC app instantiation"<< endl;
+             MECOrchestratorMessage *msg = new MECOrchestratorMessage("MECOrchestratorMessage");
+             msg->setType(CREATE_CONTEXT_APP);
+             msg->setRequestId(contAppMsg->getRequestId());
+             msg->setSuccess(false);
+             processingTime += instantiationTime;
+             scheduleAt(simTime() + processingTime, msg);
+
+             EV << "ESME:processingTime " << processingTime << endl;
+             return false;
+         }
+
+         EV << "MecOrchestrator::startMECApp - new MEC application with name: " << appInfo->instanceId << " instantiated on MEC host []"<< newMecApp.mecHost << " at "<< appInfo->endPoint.addr.str() << ":" << appInfo->endPoint.port << endl;
+
+
+         newMecApp.mecAppAddress = appInfo->endPoint.addr;
+         newMecApp.mecAppPort = appInfo->endPoint.port;
+         newMecApp.mecAppIsntanceId = appInfo->instanceId;
+         newMecApp.contextId = contextIdCounter;
+         meAppMap[contextIdCounter] = newMecApp;
+
+         Enter_Method("relocateMECApp() scheduling event");
+
+         MECOrchestratorMessage *msg = new MECOrchestratorMessage("MECOrchestratorMessage");
+         msg->setContextId(contextIdCounter);
+         msg->setType(CREATE_CONTEXT_APP);
+         msg->setRequestId(contAppMsg->getRequestId());
+         msg->setSuccess(true);
+
+         contextIdCounter++;
+
+         processingTime += 5;
+         scheduleAt(simTime() + processingTime, msg);
+
+         delete appInfo;
+
+         return true;
+    }
+
+    else
+        {
+            //throw cRuntimeError("MecOrchestrator::startMECApp - A suitable MEC host has not been selected");
+            EV << "MecOrchestrator::startMECApp - A suitable MEC host has not been selected" << endl;
+            MECOrchestratorMessage *msg = new MECOrchestratorMessage("MECOrchestratorMessage");
+            msg->setType(CREATE_CONTEXT_APP);
+            msg->setRequestId(contAppMsg->getRequestId());
+            msg->setSuccess(false);
+            processingTime += instantiationTime/2;
+           // scheduleAt(simTime() + processingTime, msg);
+
+            return false;
+        }
+
+
+}
+
+//L2S-ESME
+
+//L2S-ESME
+void MecOrchestrator::terminateAfterRelocate(UALCMPMessage*msg, int vehicleId, cModule* mecHost){
+    //EV << "MecOrchestrator::terminateMECApp -After relocation..." << endl;
+
+    OFile.open("output.txt", std::ios::app);
+
+        if (OFile.is_open()) {
+            OFile << "in terminate after relocate function " << std::endl;
+            OFile.close();
+        }
+
+    DeleteContextAppMessage* contAppMsg = check_and_cast<DeleteContextAppMessage*>(msg);
+
+    int contextId = contAppMsg->getContextId();
+
+    if(meAppMap.empty() || (meAppMap.find(contextId) == meAppMap.end()))
+    {
+        //it has already been deleted
+        EV << "MecOrchestrator::stopMECApp - \tWARNING Mec Application ["<< meAppMap[contextId].mecUeAppID <<"] not found!" << endl;
+        sendDeleteAppContextAck(false, contAppMsg->getRequestId(), contextId);
+        return;
+    }
+
+     // call the methods of resource manager and virtualization infrastructure of the selected mec host to deallocate the resources
+     //L2S-ESME
+     cModule* PM = findPMbyMEChost(mecHost, meAppMap);
+     //L2S-ESME
+     MecPlatformManager* mecpm = check_and_cast<MecPlatformManager*>(PM);
+//     VirtualisationInfrastructureManager* vim = check_and_cast<VirtualisationInfrastructureManager*>(meAppMap[contextId].vim);
+
+     OFile.open("output.txt", std::ios::app);
+
+     if (OFile.is_open()) {
+         OFile << "Access the mecPM: "<< mecHost << std::endl;
+         OFile.close();
+     }
+
+     DeleteAppMessage* deleteAppMsg = new DeleteAppMessage();
+     deleteAppMsg->setUeAppID(meAppMap[contextId].mecUeAppID);
+
+     bool isTerminated;
+
+     isTerminated =  mecpm->terminateMEApp(deleteAppMsg);
+
+     OFile.open("output.txt", std::ios::app);
+
+          if (OFile.is_open()) {
+              OFile << "isTerminated ?: "<< isTerminated << std::endl;
+              OFile.close();
+          }
+
+
+     Enter_Method("terminateAfterRelocate() scheduling event");
+     MECOrchestratorMessage *mecoMsg = new MECOrchestratorMessage("MECOrchestratorMessage");
+     mecoMsg->setType(DELETE_CONTEXT_APP);
+     mecoMsg->setRequestId(contAppMsg->getRequestId());
+     mecoMsg->setContextId(contAppMsg->getContextId());
+     if(isTerminated)
+     {
+         EV << "MecOrchestrator::stopMECApp - mec Application ["<< meAppMap[contextId].mecUeAppID << "] removed"<< endl;
+         meAppMap.erase(contextId);
+         mecoMsg->setSuccess(true);
+
+         OFile.open("output.txt", std::ios::app);
+
+          if (OFile.is_open()) {
+              OFile << "if isTerminated?: "<< isTerminated << std::endl;
+              OFile.close();
+          }
+
+     }
+     else
+     {
+         EV << "MecOrchestrator::stopMECApp - mec Application ["<< meAppMap[contextId].mecUeAppID << "] not removed"<< endl;
+         mecoMsg->setSuccess(false);
+
+         OFile.open("output.txt", std::ios::app);
+
+                   if (OFile.is_open()) {
+                       OFile << "if isTerminated?: "<< isTerminated << std::endl;
+                       OFile.close();
+                   }
+     }
+
+    double processingTime = terminationTime;
+    scheduleAt(simTime() + processingTime, mecoMsg);
+
+    OFile.open("output.txt", std::ios::app);
+
+    if (OFile.is_open()) {
+        OFile << "The initial MecApp terminated - contextId: "<< contAppMsg->getContextId() << std::endl;
+        OFile.close();
+    }
+
+}
+
+//L2S-ESME
+cModule* MecOrchestrator::findPMbyMEChost(cModule* mecHost, const std::map<int, mecAppMapEntry>& meAppMap)const
+{
+    for (const auto& entry : meAppMap) {
+           if (entry.second.mecHost == mecHost) {
+               return entry.second.mecpm;  // Return the mecpm of the matched mecHost
+           }
+       }
+
+}
+
+int MecOrchestrator::findMecUeAppIDbycontextId(int contextId, const std::map<int, mecAppMapEntry>& meAppMap)const
+{
+    for (const auto& entry : meAppMap) {
+               if (entry.second.contextId == contextId) {
+                   return entry.second.mecUeAppID;  // Return the MecApp Id
+               }
+           }
+
+}
+//L2S-ESME
 void MecOrchestrator::sendCreateAppContextAck(bool result, unsigned int requestSno, int contextId)
 {
     EV << "MecOrchestrator::sendCreateAppContextAck - result: "<< result << " reqSno: " << requestSno << " contextId: " << contextId << endl;
     CreateContextAppAckMessage *ack = new CreateContextAppAckMessage();
     ack->setType(ACK_CREATE_CONTEXT_APP);
+
+
     if(result)
     {
         if(meAppMap.empty() || meAppMap.find(contextId) == meAppMap.end())
@@ -392,9 +752,28 @@ void MecOrchestrator::sendCreateAppContextAck(bool result, unsigned int requestS
         uri << mecAppStatus.mecAppAddress.str()<<":"<<mecAppStatus.mecAppPort;
 
         ack->setAppInstanceUri(uri.str().c_str());
+
+        OFile.open("output.txt", std::ios::app);
+
+        if (OFile.is_open()) {
+            OFile << "Send Create Context ACK, the contextId is: "<< contextId <<"and the RequestId is:" << requestSno << std::endl;
+            OFile.close();
+        }
+
+        int Id;
+        Id = findMecUeAppIDbycontextId(contextId, meAppMap);
+
+        OFile.open("request.txt", std::ios::app);
+
+        if (OFile.is_open()) {
+            OFile << "MecAppId: "<< Id << ";" << "requestId: "<< requestSno << std::endl;
+            OFile.close();
+        }
+
     }
     else
     {
+        ack->setRequestId(requestSno);
         ack->setSuccess(false);
     }
     send(ack, "toUALCMP");
@@ -508,6 +887,179 @@ void MecOrchestrator::registerMecService(ServiceDescriptor& serviceDescriptor) c
         }
     }
 }
+
+//L2S-ESME
+int MecOrchestrator::findContextIdByMecUeAppID(int mecUeAppID, const std::map<int, mecAppMapEntry>& meAppMap) const
+{
+    for (const auto& entry : meAppMap) {
+        if (entry.second.mecUeAppID == mecUeAppID) {
+            return entry.second.contextId;  // Return the matching contextId
+        }
+    }
+    return -1;  // Return -1 if not found
+}
+
+//L2S-ESME
+//L2S-ESME
+std::string MecOrchestrator::findDIdByMecUeAppID(int mecUeAppID, const std::map<int, mecAppMapEntry>& meAppMap) const
+{
+    for (const auto& entry : meAppMap) {
+        if (entry.second.mecUeAppID == mecUeAppID) {
+
+            OFile.open("output.txt", std::ios::app);
+
+            if (OFile.is_open()) {
+                OFile << "The initial MEC Host : "<< entry.second.mecHost << std::endl;
+                OFile.close();
+            }
+            return entry.second.appDId;  // Return the matching application Descriptor ID
+        }
+    }
+    return "";  // Return empty string if not found
+}
+
+//L2S-ESME
+int MecOrchestrator::checkMecHost(int vehicleId, cModule* mecHost, const std::map<int, mecAppMapEntry>& meAppMap) const
+{
+
+    for (const auto& entry : meAppMap) {
+        if (entry.second.mecUeAppID == vehicleId && entry.second.mecHost == mecHost) {
+            return 1;
+        }
+    }
+    return -1;  // Return -1 if not found
+}
+
+//L2S-ESME
+
+//L2S-ESME
+cModule* MecOrchestrator::findMecByMecUeAppID(int vehicleId, const std::map<int, mecAppMapEntry>& meAppMap)const
+{
+    for (const auto& entry : meAppMap) {
+            if (entry.second.mecUeAppID == vehicleId) {
+                return entry.second.mecHost;
+            }
+        }
+}
+
+//L2S-ESME
+void MecOrchestrator::sendMigrationNotification(int vehicleId)
+{
+
+    EV << "MecOrchestrator::Relocation:"<< vehicleId << endl;
+
+    OFile.open("output.txt", std::ios::app);  // Open file for appending
+
+    if (OFile.is_open()) {
+        OFile << "The vehicle Id successfully received by the Orchestrator, it is : "<< vehicleId << std::endl;
+        OFile.close();
+    }
+
+    OFile.open("Migrate.txt", std::ios::app);  // Open file for appending
+
+    if (OFile.is_open()) {
+        OFile << "VId: "<< vehicleId << std::endl;
+        OFile.close();
+    }
+
+    int contextId;
+    contextId = findContextIdByMecUeAppID(vehicleId, meAppMap);
+
+    if (contextId != -1) {
+        EV << "Found contextId: " << contextId << endl;
+    } else {
+        EV<< "mecUeAppID not found in the map." << endl;
+    }
+
+    OFile.open("output.txt", std::ios::app);  // Open file for appending
+
+    if (OFile.is_open()) {
+        OFile << "The contextId before relocate : "<< contextId << std::endl;
+        OFile.close();
+    }
+
+    //Pre-Copy of state data before migration
+    cModule* MECHost = findMecByMecUeAppID(vehicleId, meAppMap); //Save the initial MEC Host
+    processSpeedFile(MECHost); //Using this function, we are saving the vId with the current MEC host and the vehicle speed (Function in InfoFunctions.h)
+
+
+    //Select the new MEC Host
+    //Allocate the MEC app in the new MEC Host
+    CreateContextAppMessage* createContext = new CreateContextAppMessage();
+    createContext->setOnboarded(true);
+    createContext->setDevAppId(std::to_string(vehicleId).c_str());
+    std::string appDId;
+    appDId = findDIdByMecUeAppID(vehicleId, meAppMap);
+    createContext->setAppDId(appDId.c_str());
+
+    //Teesssttttt!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    //We should read the request Id from a txt file
+    int targetMecAppId = vehicleId;
+    std::ifstream inputFile("request.txt");
+
+    int mecId;
+    int reqId;
+    bool found = false;
+    std::string line;
+
+    while (std::getline(inputFile, line)) {
+        std::istringstream iss(line);
+        std::string label;
+        char delimiter;
+
+        if (iss >> label >> mecId >> delimiter >> label >> reqId && mecId == targetMecAppId) {
+            found = true;
+            break;
+        }
+    }
+    inputFile.close();
+    int savedRequestId;
+    if (found) {
+            // Save the requestIdentifier to use it later
+
+            savedRequestId= reqId;
+
+        }
+    createContext->setRequestId(savedRequestId);
+    //Test to have the correct request Id!!!!!!!!!!!!!!
+
+    //Call the Relocation function
+    bool Relocate = relocateMECApp(createContext);
+
+    OFile.open("output.txt", std::ios::app);  // Open file for appending
+
+       if (OFile.is_open()) {
+           OFile << "The app is allocate ? "<< Relocate << std::endl;
+           OFile.close();
+       }
+
+
+    //Sleep
+    //std::this_thread::sleep_for(std::chrono::seconds(100));
+
+    /*if (Relocate == 1){
+        //Send the new MEC address to the vehicle
+           Enter_Method("sendMigrationNotification() scheduling event");
+           DeleteContextAppMessage * deleteContext = new DeleteContextAppMessage();
+           deleteContext->setRequestId(0); //Test
+           deleteContext->setType(DELETE_CONTEXT_APP);
+           deleteContext->setContextId(contextId);
+
+           OFile.open("output.txt", std::ios::app);  // Open file for appending
+
+                 if (OFile.is_open()) {
+                     OFile << "Create Delete message: "<< contextId << std::endl;
+                     OFile.close();
+                 }
+
+            scheduleAt(simTime() + 10, deleteContext);
+            //terminateAfterRelocate(deleteContext, vehicleId, MECHost);
+
+    }*/
+
+
+}
+
 
 void MecOrchestrator::onboardApplicationPackages()
 {

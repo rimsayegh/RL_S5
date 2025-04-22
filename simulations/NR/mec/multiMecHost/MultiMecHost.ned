@@ -35,7 +35,9 @@ network MultiMecHost
     parameters:
         int numUe = default(1);
         int numBgCells = default(0);
-        @display("i=block/network2;bgb=1088.032,678.896;bgi=background/pisa");
+        @display("i=block/network2;bgb=2500.0225,2500.6475;bgi=background/pisa");
+        
+        
     submodules:
         channelControl: LteChannelControl {
             @display("p=50,25;is=s");
@@ -53,13 +55,13 @@ network MultiMecHost
             @display("p=50.993748,258.7;is=s");
         }
         upf: Upf {
-            @display("p=499.59,131.04");
+            @display("p=1300.59,131.04");
         }
         iUpf1: Upf {
-            @display("p=389.025,247.06499");
+            @display("p=1200.025,247.06499");
         }
         iUpf2: Upf {
-            @display("p=603.33,247.06499");
+            @display("p=1550.545,247.06499");
         }
         gnb1: gNodeB {
             @display("p=249.795,395.85;is=vl");
@@ -76,16 +78,16 @@ network MultiMecHost
 
         //# MEC modules
         mecHost1: MECHost {
-            @display("p=248.43,247.06499");
+            @display("p=1050.43,247.06499");
         }
         mecHost2: MECHost {
-            @display("p=748.01996,247.06499");
+            @display("p=1700.14,247.06499");
         }
         mecOrchestrator: MecOrchestrator {
-            @display("p=249.795,73.71");
+            @display("p=900.73,73.71");
         }
         ualcmp: UALCMP {
-            @display("p=389.025,73.71");
+            @display("p=1200,73.71");
         }
 
     connections:

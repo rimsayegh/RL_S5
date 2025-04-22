@@ -18,7 +18,13 @@ simple MecRTVideoStreamingReceiver like IMECApp, IApp
 {
     parameters:
         @display("i=block/app;is=s");
-  			
+  		
+  		@signal[startVideoAppDelay];
+        @statistic[startVideoAppDelay](title="Start video App Message Delay"; unit="s"; source="startVideoAppDelay"; record=mean,vector);  	
+       
+        //@signal[processingVideoFrameDelay];
+      //  @statistic[processingVideoFrameDelay](title="calculate the processing Time in the MEC"; unit="s"; source="processingDelay"; record=mean,vector);  	
+        
         int packetSize = default(10);
         string interfaceTableModule = default("");
         

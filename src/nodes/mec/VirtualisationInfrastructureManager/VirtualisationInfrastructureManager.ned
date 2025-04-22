@@ -26,7 +26,7 @@ simple VirtualisationInfrastructureManager
         @display("i=block/control");
         
         int mp1Port = default(10021);
-        string scheduling = default("segregation");
+        string scheduling = default("fair");
         
     gates:
         input virtualisationManagerIn;

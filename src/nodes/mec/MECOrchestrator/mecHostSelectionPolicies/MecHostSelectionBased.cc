@@ -13,6 +13,10 @@
 #include "nodes/mec/MECPlatformManager/MecPlatformManager.h"
 #include "nodes/mec/VirtualisationInfrastructureManager/VirtualisationInfrastructureManager.h"
 
+#include <fstream>
+#include <iostream>
+
+std::ofstream UMFile;
 
 MecHostSelectionBased::MecHostSelectionBased(MecOrchestrator* mecOrchestrator, int index):SelectionPolicyBase(mecOrchestrator)
 {
@@ -31,9 +35,20 @@ cModule* MecHostSelectionBased::findBestMecHost(const ApplicationDescriptor& app
     }
     else
     {
+        ResourceDescriptor resources = appDesc.getVirtualResources();
         bestHost = mecOrchestrator_->mecHosts.at(mecHostIndex_);
         EV << "MecHostSelectionBased::findBestMecHost - MEC host ["<< bestHost->getName() << "] has been chosen as the best Mec Host" << endl;
+
+        UMFile.open("Util.txt", std::ios::app);  // Open file for appending
+        if (UMFile.is_open()) {
+            UMFile << "The : " << bestHost << " , "<< " CPU "  << resources.cpu << std::endl;
+            UMFile << "The : " << bestHost << " , "<< " RAM "  << resources.ram << std::endl;
+            UMFile << "The : " << bestHost << " , "<< " Disk "  << resources.disk << std::endl;
+            UMFile.close();
+        }
     }
+    VirtualisationInfrastructureManager* vim = check_and_cast<VirtualisationInfrastructureManager*>(bestHost->getSubmodule("vim"));
+    vim->PrintResources();
     return bestHost;
 }
 

@@ -35,6 +35,7 @@ class DeviceAppStartPacket extends DeviceAppPacket
 	string mecAppName;
 	string mecAppProvider;
 	string appPackageSource;
+	simtime_t payloadTimestamp;
 }
 
 
@@ -50,6 +51,7 @@ class DeviceAppStartAckPacket extends DeviceAppPacket
     string ipAddress;
     string reason;
 	int port;
+	simtime_t payloadTimestamp;
 }
 
 class DeviceAppStopAckPacket extends DeviceAppPacket

@@ -64,6 +64,21 @@ class UEWarningAlertApp: public cSimpleModule
     int mecAppPort_;
 
     std::string mecAppName;
+    //Defined to calculate the delay
+    omnetpp::simsignal_t alertMECDelay_;
+    omnetpp::simsignal_t alertRcvdMsg_;
+    omnetpp::simsignal_t initDelay_;
+    omnetpp::simsignal_t stopDelay_;
+
+    omnetpp::simtime_t delaySum;
+    omnetpp::simtime_t initdelaySum;
+    omnetpp::simtime_t stopdelaySum;
+
+    omnetpp::simtime_t Rimo;
+
+    long nrReceived;
+    long initnrReceived;
+    long stopnrReceived;
 
     // mobility informations
     cModule* ue;

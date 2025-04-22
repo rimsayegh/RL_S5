@@ -73,6 +73,15 @@ class MecRTVideoStreamingReceiver : public MecAppBase
     // reference to the UE app module, for statistic purposes (statistics will be recorded at the UE side)
     cModule* ueAppModule_;
 
+    // Added by L2S/ESME
+    omnetpp::simsignal_t startVideoAppDelay_;
+
+    omnetpp::simtime_t startvideoDelaySum;
+
+    long startnbReceived;
+
+
+
     // signals
     simsignal_t e2eDelaySegment_;
     simsignal_t interArrTime_;

@@ -46,3 +46,9 @@ message DeleteContextAppAckMessage extends UALCMPMessage
     bool success;
 	int contextId;
 }
+
+message TerminateContextAppMessage extends UALCMPMessage
+{
+	int contextId;
+}
+

@@ -145,6 +145,10 @@ void RTVideoStreamingSender::initialize(int stage)
     positionSignalY = registerSignal("positionY");
     positionSignalZ = registerSignal("positionZ");
     mobilityStats_ = new cMessage("mobilityStats");
+    initvideoDelay_ = registerSignal("initvideoDelay");
+
+    initvnrReceived = 0;
+    initvideodelaySum = 0;
     scheduleAfter(mobilityUpdateInterval_, mobilityStats_);
 }
 
@@ -333,6 +337,9 @@ void RTVideoStreamingSender::sendSessionStartMessage()
 {
     inet::Packet* pkt = new inet::Packet("RealTimeVideoStreamingAppPacket");
     auto startMsg = inet::makeShared<StartSessionRealTimeVideoStreamingAppPacket>();
+    //Added by L2S/ESME
+    startMsg->addTagIfAbsent<inet::CreationTimeTag>()->setCreationTime(simTime());
+
     startMsg->setType(START_RTVIDEOSTREAMING_SESSION);
     startMsg->setFps(_framesPerSecond);
     startMsg->setSessionId(sessionId_);
@@ -349,6 +356,9 @@ void RTVideoStreamingSender::sendStartMessage()
 {
     inet::Packet* pkt = new inet::Packet("RealTimeVideoStreamingAppPacket");
     auto startMsg = inet::makeShared<StartRealTimeVideoStreamingAppPacket>();
+    //Added by L2S/ESME
+    startMsg->addTagIfAbsent<inet::CreationTimeTag>()->setCreationTime(simTime());
+
     startMsg->setType(START_RTVIDEOSTREAMING);
     startMsg->setFps(_framesPerSecond);
     startMsg->setChunkLength(inet::B(10));
@@ -651,6 +661,13 @@ void RTVideoStreamingSender::handleAckStartMECApp(cMessage* msg)
             scheduleAt(simTime() + stopTime, selfRTVideoStreamingAppStop_);
             EV << "RTVideoStreamingSender::handleAckStartMECApp - Starting sendStopMECApp() in " << stopTime << " seconds " << endl;
         }
+        simtime_t initVideodelay = simTime() - 2;
+        emit(initvideoDelay_, initVideodelay);
+        // emit(alertRcvdMsg_, (long)1);
+        initvnrReceived++;
+        initvideodelaySum+=initVideodelay;
+
+        EV <<"] initDelay[" << initVideodelay << "]" << endl;
     }
     else
     {

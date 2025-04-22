@@ -15,6 +15,7 @@ import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.networklayer.ipv4.RoutingTableRecorder;
 import inet.node.ethernet.Eth10G;
 import simu5g.world.radio.LteChannelControl;
+import inet.node.inet.StandardHost;
 import simu5g.common.binder.Binder;
 import simu5g.common.carrierAggregation.CarrierAggregation;
 import simu5g.nodes.Upf;
@@ -23,66 +24,65 @@ import simu5g.nodes.NR.NRUe;
 import simu5g.nodes.mec.MECHost;
 import simu5g.nodes.mec.MECOrchestrator.MecOrchestrator;
 import simu5g.nodes.mec.UALCMP.UALCMP;
-
+import simu5g.nodes.backgroundCell.BackgroundCell;
+import simu5g.world.radio.LteChannelControl;
 
 network singleMecHost
 {
     parameters:
-        @display("i=block/network2;bgb=811.0225,507.6475;bgi=background/pisa");
+        int numUe = default(1);
+        int numBgCells = default(0);
+        @display("i=block/network2;bgb=2500.0225,2500.6475;bgi=background/pisa");
 
-        int numUes = default(0);
-
-        double playgroundSizeX @unit(m); // x size of the area the nodes are in (in meters)
-        double playgroundSizeY @unit(m); // y size of the area the nodes are in (in meters)
-        double playgroundSizeZ @unit(m); // z size of the area the nodes are in (in meters)
 
     submodules:
-
+        channelControl: LteChannelControl {
+            @display("p=50,25;is=s");
+        }
         routingRecorder: RoutingTableRecorder {
-            @display("p=690,104.88;is=s");
+            @display("p=50,75;is=s");
         }
         configurator: Ipv4NetworkConfigurator {
-            @display("p=690,184.92;is=s");
-        }
-        channelControl: LteChannelControl {
-            @display("p=690,24.84;is=s");
+            @display("p=50,125");
         }
         binder: Binder {
-            @display("p=690,264.96;is=s");
+            @display("p=50,175;is=s");
         }
         carrierAggregation: CarrierAggregation {
-            @display("p=691.38,342.24;is=s");
+            @display("p=50.993748,258.7;is=s");
         }
         upf: Upf {
-            @display("p=545.0638,249.77875");
+            @display("p=1300.59,131.04");
         }
         iUpf: Upf {
-            @display("p=352.92624,249.77875");
+            @display("p=1500,247.06499");
         }
-        gNodeB1: gNodeB {
-            @display("p=140,250;is=vl");
+        gnb: gNodeB {
+            @display("p=249.795,395.85;is=vl");
         }
-        ue[numUes]: NRUe {
-            @display("p=237.64375,310.45377");
+        bgCell[numBgCells]: BackgroundCell {
+            @display("p=249.795,577.39496;is=vl");
         }
-        //# MEC module
+        ue[numUe]: NRUe {
+            @display("p=1500,481.845");
+        }
+
+        //# MEC modules
         mecHost: MECHost {
-            @display("p=352.92624,145.62;is=l");
+            @display("p=1350,255.408");
         }
 
         mecOrchestrator: MecOrchestrator {
-            @display("p=544.0525,63.70875;is=l");
+            @display("p=900,73.71");
         }
-
         ualcmp: UALCMP {
-            @display("p=545.0638,158.76625;i=device/smallrouter");
+            @display("p=1200,73.71");
         }
 
-
-    connections allowunconnected:
+    connections:
 
         upf.pppg++ <--> Eth10G <--> iUpf.pppg++;
-        iUpf.pppg++ <--> Eth10G <--> gNodeB1.ppp;
+        iUpf.pppg++ <--> Eth10G <--> gnb.ppp;
         ualcmp.ppp++ <--> Eth10G <--> upf.filterGate;
 
         ualcmp.toMecOrchestrator --> mecOrchestrator.fromUALCMP;

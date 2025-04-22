@@ -54,6 +54,7 @@ struct mecAppMapEntry
 
 };
 
+
 class UALCMPMessage;
 class MECOrchestratorMessage;
 class SelectionPolicyBase;
@@ -77,7 +78,11 @@ class MecOrchestrator : public cSimpleModule
     friend class MecServiceSelectionBased;
     friend class AvailableResourcesSelectionBased;
     friend class MecHostSelectionBased;
-
+    //L2S-ESME
+    friend class BestSelectionBased;
+    friend class DLBM;
+    friend class RL;
+    //L2S-ESME
 
     SelectionPolicyBase* mecHostSelectionPolicy_;
 
@@ -95,6 +100,8 @@ class MecOrchestrator : public cSimpleModule
     std::map<int, mecAppMapEntry> meAppMap;
     std::map<std::string, ApplicationDescriptor> mecApplicationDescriptors_;
 
+    std::map<int, mecAppMapEntry> TerminateMap;
+
     int contextIdCounter;
 
     double onboardingTime;
@@ -106,6 +113,14 @@ class MecOrchestrator : public cSimpleModule
         const ApplicationDescriptor* getApplicationDescriptorByAppName(std::string& appName) const;
         const std::map<std::string, ApplicationDescriptor>* getApplicationDescriptors() const { return &mecApplicationDescriptors_;}
 
+        // Method to add a new vehicle allocation
+        //void addVehicleAllocation(const std::string& vehicleId, const std::string& mecHostId, const std::string& appDescription);
+
+        // Method to retrieve vehicle allocation based on vehicle ID
+        //VehicleAllocationInfo getVehicleAllocation(const std::string& vehicleId) const;
+
+        // Method to remove vehicle allocation based on vehicle ID
+        //void removeVehicleAllocation(const std::string& vehicleId);
         /*
          * This method registers the MEC service on all the Service Registry of the MEC host associated
          * with the MEC system
@@ -113,6 +128,9 @@ class MecOrchestrator : public cSimpleModule
          * @param ServiceDescriptor descriptor of the MEC service to register
          */
         void registerMecService(ServiceDescriptor&) const;
+
+        //L2S-ESME
+        void sendMigrationNotification(int vehicleId);
 
     protected:
 
@@ -125,6 +143,11 @@ class MecOrchestrator : public cSimpleModule
         void handleUALCMPMessage(cMessage* msg);
 
         // handling CREATE_CONTEXT_APP type
+
+        //L2S-ESME
+        void preCopyMECApp(int contextId, cModule* targetMecHost);
+        //L2S-ESME
+
         // it selects the most suitable MEC host and calls the method of its MEC platform manager to require
         // the MEC app instantiation
         void startMECApp(UALCMPMessage*);
@@ -134,6 +157,11 @@ class MecOrchestrator : public cSimpleModule
         // to delete the MEC app
         void stopMECApp(UALCMPMessage*);
 
+        //L2S-ESME
+        //it re-locate the MEC App after pre-Copy
+        bool relocateMECApp(UALCMPMessage*);
+        void terminateAfterRelocate(UALCMPMessage*, int vehicleId, cModule* mecHost);
+        //L2S-ESME
 
         // sending ACK_CREATE_CONTEXT_APP or ACK_DELETE_CONTEXT_APP
         void sendCreateAppContextAck(bool result, unsigned int requestSno, int contextId = -1);
@@ -176,6 +204,16 @@ class MecOrchestrator : public cSimpleModule
          * @return ApplicationDescriptor structure of the MEC app descriptor
          */
         const ApplicationDescriptor& onboardApplicationPackage(const char* fileName);
+
+        //L2S-ESME
+        // for finding contextId using mecUeAppID
+        int findContextIdByMecUeAppID(int mecUeAppID, const std::map<int, mecAppMapEntry>& meAppMap) const;
+        std::string findDIdByMecUeAppID(int mecUeAppID, const std::map<int, mecAppMapEntry>& meAppMap) const;
+        int checkMecHost(int vehicleId, cModule* mecHost, const std::map<int, mecAppMapEntry>& meAppMap)const;
+        cModule* findMecByMecUeAppID(int vehicleId, const std::map<int, mecAppMapEntry>& meAppMap)const;
+        cModule* findPMbyMEChost(cModule* mecHost, const std::map<int, mecAppMapEntry>& meAppMap)const;
+        int findMecUeAppIDbycontextId(int contextId, const std::map<int, mecAppMapEntry>& meAppMap)const;
+
     };
 
 #endif

@@ -70,7 +70,7 @@ void WarningAlertPacketSerializer::serialize(MemoryOutputStream& stream, const P
     {
         auto alertPk = staticPtrCast<const WarningAlertPacket>(chunk);
         stream.writeByte((uint8_t) 2);
-
+//
         double xCoord = alertPk->getPositionX();
         double yCoord = alertPk->getPositionY();
 
@@ -80,7 +80,7 @@ void WarningAlertPacketSerializer::serialize(MemoryOutputStream& stream, const P
         stream.writeByte((uint8_t) scoords.size()+1);
         stream.writeByte((uint8_t) alertPk->getDanger());
         stream.writeString(scoords);
-
+//
         int64_t remainders = B(alertPk->getChunkLength() - (stream.getLength() - startPosition)).get();
         if (remainders < 0)
             throw cRuntimeError("Warning application packet length = %d smaller than required %d bytes", (int)B(alertPk->getChunkLength()).get(), (int)B(stream.getLength() - startPosition).get());

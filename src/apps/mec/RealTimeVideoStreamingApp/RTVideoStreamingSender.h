@@ -140,6 +140,11 @@ class RTVideoStreamingSender: public cSimpleModule
     omnetpp::simsignal_t positionSignalZ;
 
     omnetpp::simsignal_t velocitySignal;
+
+    omnetpp::simsignal_t initvideoDelay_;
+    omnetpp::simtime_t initvideodelaySum;
+    long initvnrReceived;
+
     double mobilityUpdateInterval_; // send pos and speed info
 
     FragmentedFrameStatus fragFrameStatus_;

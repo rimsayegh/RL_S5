@@ -12,9 +12,13 @@
 #include "ServiceRegistry.h"
 #include "inet/networklayer/common/L3AddressResolver.h"
 #include "common/utils/utils.h"
-
+#include <fstream>
+//emulation debug
+#include <iostream>
 
 Define_Module(ServiceRegistry);
+
+std::ofstream SRFile;
 
 using namespace omnetpp;
 
@@ -60,6 +64,10 @@ void ServiceRegistry::initialize(int stage)
     EV << "ServiceRegistry::initialize" << endl;
 
     serviceName_ = par("serviceName").stringValue();
+
+    requestQueueSizeSignal_ = registerSignal("requestQueueSize");
+    responseTimeSignal_ = registerSignal("responseTime");
+
 
     requestServiceTime_ = par("requestServiceTime");
     requestService_ = new cMessage("serveRequest");
@@ -209,6 +217,7 @@ void ServiceRegistry::registerMecService(const ServiceDescriptor& servDesc)
     /*
      * create a ServiceInfo object to maintain the service information
      */
+    EV << "ServiceRegistry::Rim - "<< servDesc.name.c_str()<< "Hela" << endl;
 
     EndPointInfo endPoint(servDesc.addr.str(), servDesc.port);
     TransportInfo tInfo(servDesc.transportId, servDesc.transportName, servDesc.transportType, servDesc.transportProtocol, endPoint);
@@ -224,6 +233,17 @@ void ServiceRegistry::registerMecService(const ServiceDescriptor& servDesc)
     ServiceInfo servInfo(serInstanceId, servDesc.name, catRef, servDesc.version, "ACTIVE" , tInfo, servDesc.serialize, servDesc.mecHostname ,servDesc.scopeOfLocality , servDesc.isConsumedLocallyOnly, isLocal);
 
     mecServices_.push_back(servInfo);
+
+    /*SRFile.open("serviceR.txt", std::ios::app);
+
+    if (SRFile.is_open()) {
+          SRFile << "the mec services vector: "<<  mecServices_.size() << std::endl;
+          for (size_t i = 0; i < mecServices_.size(); ++i) {
+                          ServiceInfo service = mecServices_[i];
+                          SRFile << "Service " << i + 1 << ": " << service.getName() << std::endl;
+                      }
+          SRFile.close();
+      }*/
 
     EV << "ServiceRegistry::registerMeService - "<< servInfo.toJson().dump(2) << "\nadded!" << endl;
 

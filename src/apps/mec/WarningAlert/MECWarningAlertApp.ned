@@ -34,8 +34,13 @@ simple MECWarningAlertApp like IMECApp, IApp
 {
     parameters:
         @display("i=block/app;is=s");
-  			
-        int packetSize = default(10);
+  		@signal[startAppDelay];
+        @statistic[startAppDelay](title="Start Message Delay"; unit="s"; source="startAppDelay"; record=mean,vector);  	
+        
+        @signal[processingDelay];
+        @statistic[processingDelay](title="calculate the processing Time in the MEC"; unit="s"; source="processingDelay"; record=mean,vector);  	
+        
+        int packetSize = default(100);
         string interfaceTableModule = default("");
         
         int mecAppIndex;

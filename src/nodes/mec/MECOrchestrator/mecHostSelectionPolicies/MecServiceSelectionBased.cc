@@ -12,6 +12,11 @@
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/MecServiceSelectionBased.h"
 #include "nodes/mec/MECPlatformManager/MecPlatformManager.h"
 #include "nodes/mec/VirtualisationInfrastructureManager/VirtualisationInfrastructureManager.h"
+#include <fstream>
+#include <iostream>
+#include <iomanip>
+
+std::ofstream USFile;
 
 cModule* MecServiceSelectionBased::findBestMecHost(const ApplicationDescriptor& appDesc)
 {
@@ -25,6 +30,7 @@ cModule* MecServiceSelectionBased::findBestMecHost(const ApplicationDescriptor& 
        VirtualisationInfrastructureManager *vim = check_and_cast<VirtualisationInfrastructureManager*> (mecHost->getSubmodule("vim"));
        ResourceDescriptor resources = appDesc.getVirtualResources();
        bool res = vim->isAllocable(resources.ram, resources.disk, resources.cpu);
+       vim->PrintResources();
        if(!res)
        {
            EV << "MecServiceSelectionBased::findBestMecHost - MEC host ["<< mecHost->getName() << "] has not got enough resources. Searching again..." << endl;
@@ -71,6 +77,16 @@ cModule* MecServiceSelectionBased::findBestMecHost(const ApplicationDescriptor& 
     else if(bestHost == nullptr)
        EV << "MecServiceSelectionBased::findBestMecHost - no MEC host found"<< endl;
 
+    ResourceDescriptor resources = appDesc.getVirtualResources();
+    USFile.open("Util.txt", std::ios::app);  // Open file for appending
+    if (USFile.is_open()) {
+        USFile << "The : " << bestHost << " , "<< " CPU "  << resources.cpu << std::endl;
+        USFile << "The : " << bestHost << " , "<< " RAM "  << resources.ram << std::endl;
+        USFile << "The : " << bestHost << " , "<< " Disk "  << resources.disk << std::endl;
+        USFile.close();
+    }
+    //VirtualisationInfrastructureManager* vim = check_and_cast<VirtualisationInfrastructureManager*>(bestHost->getSubmodule("vim"));
+    //vim->PrintResources();
     return bestHost;
 
 }

@@ -5,9 +5,9 @@
 "appInfoName" : "appInfoName_",
 "appDescription" : "appDescription_",
 "virtualComputeDescriptor" :{
-    "virtualDisk": 10,
-    "virtualCpu" : 1500,
-    "virtualMemory":10
+    "virtualDisk": 500,
+    "virtualCpu" : 1,
+    "virtualMemory":500
     },
 "appServiceRequired": [
     {

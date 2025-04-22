@@ -27,19 +27,26 @@ simple MecOrchestrator
 {
     parameters:
         @display("i=device/mainframe;bgb=1006.50995,692.76");
-        string selectionPolicy = default("MecServiceBased"); // available policies: "MecHostBased", "MecServiceBased", "AvailableResourcesBased"
+        string selectionPolicy = default("MecServiceBased"); // available policies: "MecHostBased", "MecServiceBased", "AvailableResourcesBased", "BestHostBased", "DLBM"
        	int mecHostIndex = default(0); // to be used with the MecHostBased policybased
 	    string mecHostList = default("");
 	    string mecApplicationPackageList = default("");
 	    
+	    //L2S-ESME 
+	    double alpha = default(1);
+	    double betta = default(1);
+	    double lamda = default(1.5);
 	    // times to simulate lifecycle operations 
-	    double onboardingTime @unit(s) = default(50ms);
-	    double instantiationTime @unit(s) = default(50ms);
-	    double terminationTime @unit(s) = default(50ms);
+	    double onboardingTime @unit(s) = default(2ms);
+	    double instantiationTime @unit(s) = default(2ms);
+	    double terminationTime @unit(s) = default(2ms);
 	
     gates:
                 
         output toUALCMP;
         input fromUALCMP;
+        
+        //input fromLS; //gate to receive message from LocationService    //L2S-ESME
+        //output toLS;  //gate to send message to LocationService    //L2S-ESME
 
 }

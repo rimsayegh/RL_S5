@@ -68,6 +68,14 @@ class MECWarningAlertApp : public MecAppBase
     int size_;
     std::string subId;
 
+
+    omnetpp::simsignal_t startAppDelay_;
+
+    omnetpp::simtime_t startdelaySum;
+
+    long startnrReceived;
+
+
     // circle danger zone
     cOvalFigure * circle;
     double centerPositionX;

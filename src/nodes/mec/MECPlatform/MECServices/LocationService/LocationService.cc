@@ -21,11 +21,14 @@
 #include "nodes/mec/MECPlatform/MECServices/packets/AperiodicSubscriptionTimer.h"
 //#include "apps/mec/MECServices/packets/HttpResponsePacket.h"
 #include "common/utils/utils.h"
+#include <fstream>
 
 
 
 Define_Module(LocationService);
 
+std::ofstream logFile;
+std::ofstream locationFile;
 
 LocationService::LocationService(){
     baseUriQueries_ = "/example/location/v2/queries";
@@ -54,7 +57,23 @@ void LocationService::initialize(int stage)
         LocationSubscriptionPeriod_ = par("LocationSubscriptionPeriod");
 
         subscriptionTimer_ = new AperiodicSubscriptionTimer("subscriptionTimer", 0.1);
+
+        //L2S-ESME
+        omnetpp::cModule* platform = getParentModule();  // MECPlatform is the parent of LocationService
+
+        omnetpp::cModule* MECmodule = platform->getParentModule();
+
+        logFile.open("output.txt", std::ios::app);  // Open file for appending
+        if (!logFile.is_open()) {
+            EV << "Error opening log file!" << endl;
+            return;
+        }
+        logFile << "Simulation started at " << simTime() << std::endl;
+        logFile << "The location service is in the mecHost: "<< MECmodule << std::endl;
+        logFile.close();
+        //L2S-ESME
     }
+
 }
 
 bool LocationService::manageSubscription()
@@ -65,6 +84,28 @@ bool LocationService::manageSubscription()
         EV << "LocationService::manageSubscription() - subscription with id: " << subId << " found" << endl;
         SubscriptionBase * sub = subscriptions_[subId]; //upcasting (getSubscriptionType is in Subscriptionbase)
         sub->sendNotification(currentSubscriptionServed_);
+
+        locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+        if (locationFile.is_open()) {
+
+            locationFile << "The subscription Id: "<< subId << std::endl;
+            locationFile.close();
+        }
+        //L2S-ESME
+        omnetpp::cModule* platform = getParentModule();  // MECPlatform is the parent of LocationService
+
+        omnetpp::cModule* MECmodule = platform->getParentModule();
+
+        logFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+        if (logFile.is_open()) {
+            logFile << "Manage Subscription in the mecHost: "<< MECmodule << "at time: "<< simTime() << std::endl;
+           logFile.close();
+        }
+
+
+        //L2S-ESME
         if(currentSubscriptionServed_!= nullptr)
             delete currentSubscriptionServed_;
         currentSubscriptionServed_ = nullptr;
@@ -250,6 +291,13 @@ void LocationService::handlePOSTRequest(const HttpRequestMessage *currentRequest
     std::string uri = currentRequestMessageServed->getUri();
     std::string body = currentRequestMessageServed->getBody();
 
+    /*locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+    if (locationFile.is_open()) {
+
+        locationFile << "Location Service: handlePostRequest"<< std::endl;
+        locationFile.close();
+    }*/
 //    // uri must be in form example/location/v2/subscriptions/sub_type
 //    // or
 //    // example/location/v2/subscriptions/type/sub_type () e.g /area/circle
@@ -275,12 +323,29 @@ void LocationService::handlePOSTRequest(const HttpRequestMessage *currentRequest
         try
         {
             jsonBody = nlohmann::json::parse(body); // get the JSON structure
+
+            /*locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+            if (locationFile.is_open()) {
+
+                locationFile << "Get the JSON structure????? Yes "<< std::endl;
+                locationFile.close();
+            }*/
+
         }
         catch(nlohmann::detail::parse_error e)
         {
             std::cout << "LocationService::handlePOSTRequest" << e.what() << "\n" << body << std::endl;
             // body is not correctly formatted in JSON, manage it
             Http::send400Response(socket); // bad body JSON
+
+           /* locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+            if (locationFile.is_open()) {
+
+                locationFile << "Get the JSON structure????? No, bad body JSON"<< std::endl;
+                locationFile.close();
+            }*/
             return;
         }
 
@@ -299,11 +364,31 @@ void LocationService::handlePOSTRequest(const HttpRequestMessage *currentRequest
 
             subscriptions_[subscriptionId_] = newSubscription;
 
+            /*locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+            if (locationFile.is_open()) {
+
+                locationFile << "Correct subscription created!!!"<< std::endl;
+                locationFile.close();
+            }*/
+
+
             if(newSubscription->getCheckImmediate())
             {
-                EventNotification *event = newSubscription->handleSubscription();
-                if(event != nullptr)
+               EventNotification *event = newSubscription->handleSubscription();
+
+               /*locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+               if (locationFile.is_open()) {
+
+                   locationFile << "create new subscription"<< std::endl;
+                   locationFile.close();
+               }*/
+
+                if(event != nullptr){
                     newSubscriptionEvent(event);
+                }
+
             }
             //start timer
             subscriptionTimer_->insertSubId(subscriptionId_);
@@ -314,20 +399,82 @@ void LocationService::handlePOSTRequest(const HttpRequestMessage *currentRequest
         else
         {
             delete newSubscription;
+            locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+            if (locationFile.is_open()) {
+
+                locationFile << " res = 0 !!!"<< std::endl;
+                locationFile.close();
+            }
             return;
         }
     }
     else
     {
+        /*locationFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+        if (locationFile.is_open()) {
+
+           locationFile << "Resource not found "<< std::endl;
+           locationFile.close();
+        }*/
         Http::send404Response(socket); //resource not found
     }
 }
+
+
+//L2S-ESME
+void LocationService::sendMigrationNotification(int vehicleId) {
+    // Retrieve the parent MECPlatform module
+    omnetpp::cModule* platform = getParentModule();  // MECPlatform is the parent of LocationService
+
+    omnetpp::cModule* MECmodule = platform->getParentModule();
+    // Retrieve the mecOrchestrator submodule from the MECPlatform
+    omnetpp::cModule* platformManager = MECmodule->getSubmodule("mecPlatformManager");
+
+
+    if(platformManager != nullptr)
+       {
+           //EV << "MecOrchestrator::registerMecService - Registering MEC service ["<<serviceDescriptor.name << "] in MEC host [" << mecHost->getName()<<"]" << endl;
+           MecPlatformManager* mecPlatformManager = check_and_cast<MecPlatformManager*>(platformManager);
+           if(mecPlatformManager!= nullptr){
+
+               EV<< vehicleId<<"mecPlatformManager->sendMigrationNotification(vehicleId)"<<endl;
+               /*logFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+               if (logFile.is_open()) {
+                   logFile << "The migration detected by the location service in the mecHost: "<< MECmodule << std::endl;
+                   logFile.close();
+               }*/
+
+               logFile.open("migration.txt", std::ios::app);  // Open file for appending
+
+               if (logFile.is_open()) {
+                  logFile << "The migration of vehicle: "<< vehicleId <<" started at: "<< simTime() << std::endl;
+                  logFile.close();
+               }
+               mecPlatformManager->sendMigrationNotification(vehicleId);
+
+           }
+       }
+    else {
+           EV << "Error: mecOrchestrator not found!" << endl;
+       }
+}
+
+//L2S-ESME
 
 void LocationService::handlePUTRequest(const HttpRequestMessage *currentRequestMessageServed, inet::TcpSocket* socket){
     EV << "LocationService::handlePUTRequest" << endl;
     std::string uri = currentRequestMessageServed->getUri();
     std::string body = currentRequestMessageServed->getBody();
 
+    /*logFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+    if (logFile.is_open()) {
+        logFile << " handlePUTRequest" << std::endl;
+        logFile.close();
+    }*/
     // uri must be in form example/location/v2/subscriptions/sub_type/subId
     // or
     // example/location/v2/subscriptions/type/sub_type/subId
@@ -368,15 +515,78 @@ void LocationService::handlePUTRequest(const HttpRequestMessage *currentRequestM
            }
 
            CircleNotificationSubscription *sub = (CircleNotificationSubscription*) it->second;
+           //Test
+          /*logFile.open("output.txt", std::ios::app);  // Open file for appending
+
+          if (logFile.is_open()) {
+              logFile << "Test:"<< sub->getActionCriteria() << std::endl;
+              logFile.close();
+          }*/
+
+          //L2S-ESME
+          if(sub->getActionCriteria() == "Yes") //if error use strcmp
+          {
+                EV << "Subscription is for Entering event." << endl;
+                int VehID = sub->getAPPID();
+                //MacNodeId VmacId = sub->getVID(); //for user info
+
+                EV << "LocationService::handlePUTRequest - Migration"<< endl;
+
+                logFile.open("output.txt", std::ios::app);  // Open file for appending
+
+                if (logFile.is_open()) {
+                    logFile << "LocationService::handlePUTRequest - Migration" << std::endl;
+                    logFile << "LocationService::handlePUTRequest - Vehicle app ID is : "<< VehID << std::endl;
+                    /*logFile << "LocationService::handlePUTRequest - the vehicle enters : "<< sub->getcount()<< "times" << std::endl;*/
+                    logFile.close();
+                }
+
+
+                /*locationFile.open("Vehicle.txt", std::ios::app);  // Open file for appending
+
+                if (locationFile.is_open()) {
+
+                    locationFile << "The vehicle location is: "<< sub->getcount()<< std::endl;
+                    locationFile.close();
+                }*/
+
+
+
+                sendMigrationNotification(VehID);
+
+
+          }
+          if(sub->getActionCriteria() == "No")
+          {
+              EV << "Subscription is for Leaving event." << endl;
+
+              int VehID = sub->getAPPID();
+
+              logFile.open("output.txt", std::ios::app);  // Open file for appending
+
+              if (logFile.is_open()) {
+                  logFile << "LocationService::handlePUTRequest - Nooooooooooo Migration" << std::endl;
+                  logFile << "LocationService::handlePUTRequest - Vehicle app ID"<< VehID << std::endl;
+                  logFile.close();
+              }
+
+
+          }
+
+          //L2S-ESME
+
+
            int id = sub->getSubscriptionId();
            CircleNotificationSubscription* newSubscription  = new CircleNotificationSubscription(id, socket , baseSubscriptionLocation_,  eNodeB_, sub->getFirstNotification(), sub->getLastoNotification());
            bool res = newSubscription->fromJson(jsonBody);
+
            if(res == true)
            {
                nlohmann::ordered_json response = jsonBody;
                std::string resourceUrl = newSubscription->getResourceUrl();
                response["circleNotificationSubscription"]["resourceURL"] = resourceUrl;
                Http::send200Response(socket, response.dump(2).c_str());
+
                delete it->second; // remove old subscription
                subscriptions_[id] = newSubscription; // replace with the new subscription
            }

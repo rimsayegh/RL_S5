@@ -90,3 +90,8 @@ class DeleteAppMessage extends inet::FieldsChunk {
     string requiredService;
 }
 
+class TerminateVehicleMessage extends inet::FieldsChunk {
+    
+    	int contextId;
+}
+

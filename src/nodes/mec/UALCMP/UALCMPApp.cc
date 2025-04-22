@@ -39,7 +39,11 @@
 #include "nodes/mec/UALCMP/UALCMPMessages/UALCMPMessages_m.h"
 #include "nodes/mec/UALCMP/UALCMPMessages/UALCMPMessages_types.h"
 
+#include <fstream>
+
 Define_Module(UALCMPApp);
+
+std::ofstream UFile;
 
 UALCMPApp::UALCMPApp()
 {
@@ -122,8 +126,14 @@ void UALCMPApp::handleMessageWhenUp(cMessage *msg)
         {
             handleDeleteContextAppAckMessage(lcmMsg);
         }
+        //L2S-ESME
+        else if(strcmp(lcmMsg->getType(), Terminate_CONTEXT_APP ) == 0)
+        {
+            handleTerminateContextAppMessage(lcmMsg);
+        }
+        //L2S-ESME
 
-        pendingRequests.erase(lcmMsg->getRequestId());
+       // pendingRequests.erase(lcmMsg->getRequestId());
         delete msg;
 
         return;
@@ -143,17 +153,38 @@ void UALCMPApp::handleCreateContextAppAckMessage(UALCMPMessage *msg)
     EV << "UALCMPApp::handleCreateContextAppAckMessage - reqSno: " << reqSno << endl;
 
     auto req = pendingRequests.find(reqSno);
+    //L2S-ESME
+    UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+    if (UFile.is_open()) {
+        UFile << "The request Id (reqSno):"<< reqSno << std::endl;
+        UFile.close();
+    }
+    //L2S-ESME
+
     if(req == pendingRequests.end())
     {
         EV << "UALCMPApp::handleCreateContextAppAckMessage - reqSno: " << reqSno<< " not present in pendingRequests. Discarding... "<<endl;
-        return;
+        //L2S-ESME
+         UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+         if (UFile.is_open()) {
+             UFile << "req?:"<< reqSno << std::endl;
+             UFile.close();
+         }
+         //L2S-ESME
+         unsigned int reqSno = (ack->getRequestId())-1;
+         auto req = pendingRequests.find(reqSno);
+        //return;
     }
 
     int connId = req->second.connId;
 
+
     EV << "UALCMPApp::handleCreateContextAppAckMessage - reqSno: " << reqSno << " related to connid: "<< connId << endl;
 
     nlohmann::json jsonBody = req->second.appCont;
+
 
     inet::TcpSocket *socket = check_and_cast_nullable<inet::TcpSocket *>(socketMap.getSocketById(connId));
 
@@ -171,6 +202,15 @@ void UALCMPApp::handleCreateContextAppAckMessage(UALCMPMessage *msg)
             std::pair<std::string, std::string> locHeader("Location: ", uri.str());
             Http::send201Response(socket, jsonBody.dump().c_str(), locHeader);
 
+            //L2S-ESME
+            /* UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+             if (UFile.is_open()) {
+                 UFile << "Handle create context App Ack (in ualcmp), getSuccess?:"<< ack->getSuccess() << std::endl;
+                 UFile.close();
+             }*/
+             //L2S-ESME
+
         }
         else
         {
@@ -180,9 +220,28 @@ void UALCMPApp::handleCreateContextAppAckMessage(UALCMPMessage *msg)
             pd.detail = "the Mec system was not able to instantiate the mec application";
             pd.status = "500";
             Http::send500Response(socket, pd.toJson().dump().c_str());
+
+            //L2S-ESME
+             /*UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+             if (UFile.is_open()) {
+                 UFile << "Handle create context App Ack (in ualcmp), getSuccess?:"<< ack->getSuccess() << std::endl;
+                 UFile.close();
+             }*/
+             //L2S-ESME
+
         }
 
     }
+    //L2S-ESME
+    /* UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+     if (UFile.is_open()) {
+         UFile << "Handle create context App Ack (in ualcmp), getSuccess?:"<< ack->getSuccess() << std::endl;
+         UFile.close();
+     }*/
+     //L2S-ESME
+
     return;
 }
 
@@ -193,6 +252,16 @@ void UALCMPApp::handleDeleteContextAppAckMessage(UALCMPMessage *msg)
     unsigned int reqSno = ack->getRequestId();
 
     auto req = pendingRequests.find(reqSno);
+
+    //L2S-ESME
+    /*UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+    if (UFile.is_open()) {
+        UFile << "Test Delete : "<< reqSno << std::endl;
+        UFile.close();
+    }*/
+    //L2S-ESME
+
     if(req == pendingRequests.end())
     {
         EV << "UALCMPApp::handleDeleteContextAppAckMessage - reqSno: " << reqSno<< " not present in pendingRequests. Discarding... "<<endl;
@@ -222,6 +291,50 @@ void UALCMPApp::handleDeleteContextAppAckMessage(UALCMPMessage *msg)
     return;
 }
 
+//L2S-ESME
+
+
+//L2S-ESME
+void UALCMPApp::handleTerminateContextAppMessage(UALCMPMessage *msg)
+{
+    TerminateContextAppMessage* ack = check_and_cast<TerminateContextAppMessage*>(msg);
+
+    int con = ack->getContextId();
+
+    //auto req = pendingRequests.find(reqSno);
+
+    //L2S-ESME
+    UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+    if (UFile.is_open()) {
+        UFile << "Test Terminate vehicle with contextId : "<< con << std::endl;
+        UFile.close();
+    }
+    //L2S-ESME
+
+
+/*    inet::TcpSocket *socket = check_and_cast_nullable<inet::TcpSocket *>(socketMap.getSocketById(connId));
+
+    if(socket)
+    {
+        if(ack->getSuccess() == true)
+            Http::send204Response(socket);
+        else
+        {
+            Http::ProblemDetailBase pd;
+            pd.type = "Request not succesfully completed";
+            pd.title = "DeleteContext request result";
+            pd.detail = "the Mec system was not able to terminate the mec application";
+            pd.status = "500";
+            Http::send500Response(socket, pd.toJson().dump().c_str());
+        }
+
+    }
+    return;*/
+}
+
+//L2S-ESME
+
 void UALCMPApp::handleGETRequest(const HttpRequestMessage *currentRequestMessageServed, inet::TcpSocket* socket)
 {
     EV << "UALCMPApp::handleGETRequest" << endl;
@@ -230,6 +343,7 @@ void UALCMPApp::handleGETRequest(const HttpRequestMessage *currentRequestMessage
     // check it is a GET for a query or a subscription
     if(uri.compare(baseUriQueries_+"/app_list") == 0 ) //queries
     {
+        EV << "UALCMPApp::Salut!!" << endl;
         std::string params = currentRequestMessageServed->getParameters();
        //look for query parameters
         if(!params.empty())
@@ -394,6 +508,15 @@ void UALCMPApp::handleDELETERequest(const HttpRequestMessage *currentRequestMess
         requestSno++;
 
         send(deleteContext, "toMecOrchestrator");
+
+        //L2S-ESME
+        /*UFile.open("ualcmp.txt", std::ios::app);  // Open file for appending
+
+        if (UFile.is_open()) {
+            UFile << "Handle delete request and send it to the Orchestrator. "<< std::endl;
+            UFile.close();
+        }*/
+
     }
     else
     {
@@ -428,6 +551,8 @@ CreateContextAppMessage* UALCMPApp::parseContextCreateRequest(const nlohmann::js
         createContext->setDevAppId(devAppId.c_str());
         std::string appDId = appInfo["appDId"];
         createContext->setAppDId(appDId.c_str());
+
+        EV<< "DeviceApp Id: "  << devAppId << endl;
         return  createContext;
     }
 

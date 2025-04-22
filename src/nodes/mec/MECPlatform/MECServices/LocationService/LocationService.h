@@ -14,6 +14,7 @@
 
 #include "nodes/mec/MECPlatform/MECServices/LocationService/resources/LocationResource.h"
 #include "nodes/mec/MECPlatform/MECServices/MECServiceBase/MecServiceBase.h"
+#include "nodes/mec/MECPlatformManager/MecPlatformManager.h"
 
 /**
  * Location Service
@@ -25,7 +26,7 @@
  *  - circle notification subscription 
  */
 
-
+// remember that location has access to the service registry and mec platform - check mecserviceBase
 //class Location;
 class AperiodicSubscriptionTimer;
 
@@ -47,6 +48,11 @@ class LocationService: public MecServiceBase
 
   public:
     LocationService();
+
+    //L2S-ESME
+    // Declaration of the method to notify the orchestrator for migration
+    void sendMigrationNotification(int vehicleId);
+
 
   protected:
 

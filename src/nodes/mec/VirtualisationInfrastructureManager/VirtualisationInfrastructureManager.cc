@@ -12,8 +12,16 @@
 #include "nodes/mec/VirtualisationInfrastructureManager/VirtualisationInfrastructureManager.h"
 #include "nodes/mec/UALCMP/UALCMPMessages/UALCMPMessages_m.h"
 #include "nodes/mec/MECOrchestrator/MECOMessages/MECOrchestratorMessages_m.h"
+#include <fstream>
+//emulation debug
+#include <iostream>
+#include <thread>  // For std::this_thread::sleep_for
+#include <chrono>
 
 Define_Module(VirtualisationInfrastructureManager);
+std::ofstream VFile;
+std::ofstream VIFile;
+std::ofstream VIRFile;
 
 VirtualisationInfrastructureManager::VirtualisationInfrastructureManager()
 {
@@ -45,7 +53,7 @@ void VirtualisationInfrastructureManager::initialize(int stage)
 
     maxRam = mecHost->par("maxRam").doubleValue();
     maxDisk = mecHost->par("maxDisk").doubleValue();
-    maxCPU = mecHost->par("maxCpuSpeed").doubleValue()*pow(10,6);
+    maxCPU = mecHost->par("maxCpuSpeed").doubleValue();
 
     allocatedRam = 0.0;
     allocatedDisk = 0.0;
@@ -85,6 +93,14 @@ void VirtualisationInfrastructureManager::initialize(int stage)
     virtualisationInfr->setGateSize("meAppIn", maxMECApps);
 
     mecPlatform = mecHost->getSubmodule("mecPlatform");
+    cModule* Lservice = mecHost->getSubmodule("mecPlatform")->getSubmodule("mecService[1]");
+    /*VIFile.open("output.txt", std::ios::app);
+
+   if (VIFile.is_open()) {
+       VIFile << "During the instantiate MEC app, the size of mecServices is:"<< Lservice << std::endl;
+
+       VIFile.close();
+   }*/
 
     mp1Address_ = mecHostAddress.toIpv4();
     mp1Port_ = par("mp1Port");
@@ -213,6 +229,20 @@ MecAppInstanceInfo* VirtualisationInfrastructureManager::instantiateMEApp(Create
 
     int serviceIndex = findService(msg->getRequiredService());
 
+
+   /* VIFile.open("output.txt", std::ios::app);
+
+           if (VIFile.is_open()) {
+               VIFile << "During the instantiate MEC app, the size of mecServices is:"<< meServices.size() << std::endl;
+               for (size_t i = 0; i < meServices.size(); ++i) {
+                               cModule* service = meServices[i];
+                               VIFile << "Service " << i + 1 << ": " << service->getName() << std::endl;
+                           }
+
+               VIFile.close();
+           }*/
+
+
     char* meModuleName = (char*)msg->getMEModuleName();
 
     // int ueAppPort  = msg->getSourcePort();
@@ -256,7 +286,17 @@ MecAppInstanceInfo* VirtualisationInfrastructureManager::instantiateMEApp(Create
         }
         // creating MEApp module instance
         cModuleType *moduleType = cModuleType::get(msg->getMEModuleType());         //MEAPP module package (i.e. path!)
-        cModule *module = moduleType->create(meModuleName, mecHost);       //MEAPP module-name & its Parent Module
+        cModule *module = moduleType->create(meModuleName, mecHost); //Application Name
+
+        /*VFile.open("vim.txt", std::ios::app);  // Open file for appending
+
+            if (VFile.is_open()) {
+                VFile << "The module in the Vim is : "<< module << std::endl;
+                VFile.close();
+            }*/
+
+
+        //MEAPP module-name & its Parent Module
         std::stringstream appName;
         appName << meModuleName << "\n" << module->getId();
         module->setName(appName.str().c_str());
@@ -344,6 +384,20 @@ MecAppInstanceInfo* VirtualisationInfrastructureManager::instantiateMEApp(Create
 //        if(serviceIndex != NO_SERVICE)
         if(serviceIndex >= 0)
         {
+
+            /*VIFile.open("output.txt", std::ios::app);
+
+           if (VIFile.is_open()) {
+              VIFile << "During the instantiate MEC app, the size of mecServices is:"<< meServices.size() << std::endl;
+              for (size_t i = 0; i < meServices.size(); ++i) {
+                              cModule* service = meServices[i];
+                              VIFile << "Service " << i + 1 << ": " << service->getName() << std::endl;
+                          }
+
+              VIFile.close();
+           }*/
+
+
             EV << "VirtualisationInfrastructureManager::instantiateMEApp - Connecting to the: " << msg->getRequiredService()<< endl;
             //connecting MEPlatform gates to the MEApp gates
             mecPlatform->gate("meAppOut", index)->connectTo(module->gate("mePlatformIn"));
@@ -464,6 +518,114 @@ bool VirtualisationInfrastructureManager::terminateMEApp(DeleteAppMessage* msg)
     }
 }
 
+//L2S-ESME
+bool VirtualisationInfrastructureManager::terminateR(DeleteAppMessage* msg, cModule* mecHost)
+{
+    int ueAppID = msg->getUeAppID();
+
+    /*VIFile.open("output.txt", std::ios::app);
+
+         if (VIFile.is_open()) {
+             VIFile << "In the Vim: "<< ueAppID << std::endl;
+             VIFile.close();
+         }*/
+
+
+     if(!mecAppMap.empty() && mecAppMap.find(ueAppID) != mecAppMap.end())
+    {
+        //retrieve mecAppMap map key
+        int key = ueAppID;
+
+
+
+        //EV << "VirtualisationInfrastructureManager::terminateMEApp - " << mecAppMap[key].meAppModule->getName() << " terminated!" << endl;
+        //terminating the ME App instance
+        mecAppMap[key].meAppModule->callFinish();
+
+        mecAppMap[key].meAppModule->deleteModule();
+        currentMEApps--;
+
+        /*VIFile.open("output.txt", std::ios::app);
+
+        if (VIFile.is_open()) {
+            VIFile << "Vim , in the if:"<< currentMEApps << std::endl;
+            VIFile.close();
+        }*/
+        //EV << "VirtualisationInfrastructureManager::terminateMEApp - currentMEApps: " << currentMEApps << " / " << maxMECApps << endl;
+
+        //Sending ACK_STOP_MEAPP to the UEApp
+//        EV << "VirtualisationInfrastructureManager::terminateMEApp - calling ackMEAppPacket with  "<< ACK_STOP_MEAPP << endl;
+
+        //before to remove the map entry!
+//        ackMEAppPacket(packet, ACK_STOP_MEAPP);
+
+        int index = mecAppMap[key].meAppGateIndex;
+        int serviceIndex = mecAppMap[key].serviceIndex;
+
+        // TODO manage gates me app to at
+        /*VIFile.open("output.txt", std::ios::app);
+
+        if (VIFile.is_open()) {
+            VIFile << "service Index"<< serviceIndex << std::endl;
+            VIFile.close();
+        }*/
+
+        virtualisationInfr->gate("meAppOut", index)->getPreviousGate()->disconnect();
+        virtualisationInfr->gate("meAppIn", index)->disconnect();
+
+
+        if(serviceIndex >= 0)
+        {
+
+            //disconnecting internal MEPlatform gates to the MEService gates
+            (meServices.at(serviceIndex))->gate("meAppOut", index)->disconnect();
+            (meServices.at(serviceIndex))->gate("meAppIn", index)->disconnect();
+            //disconnecting MEPlatform gates to the MEApp gates
+            mecPlatform->gate("meAppOut", index)->disconnect();
+            mecPlatform->gate("meAppIn", index)->disconnect();
+
+            /*VIFile.open("output.txt", std::ios::app);
+
+            if (VIFile.is_open()) {
+                   VIFile << "Problem with location Service"<< std::endl;
+                   VIFile.close();
+            }*/
+        }
+        else
+        {
+            VIFile.open("output.txt", std::ios::app);
+
+                       if (VIFile.is_open()) {
+                              VIFile << "Problem with location Service"<< meServices.at(0) << std::endl;
+                              VIFile.close();
+                       }
+        }
+
+
+
+        //deallocte resources
+        deallocateResources(mecAppMap[key].resources.ram, mecAppMap[key].resources.disk, mecAppMap[key].resources.cpu);
+
+        //update map
+        mecAppMap.erase(ueAppID);
+
+        freeGates.push_back(index);
+
+        return true;
+    }
+    else
+    {
+        EV << "VirtualisationInfrastructureManager::terminateMEApp - \tWARNING: NO INSTANCE FOUND!" << endl;
+        return false;
+    }
+    return false;
+}
+
+
+//L2S-ESME
+
+
+
 int VirtualisationInfrastructureManager::findService(const char* serviceName){
 EV << "VirtualisationInfrastructureManager::findService " << serviceName << endl;
 
@@ -475,8 +637,16 @@ EV << "VirtualisationInfrastructureManager::findService " << serviceName << endl
        if(!strcmp((*it)->getClassName(), serviceName))
            break;
     }
-    if(it == meServices.end())
+    if(it == meServices.end()){
+        /*VIFile.open("output.txt", std::ios::app);
+
+        if (VIFile.is_open()) {
+               VIFile << "the service index in the find service function: "<< SERVICE_NOT_AVAILABLE << std::endl;
+               VIFile.close();
+        }*/
         return SERVICE_NOT_AVAILABLE;
+    }
+
 
     return it - meServices.begin();
 }
@@ -498,7 +668,7 @@ bool VirtualisationInfrastructureManager::registerMecApp(int ueAppID, int reqRam
         appEntry.ueAppID = ueAppID;
         appEntry.resources.ram = reqRam;
         appEntry.resources.disk = reqDisk;
-        double cpu = (double)reqCpu * pow(10,6);
+        double cpu = (double)reqCpu;
         appEntry.resources.cpu = cpu;
         mecAppMap.insert({ueAppID, appEntry});
 
@@ -512,6 +682,33 @@ bool VirtualisationInfrastructureManager::registerMecApp(int ueAppID, int reqRam
         return false;
     }
 }
+
+//ESME-L2S
+void VirtualisationInfrastructureManager::PrintResources(){
+    cModule* MEC = getParentModule();
+    VIRFile.open("vim.txt", std::ios::app);  // Open file for appending
+
+                if (VIRFile.is_open()) {
+
+                    VIRFile <<" Time: "<< simTime() << " / " << " MECHost: "<< MEC << " / " << " Ram " << " / " << allocatedRam  << " / " << maxRam << std::endl;
+                    VIRFile <<" Time: "<< simTime() << " / " << " MECHost: "<< MEC << " / " << " Disk " << " / " << allocatedDisk << " / " << maxDisk  << std::endl;
+                    VIRFile <<" Time: "<< simTime() << " / " << " MECHost: "<< MEC << " / " << " CPU " << " / " << allocatedCPU << " / " << maxCPU << std::endl;
+
+                    VIRFile.close();
+                }
+}
+
+double VirtualisationInfrastructureManager::CalculateLoad(){
+
+    double U_CPU = allocatedCPU / maxCPU;
+    double U_RAM = allocatedRam / maxRam;
+    double U_Disk = allocatedDisk / maxDisk;
+
+    double load = (0.5 * U_CPU) + (0.3 * U_RAM) + (0.2 * U_Disk);
+
+    return load;
+}
+//ESME-L2S
 
 bool VirtualisationInfrastructureManager::deRegisterMecApp(int ueAppID)
 {
@@ -539,17 +736,22 @@ double VirtualisationInfrastructureManager::calculateProcessingTime(int ueAppID,
     if(ueApp != mecAppMap.end())
     {
         double time;
+        double currentSpeed;
         if(scheduling == FAIR_SHARING)
         {
-            double currentSpeed = ueApp->second.resources.cpu *(maxCPU/allocatedCPU);
-            time = numOfInstructions/currentSpeed;
+            currentSpeed = ueApp->second.resources.cpu *(maxCPU/allocatedCPU);
+            time = numOfInstructions/(pow(10,6)*currentSpeed);
+            EV << "Fair " << endl;
         }
         else
         {
-            double currentSpeed = ueApp->second.resources.cpu;
-            time = numOfInstructions/currentSpeed;
+            currentSpeed = ueApp->second.resources.cpu;
+            time = numOfInstructions/(pow(10,6)*currentSpeed);
+            EV << "Seg " << endl;
         }
-        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - calculated time: " << time << endl;
+        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - number of instructions: " << numOfInstructions << endl;
+        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - currentSpeed (MIPS): " << currentSpeed << endl;
+        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - calculated time: " << time << "s"<< endl;
 
         return time;
     }
@@ -559,6 +761,41 @@ double VirtualisationInfrastructureManager::calculateProcessingTime(int ueAppID,
         return 0;
     }
 }
+
+
+double VirtualisationInfrastructureManager::calculateProcessingTime(int ueAppID, double numOfInstructions)
+{
+    ASSERT(numOfInstructions >= 0);
+
+    auto ueApp = mecAppMap.find(ueAppID);
+    if(ueApp != mecAppMap.end())
+    {
+        double time;
+        double currentSpeed;
+        if(scheduling == FAIR_SHARING)
+        {
+            currentSpeed = ueApp->second.resources.cpu *(maxCPU/allocatedCPU);
+            time = numOfInstructions/(pow(10,6)*currentSpeed);
+        }
+        else
+        {
+            currentSpeed = ueApp->second.resources.cpu;
+            time = numOfInstructions/(pow(10,6)*currentSpeed);
+        }
+        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - number of instructions: " << numOfInstructions << endl;
+        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - currentSpeed (MIPS): " << currentSpeed << endl;
+        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - calculated time: " << time << "s"<< endl;
+
+        return time;
+    }
+    else
+    {
+        EV << "VirtualisationInfrastructureManager::calculateProcessingTime - ZERO " << endl;
+        return 0;
+    }
+}
+
+
 
 
 ResourceDescriptor VirtualisationInfrastructureManager::getAvailableResources() const {

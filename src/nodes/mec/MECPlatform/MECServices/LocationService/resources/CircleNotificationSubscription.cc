@@ -16,7 +16,13 @@
 #include "common/binder/Binder.h"
 #include "inet/mobility/base/MovingMobilityBase.h"
 #include "nodes/mec/MECPlatform/EventNotification/CircleNotificationEvent.h"
+#include "nodes/mec/MECOrchestrator/MecOrchestrator.h"
+#include <fstream>
+
 using namespace omnetpp;
+
+std::ofstream EnFile;
+std::ofstream VeFile;
 
 CircleNotificationSubscription::CircleNotificationSubscription()
 {
@@ -87,13 +93,47 @@ void CircleNotificationSubscription::sendNotification(EventNotification *event)
 
 //    if(socket_->getState())
 //        throw cRuntimeError("%d", socket_->getState());
-    Http::sendPostRequest(socket_, notification.dump(2).c_str(), clientHost_.c_str(), clientUri_.c_str());
+    //Try this if :
+    if (socket_->getState() == inet::TcpSocket::CONNECTED) {
+        Http::sendPostRequest(socket_, notification.dump(2).c_str(), clientHost_.c_str(), clientUri_.c_str());
+        /*VeFile.open("loc.txt", std::ios::app);  // Open file for appending
 
-    // update last notification sent
-    lastNotification = simTime();
-    if(firstNotificationSent == false)
-        firstNotificationSent = true;
+        if (VeFile.is_open()) {
+              VeFile << " The socket connected" << std::endl;
+
+              VeFile.close();
+         }*/
+    }
+    else {
+       EV << "Socket not connected. Unable to send packet.\n";
+
+       /*VeFile.open("loc.txt", std::ios::app);  // Open file for appending
+
+       if (VeFile.is_open()) {
+             VeFile << " The socket disconnected: can't send message to MEC" << std::endl;
+
+             VeFile.close();
+        }*/
+   }
+    //Http::sendPostRequest(socket_, notification.dump(2).c_str(), clientHost_.c_str(), clientUri_.c_str());
+
+    //L2S-ESME
+    // Notify the orchestrator if the vehicle enters the area
+   /* if (actionCriteria == LocationUtils::Entering)
+    {
+
+        MacNodeId id = binder->getMacNodeId(inet::Ipv4Address(address_.c_str()));  // Use the stored address_
+        // Convert MacNodeId (numeric) to std::string
+        std::string idStr = std::to_string(id);
+
+        vID = id;
+
+        sendMigrationNotification(idStr);
+
+    }*/
+
 }
+
 
 bool CircleNotificationSubscription::fromJson(const nlohmann::ordered_json& body)
 {
@@ -126,6 +166,25 @@ bool CircleNotificationSubscription::fromJson(const nlohmann::ordered_json& body
     }
     nlohmann::ordered_json jsonBody = body["circleNotificationSubscription"];
 
+
+    // Check if "address" is present and store it in the class member
+    if(jsonBody.contains("address")) {
+        address_ = jsonBody["address"];  // Store the address in the class member
+    } else {
+        Http::send400Response(socket_, "address JSON name is mandatory");
+        return false;
+    }
+    //L2S-ESME
+    if(jsonBody.contains("mecAppId")){
+        std::string mecAppIdStr = jsonBody["mecAppId"];
+        mecAppID =  std::stoi(mecAppIdStr);
+        EV<<"Received mecAppId: "<<mecAppID <<endl;
+    } else{
+        EV<<"Error: mecAppId is not present in the Subscription request"<<endl;
+        return false;
+    }
+    //L2S-ESME
+
     if(jsonBody.contains("callbackReference"))
     {
         nlohmann::ordered_json callbackReference = jsonBody["callbackReference"];
@@ -136,11 +195,26 @@ bool CircleNotificationSubscription::fromJson(const nlohmann::ordered_json& body
             notifyURL = callbackReference["notifyURL"];
             // parse it to retreive the resource uri and
             // the host
+            VeFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+            if (VeFile.is_open()) {
+                  VeFile << "The notifyURL: "<< notifyURL << std::endl;
+
+                  VeFile.close();
+             }
             std::size_t found = notifyURL.find("/");
           if (found!=std::string::npos)
           {
               clientHost_ = notifyURL.substr(0, found);
               clientUri_ = notifyURL.substr(found);
+
+              VeFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+              if (VeFile.is_open()) {
+                    VeFile << "The clientUri_: "<< clientUri_ << std::endl;
+
+                    VeFile.close();
+               }
           }
 
         }
@@ -234,6 +308,8 @@ bool CircleNotificationSubscription::fromJson(const nlohmann::ordered_json& body
         if(criteria.compare("Entering") == 0)
         {
             actionCriteria = LocationUtils::Entering;
+
+            isEnter = "No"; //L2S-ESME
         }
         else if(criteria.compare("Leaving") == 0)
         {
@@ -331,6 +407,7 @@ EventNotification* CircleNotificationSubscription::handleSubscription()
             continue; // TODO manage what to do
         inet::Coord coord = LocationUtils::getCoordinates(it->first);
         inet::Coord center = inet::Coord(latitude,longitude,0.);
+        inet::Coord  speed = LocationUtils::getSpeed(it->first);
 //        EV << "center: [" << latitude << ";"<<longitude << "]"<<endl;
 //        EV << "coord: [" << coord.x << ";"<<coord.y << "]"<<endl;
 //        EV << "distance: " << coord.distance(center) <<endl;
@@ -341,6 +418,38 @@ EventNotification* CircleNotificationSubscription::handleSubscription()
                 it->second = true;
                 EV << "dentro" << endl;
                 found = true;
+                vID = it->first; //L2S-ESME //MacNodeId
+                this->isEnter = "Yes";   //L2S-ESME
+
+                int intVId = getAPPID(); //L2S-ESME //int Id
+                count+= 1;
+                //L2S-ESME
+                 EnFile.open("Enter.txt", std::ios::app);  // Open file for appending
+
+                 if (EnFile.is_open()) {
+                     EnFile << "The vehicle is entering :"<< isEnter << std::endl;
+                     EnFile << "Coordinates: ["<< coord.x << ";" << coord.y << "]" << std::endl;
+                     EnFile << "The vehicle is entering :"<< count << std::endl;
+                     EnFile.close();
+                 }
+
+                 VeFile.open("Vehicle.txt", std::ios::app);  // Open file for appending
+
+                 if (VeFile.is_open()) {
+                      VeFile << "Coordinates: ["<< coord.x << ";" << coord.y << "]" << std::endl;
+
+                      VeFile.close();
+                  }
+
+                 VeFile.open("Speed.txt", std::ios::app);  // Open file for appending
+
+                  if (VeFile.is_open()) {
+                       VeFile << "VId: "<< intVId << ";" << "Speed: ["<< speed.x << ";" << speed.y << "]" << std::endl;
+
+                       VeFile.close();
+                   }
+                 //L2S-ESME
+
             }
             else if (coord.distance(center) >= radius)
             {
@@ -367,11 +476,25 @@ EventNotification* CircleNotificationSubscription::handleSubscription()
             CurrentLocation location(100, coord);
             TerminalLocation user(binder->getIPv4Address(it->first).str(), status, location);
             terminalLocations.push_back(user);
+
+            EnFile.open("Enter.txt", std::ios::app);  // Open file for appending
+
+            if (EnFile.is_open()) {
+                 EnFile << "status: Retrieved " << std::endl;
+                 EnFile.close();
+            }
         }
     }
     if(!terminalLocations.empty())
     {
         CircleNotificationEvent *notificationEvent = new CircleNotificationEvent(subscriptionType_,subscriptionId_, terminalLocations);
+
+        EnFile.open("Enter.txt", std::ios::app);  // Open file for appending
+
+        if (EnFile.is_open()) {
+            EnFile << "return Notification Event " << std::endl;
+            EnFile.close();
+        }
         return notificationEvent;
     }
     else

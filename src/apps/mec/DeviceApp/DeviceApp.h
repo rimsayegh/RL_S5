@@ -42,7 +42,8 @@
 
 class HttpBaseMessage;
 
-enum State {IDLE, START, APPCREATED, CREATING, DELETING};
+//L2S-ESME (Adding new state : Relocating)
+enum State {IDLE, START, APPCREATED, CREATING, RELOCATING, DELETING};
 
 
 class DeviceApp : public omnetpp::cSimpleModule, public inet::TcpSocket::ICallback, public inet::UdpSocket::ICallback
@@ -87,6 +88,10 @@ class DeviceApp : public omnetpp::cSimpleModule, public inet::TcpSocket::ICallba
         virtual void handleSelfMessage(omnetpp::cMessage *msg);
         virtual void handleUALCMPMessage();
         void sendStartAppContext(inet::Ptr<const DeviceAppPacket> pk);
+        //L2S-ESME
+        //void setState(AppState newState);
+        //std::string appStateToString(AppState state);
+        //L2S-ESME
         void sendStopAppContext(inet::Ptr<const DeviceAppPacket> pk);
 
         virtual void connectToUALCMP();

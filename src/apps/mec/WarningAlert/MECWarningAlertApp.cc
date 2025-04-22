@@ -28,6 +28,8 @@
 
 Define_Module(MECWarningAlertApp);
 
+std::ofstream mecFile;
+
 using namespace inet;
 using namespace omnetpp;
 
@@ -36,7 +38,7 @@ MECWarningAlertApp::MECWarningAlertApp(): MecAppBase()
     circle = nullptr; // circle danger zone
 
 }
-MECWarningAlertApp::~MECWarningAlertApp()
+/*MECWarningAlertApp::~MECWarningAlertApp()
 {
     if(circle != nullptr)
     {
@@ -45,7 +47,44 @@ MECWarningAlertApp::~MECWarningAlertApp()
         delete circle;
     }
 
+}*/
+MECWarningAlertApp::~MECWarningAlertApp()
+{
+    // Remove and delete the circle figure if it exists
+    if (circle != nullptr)
+    {
+        if (getSimulation()->getSystemModule()->getCanvas()->findFigure(circle) != -1)
+            getSimulation()->getSystemModule()->getCanvas()->removeFigure(circle);
+        delete circle;
+    }
+
+    // Ensure that any self-messages are canceled and deleted
+   /* if (mp1Socket_ != nullptr) {
+        mp1Socket_->close(); // Close the socket connection
+        delete mp1Socket_;    // Delete the mp1Socket
+        mp1Socket_ = nullptr; // Set to nullptr to avoid future use
+    }
+
+    if (serviceSocket_ != nullptr) {
+        serviceSocket_->close(); // Close the socket connection
+        delete serviceSocket_;    // Delete the serviceSocket
+        serviceSocket_ = nullptr; // Set to nullptr to avoid future use
+    }*/
+
+    // Check if there are any pending messages in a queue or a scheduled self-message
+    /*if (!processedHttpMsgQueue.isEmpty()) {
+        while (!processedHttpMsgQueue.isEmpty()) {
+            delete processedHttpMsgQueue.pop();  // Delete any pending messages in the queue
+        }
+    }
+
+    // Ensure any remaining scheduled self-messages are canceled and deleted
+    cancelAndDelete(processingTimeMessage);  // Ensure we cancel and delete any pending ProcessingTimeMessage
+    cancelAndDelete(subscriptionTimer);      // Clean up other messages like timers
+*/
+    EV << "MECWarningAlertApp::~MECWarningAlertApp() - Cleanup complete." << endl;
 }
+
 
 
 void MECWarningAlertApp::initialize(int stage)
@@ -64,6 +103,13 @@ void MECWarningAlertApp::initialize(int stage)
 
     localUePort = par("localUePort");
     ueSocket.bind(localUePort);
+
+
+    startAppDelay_ = registerSignal("startAppDelay");
+
+    startdelaySum = 0;
+
+    startnrReceived = 0;
 
     //testing
     EV << "MECWarningAlertApp::initialize - Mec application "<< getClassName() << " with mecAppId["<< mecAppId << "] has started!" << endl;
@@ -125,6 +171,14 @@ void MECWarningAlertApp::handleUeMessage(omnetpp::cMessage *msg)
         centerPositionY = warnPk->getCenterPositionY();
         radius = warnPk->getRadius();
 
+        // emit statistics
+        simtime_t startdelay = simTime() - warnPk->getPayloadTimestamp();
+        emit(startAppDelay_, startdelay);
+        startnrReceived++;
+        startdelaySum+=startdelay;
+
+        EV <<"] startAppDelay[" << startdelay << "]" << endl;
+
         if(par("logger").boolValue())
         {
             ofstream myfile;
@@ -136,17 +190,39 @@ void MECWarningAlertApp::handleUeMessage(omnetpp::cMessage *msg)
             }
         }
 
+        cModule* mec = this->getParentModule();
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+         if (mecFile.is_open()) {
+             mecFile << "MEWarningAlertApp - Received message from UEs:"<< mecAppId << "and the mecHost is: " << mec << std::endl;
+             mecFile << "MEWarningAlertApp - Received message from UEs at: "<< simTime() << std::endl;
+             mecFile.close();
+         }
+
         cMessage *m = new cMessage("connectService");
         scheduleAt(simTime()+0.005, m);
     }
     else if (strcmp(mecPk->getType(), STOP_WARNING) == 0)
     {
         sendDeleteSubscription();
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+        if (mecFile.is_open()) {
+            mecFile << "MEWarningAlertApp - Send Delete Subscription "<< std::endl;
+            mecFile.close();
+        }
+
     }
 
     else
     {
         throw cRuntimeError("MECWarningAlertApp::handleUeMessage - packet not recognized");
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+         if (mecFile.is_open()) {
+             mecFile << "MEWarningAlertApp - Received message from UEs: Error" << std::endl;
+             mecFile.close();
+         }
     }
 }
 
@@ -164,7 +240,8 @@ void MECWarningAlertApp::modifySubscription()
                         "\"radius\": " + std::to_string(radius) + ","
                         "\"trackingAccuracy\": 10,"
                         "\"latitude\": " + std::to_string(centerPositionX) + ","           // as x
-                        "\"longitude\": " + std::to_string(centerPositionY) + ""        // as y
+                        "\"longitude\": " + std::to_string(centerPositionY) + ","        // as y
+                        "\"mecAppId\": \"" + std::to_string(mecAppId) + "\""
                         "}"
                         "}\r\n";
     std::string uri = "/example/location/v2/subscriptions/area/circle/" + subId;
@@ -186,12 +263,21 @@ void MECWarningAlertApp::sendSubscription()
                             "\"radius\": " + std::to_string(radius) + ","
                             "\"trackingAccuracy\": 10,"
                             "\"latitude\": " + std::to_string(centerPositionX) + ","           // as x
-                            "\"longitude\": " + std::to_string(centerPositionY) + ""        // as y
+                            "\"longitude\": " + std::to_string(centerPositionY) + ","        // as y
+                            "\"mecAppId\": \"" + std::to_string(mecAppId) + "\""     //L2S-ESME //Reading the "mecAppId"
                             "}"
                             "}\r\n";
     std::string uri = "/example/location/v2/subscriptions/area/circle";
     std::string host = serviceSocket_->getRemoteAddress().str()+":"+std::to_string(serviceSocket_->getRemotePort());
 
+    //Test //L2S-ESME
+     mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+     if (mecFile.is_open()) {
+         mecFile << "Test:"<< mecAppId << std::endl;
+         mecFile.close();
+     }
+     //Test
     if(par("logger").boolValue())
     {
         ofstream myfile;
@@ -215,6 +301,13 @@ void MECWarningAlertApp::sendDeleteSubscription()
 
 void MECWarningAlertApp::established(int connId)
 {
+    mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+    if (mecFile.is_open()) {
+        mecFile << " established "<< std::endl;
+        mecFile.close();
+    }
+
     if(connId == mp1Socket_->getSocketId())
     {
         EV << "MECWarningAlertApp::established - Mp1Socket"<< endl;
@@ -237,7 +330,13 @@ void MECWarningAlertApp::established(int connId)
         packet->insertAtBack(ack);
         ueSocket.sendTo(packet, ueAppAddress, ueAppPort);
         sendSubscription();
-        return;
+
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+        if (mecFile.is_open()) {
+            mecFile << " send Subscription"<< std::endl;
+            mecFile.close();
+        }
     }
     else
     {
@@ -248,12 +347,33 @@ void MECWarningAlertApp::established(int connId)
 
 void MECWarningAlertApp::handleHttpMessage(int connId)
 {
+    mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+    if (mecFile.is_open()) {
+        mecFile << " In handleHttpMessage "<< std::endl;
+        mecFile.close();
+    }
+
     if (mp1Socket_ != nullptr && connId == mp1Socket_->getSocketId()) {
         handleMp1Message(connId);
+
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+        if (mecFile.is_open()) {
+            mecFile << " Handle Mp1 Message "<< std::endl;
+            mecFile.close();
+        }
     }
     else
     {
         handleServiceMessage(connId);
+
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+        if (mecFile.is_open()) {
+            mecFile << " Handle Service Message "<< std::endl;
+            mecFile.close();
+        }
     }
 }
 
@@ -281,6 +401,13 @@ void MECWarningAlertApp::handleMp1Message(int connId)
                     serviceAddress = L3AddressResolver().resolve(address.c_str());
                     servicePort = endPoint["port"];
                     serviceSocket_ = addNewSocket();
+
+                    mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+                    if (mecFile.is_open()) {
+                        mecFile << " Connect to Location Service "<< std::endl;
+                        mecFile.close();
+                    }
                 }
             }
             else
@@ -305,8 +432,22 @@ void MECWarningAlertApp::handleServiceMessage(int connId)
     HttpMessageStatus *msgStatus = (HttpMessageStatus*) serviceSocket_->getUserData();
     serviceHttpMessage = (HttpBaseMessage*) msgStatus->httpMessageQueue.front();
 
+    mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+    if (mecFile.is_open()) {
+        mecFile << "serviceHttpMessage type: " << serviceHttpMessage->getType() << std::endl;
+        mecFile.close();
+    }
+
     if(serviceHttpMessage->getType() == REQUEST)
     {
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+        if (mecFile.is_open()) {
+            mecFile << "serviceHttpMessage name: " << serviceHttpMessage->getName() << std::endl;
+            mecFile.close();
+        }
+
         Http::send204Response(serviceSocket_); // send back 204 no content
         nlohmann::json jsonBody;
         EV << "MECWarningAlertApp::handleTcpMsg - REQUEST " << serviceHttpMessage->getBody()<< endl;
@@ -333,6 +474,7 @@ void MECWarningAlertApp::handleServiceMessage(int connId)
                 {
                     EV << "MECWarningAlertApp::handleTcpMsg - Ue is Entered in the danger zone "<< endl;
                     alert->setDanger(true);
+                    alert->setPayloadTimestamp(simTime());
 
                     if(par("logger").boolValue())
                     {
@@ -347,6 +489,13 @@ void MECWarningAlertApp::handleServiceMessage(int connId)
 
                     // send subscription for leaving..
                     modifySubscription();
+
+                    mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+                    if (mecFile.is_open()) {
+                        mecFile << " modify Subscription "<< std::endl;
+                        mecFile.close();
+                    }
 
                 }
                 else if (criteria == "Leaving")
@@ -368,7 +517,7 @@ void MECWarningAlertApp::handleServiceMessage(int connId)
 
                 alert->setPositionX(jsonBody["subscriptionNotification"]["terminalLocationList"]["currentLocation"]["x"]);
                 alert->setPositionY(jsonBody["subscriptionNotification"]["terminalLocationList"]["currentLocation"]["y"]);
-                alert->setChunkLength(inet::B(20));
+                alert->setChunkLength(inet::B(size_));
                 alert->addTagIfAbsent<inet::CreationTimeTag>()->setCreationTime(simTime());
 
                 inet::Packet* packet = new inet::Packet("WarningAlertPacketInfo");
@@ -380,6 +529,13 @@ void MECWarningAlertApp::handleServiceMessage(int connId)
     }
     else if(serviceHttpMessage->getType() == RESPONSE)
     {
+        mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+        if (mecFile.is_open()) {
+            mecFile << "serviceHttpMessage name: " << serviceHttpMessage->getName() << std::endl;
+            mecFile.close();
+        }
+
         HttpResponseMessage *rspMsg = dynamic_cast<HttpResponseMessage*>(serviceHttpMessage);
 
         if(rspMsg->getCode() == 204) // in response to a DELETE
@@ -443,6 +599,13 @@ void MECWarningAlertApp::handleSelfMessage(cMessage *msg)
         if(!serviceAddress.isUnspecified() && serviceSocket_->getState() != inet::TcpSocket::CONNECTED)
         {
             connect(serviceSocket_, serviceAddress, servicePort);
+
+            mecFile.open("mecapp.txt", std::ios::app);  // Open file for appending
+
+            if (mecFile.is_open()) {
+                mecFile << " In handleSelfMessage "<< std::endl;
+                mecFile.close();
+            }
         }
         else
         {

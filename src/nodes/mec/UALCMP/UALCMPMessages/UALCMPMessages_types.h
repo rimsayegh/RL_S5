@@ -21,4 +21,5 @@
 #define UDATE_CONTEXT_APP       "UpdateContextApp"
 #define ACK_UDATE_CONTEXT_APP   "UpdateContextAppAck"
 
+#define Terminate_CONTEXT_APP      "TerminateContextApp"
 #endif /* NODES_MEC_LCMPROXY_LCMPROXYMESSAGES_LCMPROXYMESSAGES_TYPES_H_ */

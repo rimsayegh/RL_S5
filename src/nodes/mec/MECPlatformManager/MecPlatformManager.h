@@ -30,6 +30,7 @@ using namespace omnetpp;
 
 class ServiceRegistry;
 class MecOrchestrator;
+class LocationService;
 
 class MecPlatformManager : public cSimpleModule
 {
@@ -38,6 +39,7 @@ class MecPlatformManager : public cSimpleModule
         MecOrchestrator* mecOrchestrator;
         VirtualisationInfrastructureManager* vim;
         ServiceRegistry* serviceRegistry;
+        LocationService* locationService;
     public:
         MecPlatformManager();
 
@@ -46,6 +48,7 @@ class MecPlatformManager : public cSimpleModule
         virtual void handleMessage(cMessage*){}
         virtual void finish(){}
 
+        std::vector<cModule*> meService;
         /* instancing the requested MECApp
          *
          * The argument is a message even if it is called as a direct method call from the
@@ -64,6 +67,7 @@ class MecPlatformManager : public cSimpleModule
         // terminating the correspondent MEC app
         bool terminateMEApp(DeleteAppMessage*);
         bool terminateEmulatedMEApp(DeleteAppMessage*);
+        bool terminateR(DeleteAppMessage*,cModule*); //L2S-ESME
 
         const std::vector<ServiceInfo>* getAvailableMecServices() const;
 
@@ -72,6 +76,10 @@ class MecPlatformManager : public cSimpleModule
          */
 
         void registerMecService(ServiceDescriptor&) const;
+
+
+        //L2S-ESME
+        void sendMigrationNotification(int vehicleId) const;
 };
 
 #endif

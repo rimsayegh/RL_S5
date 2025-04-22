@@ -174,6 +174,18 @@ void MecRTVideoStreamingReceiver::handleStartMessage(cMessage* msg)
     auto pk = check_and_cast<Packet *>(msg);
     auto startPkt = pk->removeAtFront<StartRealTimeVideoStreamingAppPacket>();
 
+    // Added by L2S/ESME
+    // emit statistics
+
+    simtime_t creationTime = startPkt->getTag<CreationTimeTag>()->getCreationTime();
+
+    simtime_t startvideoDelay = simTime() - creationTime;
+    emit(startVideoAppDelay_, startvideoDelay);
+    startnbReceived++;
+    startvideoDelaySum+=startvideoDelay;
+
+    EV <<"] startVideoAppDelay[" << startvideoDelay << "]" << endl;
+
     fps = startPkt->getFps();
     initialPlayoutDelay = par("initialPlayoutDelay");
     dropPackets_ = false;
@@ -230,6 +242,16 @@ void MecRTVideoStreamingReceiver::handleSessionStartMessage(cMessage* msg)
         dropPackets_ = false;
         stopped = false;
         currentSessionId_ = startPkt->getSessionId();
+
+        // Added by L2S/ESME
+        // emit statistics
+        //simtime_t startvideoDelay = simTime() - startPkt->getCreationTime();
+       // emit(startVideoAppDelay_, startvideoDelay);
+        //startnbReceived++;
+       // startvideoDelaySum+=startvideoDelay;
+
+        //EV <<"] startVideoAppDelay[" << startvideoDelay << "]" << endl;
+
 
         scheduleAfter(initialPlayoutDelay, displayFrame);
         startPkt->setType(START_RTVIDEOSTREAMING_SESSION_ACK);
