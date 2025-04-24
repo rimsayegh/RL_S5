@@ -35,7 +35,9 @@ void RLCommHandler::sendState(const nlohmann::json& state) {
     std::string msgStr = state.dump();
     zmq::message_t msg(msgStr.begin(), msgStr.end());
     try {
+        std::cout << "[ZMQ] Sending state: " << msgStr << std::endl;
         sender.send(msg, zmq::send_flags::none);
+
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Sending state failed: " << e.what() << std::endl;
     }
@@ -44,8 +46,18 @@ void RLCommHandler::sendState(const nlohmann::json& state) {
 nlohmann::json RLCommHandler::receiveAction() {
     zmq::message_t msg;
     try {
-        receiver.recv(msg, zmq::recv_flags::none);
+        zmq::recv_result_t result = receiver.recv(msg, zmq::recv_flags::none);  ///Wait (block) here until a message is received. Don’t continue until I get something
+        //For non blocking mode: receiver.recv(msg, zmq::recv_flags::dontwait);
+        if (result) {
+
+            std::cout << "[ZMQ] Received action "<< std::endl;
+
+        } else {
+            std::cerr << "[ZMQ] No action received yet.\n";
+
+        }
         std::string reply(static_cast<char*>(msg.data()), msg.size());
+        std::cout << "[ZMQ] Received action: " << reply << std::endl;
         return nlohmann::json::parse(reply);
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Receiving action failed: " << e.what() << std::endl;
@@ -72,6 +84,7 @@ void RLCommHandler::sendReward(double lbd, double delay, double power) {
     try {
         std::string payload = rewardjson.dump();
         zmq::message_t msg(payload.begin(), payload.end());
+        std::cout << "[ZMQ] Sending reward: " << payload << std::endl;
         rewardSocket.send(msg, zmq::send_flags::none);
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Sending reward failed: " << e.what() << std::endl;

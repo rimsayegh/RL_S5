@@ -287,7 +287,72 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
         std::rename("temp.txt", "State.txt");
 
     } else {
+
+        int Num = rand() % 101;
+
+        std::ifstream vFile("Vinfo.txt");
+        double Speed = 0;
+        double DataRate = 0;
+        if (std::getline(vFile, line))
+        {
+            std::stringstream ss(line);
+            std::string temp;
+
+            while (ss >> temp) {  // Read words
+                if (temp == "Speed:") ss >> Speed;
+                if (temp == "DataRate:") ss >> DataRate;
+            }
+        }
+        vFile.close();
+
+        double angleDeg = 180.0;          // heading angle in degrees  /////Should be change based on the *.ue[*].mobility.initialMovementHeading
+        double angleRad = angleDeg * M_PI / 180.0;  // convert to radians
+
+        double vx = Speed * std::cos(angleRad);
+        double vy = Speed * std::sin(angleRad);
+
+        removeFirstLineFromFile("Vinfo.txt");
+
+        std::ofstream SpFile;
+
+        SpFile.open("Speed.txt", std::ios::app);  // Open file for appending
+
+        if (SpFile.is_open()) {
+             SpFile << "VId: "<< Num << ";" << "Speed: ["<< vx << ";" << vy << "]" << std::endl;
+
+             SpFile.close();
+         }
+        std::ifstream inputFile("Speed.txt");
+        std::ofstream tempFile("temp.txt");
+        std::ofstream outputFile("State.txt", std::ios::app);
+
+        std::string line;
+        bool firstLineProcessed = false;
+
+        if (inputFile.is_open() && tempFile.is_open() && outputFile.is_open()) {
+            while (std::getline(inputFile, line)) {
+                if (!firstLineProcessed) {
+                    std::string mecName = "None";
+                    std::string newLine = line + "; CurrentMEC: " + mecName;
+
+                    outputFile << newLine << std::endl;
+                    firstLineProcessed = true;
+                } else {
+                    tempFile << line << std::endl;
+                }
+            }
+
+            inputFile.close();
+            tempFile.close();
+            outputFile.close();
+
+            std::remove("Speed.txt");
+            std::rename("temp.txt", "Speed.txt");
+        } else {
+            EV_ERROR << "Failed to open one or more files in processSpeedFile()" << endl;
+        }
         std::cerr << "Error: Cannot open State.txt or temp.txt" << std::endl;
+
     }
 
     return std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY));
