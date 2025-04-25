@@ -18,6 +18,7 @@ public:
     RLCommHandler();                      // Constructor
     ~RLCommHandler();                     // Destructor
 
+    void sendTestMessage();
     void sendState(const nlohmann::json& state);
     nlohmann::json receiveAction();
     void sendReward(double lbd, double delay, double power);

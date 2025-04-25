@@ -286,6 +286,7 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
         std::remove("State.txt");
         std::rename("temp.txt", "State.txt");
 
+        return std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY));
     } else {
 
         int Num = rand() % 101;
@@ -311,7 +312,7 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
         double vx = Speed * std::cos(angleRad);
         double vy = Speed * std::sin(angleRad);
 
-        removeFirstLineFromFile("Vinfo.txt");
+        //removeFirstLineFromFile("Vinfo.txt");
 
         std::ofstream SpFile;
 
@@ -348,6 +349,9 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
 
             std::remove("Speed.txt");
             std::rename("temp.txt", "Speed.txt");
+
+            return std::make_tuple(vid, currentMEC, std::make_pair(vx, vy));
+
         } else {
             EV_ERROR << "Failed to open one or more files in processSpeedFile()" << endl;
         }
@@ -355,7 +359,7 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
 
     }
 
-    return std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY));
+    //return std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY));
 }
 
 

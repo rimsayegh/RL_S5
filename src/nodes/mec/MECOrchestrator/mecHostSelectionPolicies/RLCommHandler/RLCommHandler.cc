@@ -31,12 +31,22 @@ RLCommHandler::~RLCommHandler() {
     context.close();
 }
 
+void RLCommHandler::sendTestMessage() {
+    nlohmann::json test;
+    test["hello"] = "world";
+    sendState(test);
+}
+
 void RLCommHandler::sendState(const nlohmann::json& state) {
     std::string msgStr = state.dump();
     zmq::message_t msg(msgStr.begin(), msgStr.end());
     try {
         std::cout << "[ZMQ] Sending state: " << msgStr << std::endl;
+        //sender.send(msg, zmq::send_flags::none);
+        sender.connect("tcp://localhost:5556");
         sender.send(msg, zmq::send_flags::none);
+        std::cout <<  "[Simu5G] Sent RL state: " << state.dump() << std::endl;
+
 
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Sending state failed: " << e.what() << std::endl;

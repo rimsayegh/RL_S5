@@ -1,4 +1,5 @@
 #!/bin/sh
 # make sure you run '. setenv' in the Simu5G root directory before running this script
  
-simu5g $*
+#simu5g $*
+opp_runall -j1 simu5g -u Cmdenv -c alertMultiLec --cmdenv-redirect-output=false $*

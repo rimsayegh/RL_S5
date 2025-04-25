@@ -57,6 +57,8 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     // 1. Read vehicle state from file
     auto [vid, currentMEC, speed] = readAndRemoveStateLine();
     //std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY))  = readAndRemoveStateLine();
+    EV << "Vehicle state: vid=" << vid << ", currentMEC=" << currentMEC << ", speed=(" << speed.first << "," << speed.second << ")\n";
+
     // 2. Build the RL state
     nlohmann::json rlState;
     rlState["vid"] = vid;
@@ -66,17 +68,16 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
 
     int index = 0;
     int currentMECIndex = -1;
+    rlState["mec_list"] = nlohmann::json::array();  // Ensure it's an array
 
     for (const auto& mec : MEC) {
         cModule* host = std::get<0>(mec);
         std::string name = host->getFullName();
 
-        // Check if this is the current MEC
         if (name == currentMEC) {
             currentMECIndex = index;
         }
 
-        // Build mec_list entry
         nlohmann::json mecEntry;
         mecEntry["index"] = index;
         mecEntry["cpu"] = std::get<5>(mec);
@@ -85,9 +86,10 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
         mecEntry["distance"] = std::get<2>(mec);
         mecEntry["load"] = std::get<1>(mec);
 
-        rlState["mec_list"].push_back(mecEntry);
+        rlState["mec_list"].push_back(mecEntry);  // Now safe to use
         ++index;
     }
+
 
     rlState["vehicle"]["currentMEC"] = currentMECIndex;
 
@@ -95,6 +97,9 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     rlState["lbd_threshold"] = LBDThreshold;
 
     // 3. Send via ZeroMQ
+    //std::cout << "[ZMQ] Preparing to send RL state...\n";
+
+    //rlComm.sendTestMessage();
     rlComm.sendState(rlState);
 
 }
@@ -147,7 +152,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
             }
         }
         vFile.close();
-        removeFirstLineFromFile("Vinfo.txt");
+        //removeFirstLineFromFile("Vinfo.txt");
 
     int Flag = 0;
 
