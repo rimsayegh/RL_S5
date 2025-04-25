@@ -312,7 +312,7 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
         double vx = Speed * std::cos(angleRad);
         double vy = Speed * std::sin(angleRad);
 
-        //removeFirstLineFromFile("Vinfo.txt");
+        removeFirstLineFromFile("Vinfo.txt");
 
         std::ofstream SpFile;
 
