@@ -1,0 +1,63 @@
+sudo apt install python3.12-venv
+
+# Then:
+python3 -m venv ~/rl-env
+
+# And activate it:
+source ~/rl-env/bin/activate
+
+# Then install your packages:
+pip install torch torchvision numpy pyzmq
+
+orrrrrrrrrr using requirements.txt to install the libraries:
+pip install -r requirements.txt
+
+
+
+2. Create a launch script (optional)
+
+If you want to launch the virtual environment and run your RL agent in one command, create a script like this:
+
+# File: run_agent.sh
+#!/bin/bash
+source /home/rim/Documents/RL_Agent/S5Py_Agent/rl-env/bin/activate
+python /home/rim/Documents/RL_Agent/S5Py_Agent/S_Agent.py
+
+Then make it executable:
+
+chmod +x run_agent.sh
+
+And run it like:
+
+./run_agent.sh
+
+
+
+
+
+
+
+
+Next:
+Combine the Python RL agent + Cmdenv simulation into one automated script (train.sh)?
+
+Loop over multiple episodes automatically?
+
+Save logs and outputs to a custom folder?
+
+
+
+Loading NED files from ../../../../emulation:  7
+Loading NED files from ../../..:  22
+Loading NED files from ../../../../src:  95
+Loading NED files from ../../../../../samples/inet4.5/examples:  175
+Loading NED files from ../../../../../samples/inet4.5/showcases:  70
+Loading NED files from ../../../../../samples/inet4.5/src:  1139
+Loading NED files from ../../../../../samples/inet4.5/tests/validation:  5
+Loading NED files from ../../../../../samples/inet4.5/tests/networks:  6
+Loading NED files from ../../../../../samples/inet4.5/tutorials:  20
+
+Loading images from '/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/images': *: 0  background/*: 2  device/*: 2 
+Loading images from '/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/samples/inet4.5/images': *: 0  3d/*: 0  background/*: 2  block/*: 6  misc/*: 218  showcases/*: 9 
+Loading images from '/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/images': *: 0  abstract/*: 90  background/*: 4  block/*: 325  device/*: 195  logo/*: 3  maps/*: 9  misc/*: 70  msg/*: 55  old/*: 111  status/*: 28 
+

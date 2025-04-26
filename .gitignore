@@ -78,3 +78,5 @@ vim files
 
 # files for performance evaluation
 *.ipynb
+/S5Py_Agent/rl-env/
+S5Py_Agent/rl-env/
