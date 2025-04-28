@@ -99,8 +99,8 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     // 3. Send via ZeroMQ
     //std::cout << "[ZMQ] Preparing to send RL state...\n";
 
-    //rlComm.sendTestMessage();
-    rlComm.sendState(rlState);
+    rlComm.sendTestMessage();
+    //rlComm.sendState(rlState);
 
 }
 
@@ -264,7 +264,9 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     double power = 10;
     double delay = 0.5;
 
-    rlComm.sendReward(LBD, delay, power);
+    bool success = 1;
+    //bool success = (allocation_successful && delay <= maxDelay);
+    rlComm.sendReward(LBD, delay, power, success);
 
 
 

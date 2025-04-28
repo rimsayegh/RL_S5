@@ -1,13 +1,13 @@
 #!/bin/bash
 
 # === Step 1: Activate Python RL environment ===
-source /home/rim/Documents/RL_Agent/S5Py_Agent/rl-env/bin/activate
+source /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/rl-env/bin/activate
 
 echo "✅ Python virtual environment activated."
 
 # === Step 2: Start the Python RL Agent ===
 echo "🚀 Starting Python RL agent..."
-python /home/rim/Documents/RL_Agent/S5Py_Agent/S_Agent.py &
+python /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/S_Agent.py &
 AGENT_PID=$!
 echo "✅ Python RL agent running with PID $AGENT_PID."
 
@@ -22,7 +22,9 @@ source /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/setenv
 opp_run -u Cmdenv \
 -n ../../../../emulation:../../..:../../../../src:../../../../../samples/inet4.5/examples:../../../../../samples/inet4.5/showcases:../../../../../samples/inet4.5/src:../../../../../samples/inet4.5/tests/validation:../../../../../samples/inet4.5/tests/networks:../../../../../samples/inet4.5/tutorials \
 -l ../../../../src/simu5g \
+-c alertMec \
 omnetpp.ini
+
 
 # === Step 4: After simulation ends ===
 echo "🛑 Simulation finished. Killing Python RL agent..."

@@ -20,8 +20,8 @@ If you want to launch the virtual environment and run your RL agent in one comma
 
 # File: run_agent.sh
 #!/bin/bash
-source /home/rim/Documents/RL_Agent/S5Py_Agent/rl-env/bin/activate
-python /home/rim/Documents/RL_Agent/S5Py_Agent/S_Agent.py
+source /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/rl-env/bin/activate
+python /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/S_Agent.py
 
 Then make it executable:
 

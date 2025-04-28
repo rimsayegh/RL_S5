@@ -47,7 +47,7 @@ void RLCommHandler::sendState(const nlohmann::json& state) {
         sender.send(msg, zmq::send_flags::none);
         std::cout <<  "[Simu5G] Sent RL state: " << state.dump() << std::endl;
 
-
+        delete msg;
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Sending state failed: " << e.what() << std::endl;
     }
@@ -75,7 +75,7 @@ nlohmann::json RLCommHandler::receiveAction() {
     }
 }
 
-void RLCommHandler::sendReward(double lbd, double delay, double power) {
+void RLCommHandler::sendReward(double lbd, double delay, double power, bool success) {
     const double maxLBD = 1.0;
     const double maxDelay = 0.5;
     const double maxPower = 10.0;
@@ -90,6 +90,7 @@ void RLCommHandler::sendReward(double lbd, double delay, double power) {
 
     nlohmann::json rewardjson;
     rewardjson["reward"] = reward;
+    rewardjson["success"] = success;  // Add success flag to the JSON
 
     try {
         std::string payload = rewardjson.dump();

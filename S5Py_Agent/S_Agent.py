@@ -32,7 +32,7 @@ class Simu5GEnv:
 
         self.last_vid = None
         self.action_dim = 3  # or however many actions you support
-
+    
     def reset(self):
         print("[Agent] Waiting for new state from Simu5G...")
         #msg = self.state_receiver.recv_json()
@@ -97,16 +97,18 @@ class Simu5GEnv:
         reward_msg = self.reward_receiver.recv_json()
         print("[Python] Received reward:", reward_msg)
         reward = reward_msg["reward"]
-        done = False  # You can define done=True if needed
+        success = reward_msg.get("success", False)  # Retrieve success
+        info = {"success": success}
+        termineted = False  # You can define done=True if needed
         truncated = False
 
         # Wait for next state (next RL cycle from Simu5G)
         state_msg = self.state_receiver.recv_json()
         print("[Python] Received state:", msg)
-        self.last_vid = state_msg["vid"]
+        #self.last_vid = state_msg["vid"]
         next_state = self._parse_state(state_msg)
 
-        return next_state, reward, done, truncated, {}
+        return next_state, reward, termineted, truncated, info
 
    
 # Neural Network (Q-Network)
@@ -114,14 +116,15 @@ class Simu5GEnv:
 class DQN(nn.Module):
     def __init__(self, state_dim, action_dim):
         super(DQN, self).__init__()
+        
         self.net = nn.Sequential(
-            nn.Linear(state_dim, 128),  # Input Layer → Hidden 1
-            nn.ReLU(),
-            nn.Linear(128, 128),        # Hidden 2
+            nn.Linear(state_dim, 5 * state_dim + 8),  # Input Layer → Hidden 1
             nn.Tanh(),
-            nn.Linear(128, 128),        # Hidden 3
+            nn.Linear(5 * state_dim + 8, 3 * state_dim),  # Hidden 1 → Hidden 2
             nn.ReLU(),
-            nn.Linear(128, action_dim)  # Output Layer
+            nn.Linear(3 * state_dim, 2 * state_dim),  # Hidden 2 → Hidden 3
+            nn.Tanh(),
+            nn.Linear(2 * state_dim, action_dim)  # Hidden 3 → Output Layer
         )
 
     def forward(self, state):
@@ -157,24 +160,23 @@ def select_action(state, epsilon, q_network, action_dim):
         with torch.no_grad():
             return q_network(torch.FloatTensor(state).unsqueeze(0)).argmax().item()
 
-def train_one_agent(env, episodes=500, gamma=0.99, batch_size=64, lr=1e-3,
-                    buffer_capacity=10000, epsilon_start=1.0, epsilon_end=0.1,
-                    epsilon_decay=0.995, target_update_freq=10, burn_in=1000):
-    #burn_in	Number of steps before starting training (buffer warm-up)
+def train_one_agent(env, episodes=500, gamma=0.99, batch_size=100, lr=0.01,
+                    buffer_capacity=10000, epsilon_start=0.1, epsilon_min=0.01,
+                    epsilon_decay=0.0001, target_update_freq=10, burn_in=1000):
     state_dim = env.observation_space.shape[0]
     action_dim = env.action_space.n
 
-    #q_net: Main DQN that is updated every step.
-    #target_net: Target network used to calculate stable Q-value targets. It is updated less frequently to stabilize learning.
     q_net = DQN(state_dim, action_dim)
     target_net = DQN(state_dim, action_dim)
     target_net.load_state_dict(q_net.state_dict())
 
-    optimizer = optim.Adam(q_net.parameters(), lr=lr)
+    optimizer = optim.RMSprop(q_net.parameters(), lr=lr)
+    scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=1, gamma=1 - 0.0001)  # Apply learning rate decay
+
     buffer = ReplayBuffer(buffer_capacity)
 
     epsilon = epsilon_start
-    X_BG = []  # Background dataset
+    X_BG = []
 
     steps = 0
     print("Let's start training...")
@@ -183,12 +185,16 @@ def train_one_agent(env, episodes=500, gamma=0.99, batch_size=64, lr=1e-3,
         done = False
         episode_reward = 0
 
+        total_tasks = 0
+        successful_allocations = 0
+        
         while not done:
             action = select_action(state, epsilon, q_net, action_dim)
-            print("action: ", action)
-            #next_state, reward, done, _ = env.step(action)
-            next_state, reward, terminated, truncated, info = env.step(action)
-            done = terminated or truncated
+            next_state, reward, termineted , truncated, info = env.step(action)
+            done = termineted or truncated
+            total_tasks += 1
+            if info.get("success", False):
+                successful_allocations += 1
 
             buffer.push(state, action, reward, next_state, done)
             X_BG.append((state, action))
@@ -198,29 +204,30 @@ def train_one_agent(env, episodes=500, gamma=0.99, batch_size=64, lr=1e-3,
             episode_reward += reward
 
             if len(buffer) > burn_in:
-                # Sample mini-batch
                 s, a, r, s_, d = buffer.sample(batch_size)
-
-                # Q(s, a)
                 q_values = q_net(s).gather(1, a.unsqueeze(1)).squeeze()
-
-                # max Q(s', a') from target
                 next_q_values = target_net(s_).max(1)[0]
                 target = r + gamma * next_q_values * (1 - d)
 
-                # Loss and backprop
                 loss = nn.MSELoss()(q_values, target.detach())
                 optimizer.zero_grad()
                 loss.backward()
                 optimizer.step()
 
-                # Update target network
                 if steps % target_update_freq == 0:
                     target_net.load_state_dict(q_net.state_dict())
-        print(f"Episode {ep + 1}/{episodes} — Reward: {episode_reward:.2f} — Epsilon: {epsilon:.3f}")
 
-        # Decay epsilon
-        epsilon = max(epsilon_end, epsilon * epsilon_decay)
+            print(f"Episode {ep + 1}/{episodes} — Reward: {episode_reward:.2f} — Epsilon: {epsilon:.3f}")
+
+            # Additive epsilon decay
+            epsilon = max(epsilon_min, epsilon - epsilon_decay)
+
+        # Update learning rate scheduler
+        scheduler.step()
+
+         # After the episode finishes
+        success_rate = successful_allocations / total_tasks if total_tasks > 0 else 0
+        print(f"Episode {ep + 1}/{episodes} — Reward: {episode_reward:.2f} — Success Rate: {success_rate:.2f} — Epsilon: {epsilon:.3f}")
 
     return q_net, X_BG
 

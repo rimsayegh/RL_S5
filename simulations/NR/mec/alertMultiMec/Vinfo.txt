@@ -1,2 +1,0 @@
- X: 4886.77 Y :1400 Speed: 27.7623 DataRate: 5
- X: 4886.77 Y :1400 Speed: 27.7623 DataRate: 5
