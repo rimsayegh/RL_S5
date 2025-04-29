@@ -15,24 +15,39 @@ class Simu5GEnv:
     def __init__(self):
         context = zmq.Context()
 
-        # Receive state from Simu5G (PULL)
         self.state_receiver = context.socket(zmq.PULL)
-        self.state_receiver.bind("tcp://*:5556")  # Simu5G connects here
-        print("Simu5G connects to 5556..For state")
+        self.state_receiver.bind("tcp://*:5556")
+        print("✅ State socket bound (port 5556)")
 
-        # Send action to Simu5G (PUSH)
         self.action_sender = context.socket(zmq.PUSH)
-        self.action_sender.connect("tcp://localhost:5557")  # Simu5G binds here
-        print("Simu5G binds to 5557..For action")
+        self.action_sender.connect("tcp://localhost:5557")
+        print("✅ Action socket connected (port 5557)")
 
-        # Receive reward from Simu5G (PULL)
         self.reward_receiver = context.socket(zmq.PULL)
-        self.reward_receiver.bind("tcp://*:5558")  # Simu5G connects here
-        print("Simu5G connects to 5558..For reward")
+        self.reward_receiver.bind("tcp://*:5558")
+        print("✅ Reward socket bound (port 5558)")
 
         self.last_vid = None
-        self.action_dim = 3  # or however many actions you support
-    
+        self.action_dim = 3
+
+        # Prepare handshake socket but do not send yet
+        self.handshake = context.socket(zmq.REQ)
+        self.handshake.connect("tcp://localhost:5560")
+        print("✅ Handshake socket connected (port 5560)")
+
+    def wait_for_handshake(self):
+        print("⏳ Waiting for handshake from Simu5G...")
+        while True:
+            try:
+                self.handshake.send_string("READY")
+                ack = self.handshake.recv_string(flags=zmq.NOBLOCK)
+                if ack == "OK":
+                    print("🤝 Handshake successful!")
+                    break
+            except zmq.Again:
+                time.sleep(0.5)  # retry after half a second
+
+        
     def reset(self):
         print("[Agent] Waiting for new state from Simu5G...")
         #msg = self.state_receiver.recv_json()
@@ -256,6 +271,7 @@ import pickle
 import torch
 
 env = Simu5GEnv()
+env.wait_for_handshake()
 trained_model, background_dataset = train_one_agent(env)
 
 # Save background dataset

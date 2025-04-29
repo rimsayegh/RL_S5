@@ -20,6 +20,6 @@ public:
 
     void sendTestMessage();
     void sendState(const nlohmann::json& state);
-    nlohmann::json receiveAction();
+    nlohmann::json receiveAction(int timeout);
     void sendReward(double lbd, double delay, double power, bool success);
 };

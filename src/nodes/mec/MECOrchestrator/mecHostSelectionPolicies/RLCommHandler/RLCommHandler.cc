@@ -8,6 +8,7 @@
 #include <iostream>
 #include <cmath>
 
+/*
 RLCommHandler::RLCommHandler()
     : context(1),
       sender(context, zmq::socket_type::push),
@@ -19,6 +20,40 @@ RLCommHandler::RLCommHandler()
         receiver.bind("tcp://*:5557");            // receive action
         rewardSocket.connect("tcp://localhost:5558"); // send reward
         std::cout << "[ZMQ] RLCommHandler sockets initialized.\n";
+    } catch (const zmq::error_t& e) {
+        std::cerr << "[ZMQ Error] Init failed: " << e.what() << std::endl;
+    }
+}
+*/
+RLCommHandler::RLCommHandler()
+    : context(1),
+      sender(context, zmq::socket_type::push),
+      receiver(context, zmq::socket_type::pull),
+      rewardSocket(context, zmq::socket_type::push)
+{
+    try {
+        // --- Step 1: Wait for Python to say READY
+        zmq::socket_t handshake(context, zmq::socket_type::rep);
+        handshake.bind("tcp://*:5560");  // Listen on 5560
+
+        zmq::message_t ping;
+        handshake.recv(ping);  // Blocking wait
+        std::string msg(static_cast<char*>(ping.data()), ping.size());
+        if (msg == "READY") {
+            std::cout << "[ZMQ] Python agent connected (READY received).\n";
+            zmq::message_t ack("OK", 2);
+            handshake.send(ack, zmq::send_flags::none);
+        } else {
+            std::cerr << "[ZMQ] Unexpected handshake message!\n";
+        }
+        handshake.close();  // Close the temporary socket
+
+        // --- Step 2: Now safely open your communication sockets
+        sender.connect("tcp://localhost:5556");   // send state
+        receiver.bind("tcp://*:5557");            // receive action
+        rewardSocket.connect("tcp://localhost:5558"); // send reward
+        std::cout << "[ZMQ] RLCommHandler sockets initialized.\n";
+
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Init failed: " << e.what() << std::endl;
     }
@@ -47,28 +82,30 @@ void RLCommHandler::sendState(const nlohmann::json& state) {
         sender.send(msg, zmq::send_flags::none);
         std::cout <<  "[Simu5G] Sent RL state: " << state.dump() << std::endl;
 
-        delete msg;
+        //delete msg;
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Sending state failed: " << e.what() << std::endl;
     }
 }
 
-nlohmann::json RLCommHandler::receiveAction() {
+nlohmann::json RLCommHandler::receiveAction(int timeout_ms) {
     zmq::message_t msg;
+
     try {
-        zmq::recv_result_t result = receiver.recv(msg, zmq::recv_flags::none);  ///Wait (block) here until a message is received. Don’t continue until I get something
-        //For non blocking mode: receiver.recv(msg, zmq::recv_flags::dontwait);
+        // Set receive timeout
+        //receiver.setsockopt(ZMQ_RCVTIMEO, timeout_ms);
+
+        zmq::recv_result_t result = receiver.recv(msg, zmq::recv_flags::none);
+
         if (result) {
-
-            std::cout << "[ZMQ] Received action "<< std::endl;
-
+            std::string reply(static_cast<char*>(msg.data()), msg.size());
+            std::cout << "[ZMQ] Received action: " << reply << std::endl;
+            return nlohmann::json::parse(reply);
         } else {
-            std::cerr << "[ZMQ] No action received yet.\n";
-
+            std::cerr << "[ZMQ] Timeout: No action received within " << timeout_ms << " ms.\n";
+            return {};  // Return empty json if nothing was received
         }
-        std::string reply(static_cast<char*>(msg.data()), msg.size());
-        std::cout << "[ZMQ] Received action: " << reply << std::endl;
-        return nlohmann::json::parse(reply);
+
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Receiving action failed: " << e.what() << std::endl;
         return {};

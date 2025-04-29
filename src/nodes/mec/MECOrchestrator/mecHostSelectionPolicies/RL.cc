@@ -50,7 +50,18 @@ inline double calculateDistance(double x1, double y1, double x2, double y2)
 {
     return std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
 }
-void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC,
+void printMECVector(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& vec) {
+    for (const auto& item : vec) {
+        cModule* module;
+        double v1, v2, v3, v4, v5;
+
+        std::tie(module, v1, v2, v3, v4, v5) = item;
+
+        std::cout << "Module: " << (module ? module->getFullPath() : "nullptr")
+                  << ", Values: " << v1 << ", " << v2 << ", " << v3 << ", " << v4 << ", " << v5 << std::endl;
+    }
+}
+void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC, const std::vector<std::tuple<double, double, double>>& REQ,
                          double LBD, double LBDThreshold) {
 
 
@@ -65,6 +76,12 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     rlState["vehicle"]["speed_x"] = speed.first;
     rlState["vehicle"]["speed_y"] = speed.second;
     //rlState["vehicle"]["currentMEC"] = currentMEC;
+
+    for (const auto& req : REQ) {
+        rlState["Requirements"]["cpuR"] = std::get<2>(req);
+        rlState["Requirements"]["ramR"] = std::get<0>(req);
+        rlState["Requirements"]["diskR"] = std::get<1>(req);
+    }
 
     int index = 0;
     int currentMECIndex = -1;
@@ -98,9 +115,9 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
 
     // 3. Send via ZeroMQ
     //std::cout << "[ZMQ] Preparing to send RL state...\n";
-
-    rlComm.sendTestMessage();
-    //rlComm.sendState(rlState);
+    printMECVector(MEC);
+    //rlComm.sendTestMessage();
+    rlComm.sendState(rlState);
 
 }
 
@@ -110,6 +127,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     cModule* bestHost = nullptr;
     double maxCompositeScore = -1;
     std::vector<std::tuple<cModule*, double, double, double, double, double>> MEC;
+    std::vector<std::tuple< double, double, double>> REQ;
 
     std::map<int, cModule*> indexToMECMap;
 
@@ -171,6 +189,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
         ResourceDescriptor AvResources = vim->getAvailableResources(); //Available Resources in MEC host
         //bool res = vim->isAllocable(resources.ram, resources.disk, resources.cpu);
         //vim->PrintResources();
+        REQ.push_back(std::make_tuple(resources.ram, resources.disk, resources.cpu));
 
         //Calculate the Load and the Distance
         double load = vim->CalculateLoad();
@@ -209,8 +228,8 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
             RsFile_.close();
         }
 
-        break;
     }
+
 
     //Calculate the Load Balance degree
     double LBD = calculateLBD(MEC);
@@ -253,20 +272,28 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     removeFirstLineFromFile("Vehicle.txt");
 
     ////Send State
-    buildAndSendRLState(MEC, LBD, LBDThreshold);
+    buildAndSendRLState(MEC, REQ, LBD, LBDThreshold);
 
    ////Receive Action
-    nlohmann::json response = rlComm.receiveAction();
-    int selectedIndex = response["selected_mec"];
-    bestHost = indexToMECMap[selectedIndex];
+    //nlohmann::json response = rlComm.receiveAction(); //this is likely blocking, meaning if the agent does not reply, SImu5g will hang. //solution is to use a timeout or non-blocking mode.
+    nlohmann::json response = rlComm.receiveAction(1000);  // wait max 1 second
+    if (response.empty()) {
+        EV << "No action received from agent. Falling back to random selection.\n";
+        //bestHost = fallbackRandomOrHeuristic();
+    } else {
+        int selectedIndex = response["selected_mec"];
+        bestHost = indexToMECMap[selectedIndex];
 
-   ////Send Reward
-    double power = 10;
-    double delay = 0.5;
+        ////Send Reward
+        double power = 10;
+        double delay = 0.5;
 
-    bool success = 1;
-    //bool success = (allocation_successful && delay <= maxDelay);
-    rlComm.sendReward(LBD, delay, power, success);
+        bool success = 1; //Test
+        //bool success = (allocation_successful && delay <= maxDelay);
+        rlComm.sendReward(LBD, delay, power, success);
+
+
+    }
 
 
 

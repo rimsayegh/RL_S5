@@ -6,3 +6,8 @@ source /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_
 # Run the RL agent
 python /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/S_Agent.py
 
+
+# WAIT 3 seconds for Python to open sockets
+echo "⏳ Waiting for Python agent to initialize ZMQ sockets..."
+sleep 3
+

@@ -11,6 +11,10 @@ python /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_
 AGENT_PID=$!
 echo "✅ Python RL agent running with PID $AGENT_PID."
 
+# WAIT 3 seconds for Python to open sockets
+echo "⏳ Waiting for Python agent to initialize ZMQ sockets..."
+sleep 3
+
 # === Step 3: Start Simu5G with Cmdenv ===
 echo "🚀 Starting Simu5G simulation with Cmdenv..."
 

@@ -25,7 +25,6 @@ import simu5g.nodes.NR.gNodeB;
 import simu5g.nodes.NR.NRUe;
 import simu5g.nodes.backgroundCell.BackgroundCell;
 import simu5g.world.radio.LteChannelControl;
-
 // MultiMecHost
 //
 // This network includes two gNBs and two MEC hosts
@@ -98,6 +97,7 @@ network AlertMultiMec
         ualcmp: UALCMP {
             @display("p=2292.064,50.272");
         }
+  
 
 
     connections:
