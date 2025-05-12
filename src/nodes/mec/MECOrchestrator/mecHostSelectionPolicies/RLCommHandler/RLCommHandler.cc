@@ -7,62 +7,39 @@
 #include "RLCommHandler.h"
 #include <iostream>
 #include <cmath>
+#include <chrono>
+#include <thread>
 
-/*
+
 RLCommHandler::RLCommHandler()
     : context(1),
-      sender(context, zmq::socket_type::push),
-      receiver(context, zmq::socket_type::pull),
-      rewardSocket(context, zmq::socket_type::push)
+      clientSocket(context, zmq::socket_type::req)  // single REQ socket for state, reward, and action
 {
     try {
-        sender.connect("tcp://localhost:5556");   // send state
-        receiver.bind("tcp://*:5557");            // receive action
-        rewardSocket.connect("tcp://localhost:5558"); // send reward
-        std::cout << "[ZMQ] RLCommHandler sockets initialized.\n";
-    } catch (const zmq::error_t& e) {
-        std::cerr << "[ZMQ Error] Init failed: " << e.what() << std::endl;
-    }
-}
-*/
-RLCommHandler::RLCommHandler()
-    : context(1),
-      sender(context, zmq::socket_type::push),
-      receiver(context, zmq::socket_type::pull),
-      rewardSocket(context, zmq::socket_type::push)
-{
-    try {
-        // --- Step 1: Wait for Python to say READY
-        zmq::socket_t handshake(context, zmq::socket_type::rep);
-        handshake.bind("tcp://*:5560");  // Listen on 5560
+        // --- Step 1: Connect to Python (should already bind)
+        clientSocket.connect("tcp://localhost:5560");
 
-        zmq::message_t ping;
-        handshake.recv(ping);  // Blocking wait
-        std::string msg(static_cast<char*>(ping.data()), ping.size());
-        if (msg == "READY") {
-            std::cout << "[ZMQ] Python agent connected (READY received).\n";
-            zmq::message_t ack("OK", 2);
-            handshake.send(ack, zmq::send_flags::none);
+        // --- Step 2: Perform handshake
+        std::string ready = "READY";
+        zmq::message_t handshakeMsg(ready.begin(), ready.end());
+        clientSocket.send(handshakeMsg, zmq::send_flags::none);
+
+        zmq::message_t ack;
+        clientSocket.recv(ack);
+        std::string ackMsg(static_cast<char*>(ack.data()), ack.size());
+        if (ackMsg == "OK") {
+            std::cout << "[ZMQ] Handshake successful with Python agent.\n";
         } else {
-            std::cerr << "[ZMQ] Unexpected handshake message!\n";
+            std::cerr << "[ZMQ] Handshake failed.\n";
         }
-        handshake.close();  // Close the temporary socket
-
-        // --- Step 2: Now safely open your communication sockets
-        sender.connect("tcp://localhost:5556");   // send state
-        receiver.bind("tcp://*:5557");            // receive action
-        rewardSocket.connect("tcp://localhost:5558"); // send reward
-        std::cout << "[ZMQ] RLCommHandler sockets initialized.\n";
 
     } catch (const zmq::error_t& e) {
-        std::cerr << "[ZMQ Error] Init failed: " << e.what() << std::endl;
+        std::cerr << "[ZMQ Error] Initialization failed: " << e.what() << std::endl;
     }
 }
 
 RLCommHandler::~RLCommHandler() {
-    sender.close();
-    receiver.close();
-    rewardSocket.close();
+    clientSocket.close();
     context.close();
 }
 
@@ -73,41 +50,33 @@ void RLCommHandler::sendTestMessage() {
 }
 
 void RLCommHandler::sendState(const nlohmann::json& state) {
-    std::string msgStr = state.dump();
-    zmq::message_t msg(msgStr.begin(), msgStr.end());
     try {
+        std::string msgStr = state.dump();
+        zmq::message_t msg(msgStr.begin(), msgStr.end());
         std::cout << "[ZMQ] Sending state: " << msgStr << std::endl;
-        //sender.send(msg, zmq::send_flags::none);
-        sender.connect("tcp://localhost:5556");
-        sender.send(msg, zmq::send_flags::none);
-        std::cout <<  "[Simu5G] Sent RL state: " << state.dump() << std::endl;
+        clientSocket.send(msg, zmq::send_flags::none);
 
-        //delete msg;
+        zmq::message_t response;
+        clientSocket.recv(response);
+        std::string ack(static_cast<char*>(response.data()), response.size());
+        std::cout << "[ZMQ] Python agent acknowledged state with: " << ack << std::endl;
+
     } catch (const zmq::error_t& e) {
-        std::cerr << "[ZMQ Error] Sending state failed: " << e.what() << std::endl;
+        std::cerr << "[ZMQ Error] Failed to send state: " << e.what() << std::endl;
     }
 }
 
 nlohmann::json RLCommHandler::receiveAction(int timeout_ms) {
-    zmq::message_t msg;
-
     try {
-        // Set receive timeout
-        //receiver.setsockopt(ZMQ_RCVTIMEO, timeout_ms);
+        zmq::message_t actionMsg;
+        clientSocket.recv(actionMsg);
 
-        zmq::recv_result_t result = receiver.recv(msg, zmq::recv_flags::none);
-
-        if (result) {
-            std::string reply(static_cast<char*>(msg.data()), msg.size());
-            std::cout << "[ZMQ] Received action: " << reply << std::endl;
-            return nlohmann::json::parse(reply);
-        } else {
-            std::cerr << "[ZMQ] Timeout: No action received within " << timeout_ms << " ms.\n";
-            return {};  // Return empty json if nothing was received
-        }
+        std::string actionStr(static_cast<char*>(actionMsg.data()), actionMsg.size());
+        std::cout << "[ZMQ] Received action: " << actionStr << std::endl;
+        return nlohmann::json::parse(actionStr);
 
     } catch (const zmq::error_t& e) {
-        std::cerr << "[ZMQ Error] Receiving action failed: " << e.what() << std::endl;
+        std::cerr << "[ZMQ Error] Failed to receive action: " << e.what() << std::endl;
         return {};
     }
 }
@@ -127,15 +96,21 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
 
     nlohmann::json rewardjson;
     rewardjson["reward"] = reward;
-    rewardjson["success"] = success;  // Add success flag to the JSON
+    rewardjson["success"] = success;
 
     try {
         std::string payload = rewardjson.dump();
         zmq::message_t msg(payload.begin(), payload.end());
         std::cout << "[ZMQ] Sending reward: " << payload << std::endl;
-        rewardSocket.send(msg, zmq::send_flags::none);
+        clientSocket.send(msg, zmq::send_flags::none);
+
+        zmq::message_t reply;
+        clientSocket.recv(reply);
+        std::string replyStr(static_cast<char*>(reply.data()), reply.size());
+        std::cout << "[ZMQ] Received ACK for reward: " << replyStr << std::endl;
+
     } catch (const zmq::error_t& e) {
-        std::cerr << "[ZMQ Error] Sending reward failed: " << e.what() << std::endl;
+        std::cerr << "[ZMQ Error] Failed to send reward: " << e.what() << std::endl;
     }
 }
 

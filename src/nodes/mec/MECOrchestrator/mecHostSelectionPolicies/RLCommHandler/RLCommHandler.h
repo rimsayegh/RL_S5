@@ -6,13 +6,11 @@
 #include <iostream>
 #include <sstream>
 
+
 class RLCommHandler {
 private:
     zmq::context_t context;
-
-    zmq::socket_t sender;   // PUSH to Python (state)
-    zmq::socket_t receiver; // PULL from Python (action)
-    zmq::socket_t rewardSocket; // PUSH to Python (reward)
+    zmq::socket_t clientSocket; // REQ-REP communication (state, action, reward)
 
 public:
     RLCommHandler();                      // Constructor
