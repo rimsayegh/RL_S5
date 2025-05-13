@@ -50,34 +50,40 @@ void RLCommHandler::sendTestMessage() {
 }
 
 void RLCommHandler::sendState(const nlohmann::json& state) {
-    try {
+    //try {
         std::string msgStr = state.dump();
         zmq::message_t msg(msgStr.begin(), msgStr.end());
         std::cout << "[ZMQ] Sending state: " << msgStr << std::endl;
         clientSocket.send(msg, zmq::send_flags::none);
 
-        zmq::message_t response;
-        clientSocket.recv(response);
-        std::string ack(static_cast<char*>(response.data()), response.size());
-        std::cout << "[ZMQ] Python agent acknowledged state with: " << ack << std::endl;
+       // zmq::message_t response;
+        //clientSocket.recv(response);
+       // std::string ack(static_cast<char*>(response.data()), response.size());
+       // std::cout << "[ZMQ] Python agent acknowledged state with: " << ack << std::endl;
 
-    } catch (const zmq::error_t& e) {
-        std::cerr << "[ZMQ Error] Failed to send state: " << e.what() << std::endl;
-    }
+    //} catch (const zmq::error_t& e) {
+     //   std::cerr << "[ZMQ Error] Failed to send state: " << e.what() << std::endl;
+    //}
 }
 
-nlohmann::json RLCommHandler::receiveAction(int timeout_ms) {
+int RLCommHandler::receiveAction(int timeout_ms) {
     try {
         zmq::message_t actionMsg;
         clientSocket.recv(actionMsg);
 
         std::string actionStr(static_cast<char*>(actionMsg.data()), actionMsg.size());
         std::cout << "[ZMQ] Received action: " << actionStr << std::endl;
-        return nlohmann::json::parse(actionStr);
+        //return nlohmann::json::parse(actionStr);
+
+        // Convert string to int
+        return std::stoi(actionStr);
 
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Failed to receive action: " << e.what() << std::endl;
-        return {};
+        return -1;  // fallback invalid action
+    } catch (const std::exception& e) {
+        std::cerr << "[Parse Error] Failed to convert action to int: " << e.what() << std::endl;
+        return -1;
     }
 }
 

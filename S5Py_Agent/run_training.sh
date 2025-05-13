@@ -7,7 +7,7 @@ echo "✅ Python virtual environment activated."
 
 # === Step 2: Start the Python RL Agent ===
 echo "🚀 Starting Python RL agent..."
-python /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/S_Agent.py &
+python /home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/S_Agent_sb3.py &
 AGENT_PID=$!
 echo "✅ Python RL agent running with PID $AGENT_PID."
 

@@ -31,8 +31,8 @@ class Simu5GEnv:
     def reset(self):
         print("[Agent] Waiting for new state from Simu5G...")
         msg = self.socket.recv_json()
-        initial_action = {"selected_mec": 0} #test
-        self.socket.send_json(initial_action)
+        #initial_action = {"selected_mec": 0} #test
+        #self.socket.send_json(initial_action)
         print("I receive the state: ", msg)
         self.socket.send_string("ACK_STATE")
         return self._parse_state(msg), {}
@@ -40,20 +40,34 @@ class Simu5GEnv:
     def _parse_state(self, msg):
         vec = []
 
+        #  Vehicle info 
+        vec.append(msg["vehicle"]["vid"])
+        vec.append(msg["vehicle"]["vehicleX"])
+        vec.append(msg["vehicle"]["vehicleY"])
         vec.append(msg["vehicle"]["speed_x"])
         vec.append(msg["vehicle"]["speed_y"])
+        vec.append(msg["vehicle"]["currentMEC"])
+        # LBD info 
         vec.append(msg["lbd"])
         vec.append(msg["lbd_threshold"])
 
+        # MEC list: flat features 
         for mec in msg["mec_list"]:
+            vec.append(mec["index"])
             vec.append(mec["cpu"])
             vec.append(mec["ram"])
             vec.append(mec["disk"])
             vec.append(mec["distance"])
             vec.append(mec["load"])
 
-        return np.array(vec, dtype=np.float32)
+        # Requirements (CPU, RAM, Disk)
+        vec.append(msg["Requirements"]["cpuR"])
+        vec.append(msg["Requirements"]["ramR"])
+        vec.append(msg["Requirements"]["diskR"])
 
+        print("the state vector: ", vec )
+        return np.array(vec, dtype=np.float32)
+    
     @property
     def observation_space(self):
         class DummySpace:
@@ -70,6 +84,7 @@ class Simu5GEnv:
 
     def _state_dim(self):
         dummy_state, _ = self.reset()
+        print("The state dimension: ", len(dummy_state))
         return len(dummy_state)
 
     def step(self, action):

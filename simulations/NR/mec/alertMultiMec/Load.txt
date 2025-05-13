@@ -1,0 +1,3 @@
+Time:2.022262359511 / The mecHost: AlertMultiMec.mecHost1 has load: 0.0000000000
+Time:2.022262359511 / The mecHost: AlertMultiMec.mecHost2 has load: 0.0000000000
+Time:2.022262359511 / The mecHost: AlertMultiMec.mecHost3 has load: 0.0000000000

@@ -62,7 +62,7 @@ void printMECVector(const std::vector<std::tuple<cModule*, double, double, doubl
     }
 }
 void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC, const std::vector<std::tuple<double, double, double>>& REQ,
-                         double LBD, double LBDThreshold) {
+                         double LBD, double LBDThreshold, double vehicleX, double vehicleY) {
 
 
     // 1. Read vehicle state from file
@@ -72,7 +72,9 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
 
     // 2. Build the RL state
     nlohmann::json rlState;
-    rlState["vid"] = vid;
+    rlState["vehicle"]["vid"] = vid;
+    rlState["vehicle"]["vehicleX"] = vehicleX;
+    rlState["vehicle"]["vehicleY"] = vehicleY;
     rlState["vehicle"]["speed_x"] = speed.first;
     rlState["vehicle"]["speed_y"] = speed.second;
     //rlState["vehicle"]["currentMEC"] = currentMEC;
@@ -272,28 +274,28 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     removeFirstLineFromFile("Vehicle.txt");
 
     ////Send State
-    buildAndSendRLState(MEC, REQ, LBD, LBDThreshold);
+    buildAndSendRLState(MEC, REQ, LBD, LBDThreshold, vehicleX, vehicleY);
 
    ////Receive Action
     //nlohmann::json response = rlComm.receiveAction(); //this is likely blocking, meaning if the agent does not reply, SImu5g will hang. //solution is to use a timeout or non-blocking mode.
-    nlohmann::json response = rlComm.receiveAction(1000);  // wait max 1 second
-    if (response.empty()) {
-        EV << "No action received from agent. Falling back to random selection.\n";
+    int response = rlComm.receiveAction(1000);  // wait max 1 second
+    //if (response.empty()) {
+    //    EV << "No action received from agent. Falling back to random selection.\n";
         //bestHost = fallbackRandomOrHeuristic();
-    } else {
-        int selectedIndex = response["selected_mec"];
-        bestHost = indexToMECMap[selectedIndex];
+    //} else {
+        //int selectedIndex = response["selected_mec"];
+    bestHost = indexToMECMap[response];
 
-        ////Send Reward
-        double power = 10;
-        double delay = 0.5;
+    ////Send Reward
+    double power = 10;
+    double delay = 0.5;
 
-        bool success = 1; //Test
-        //bool success = (allocation_successful && delay <= maxDelay);
-        rlComm.sendReward(LBD, delay, power, success);
+    bool success = 1; //Test
+    //bool success = (allocation_successful && delay <= maxDelay);
+    rlComm.sendReward(LBD, delay, power, success);
 
 
-    }
+    //}
 
 
 
