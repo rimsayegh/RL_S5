@@ -175,18 +175,18 @@ class Simu5GEnv(gym.Env):
         print("[Python] Sent action:", action)
 
         reward_msg = self.socket.recv_json()
-        self.socket.send_string("ACK_REWARD")
         print("[Python] Received reward:", reward_msg)
-
+        self.socket.send_string("ACK_REWARD")
         reward = reward_msg["reward"]
         success = reward_msg.get("success", False)
         info = {"success": success}
+       
 
         termineted = False  # Set to True if applicable
         truncated = False   # Set to True if episode ends abnormally
 
         next_state_msg = self.socket.recv_json()
-        self.socket.send_string("ACK_NEXT_STATE")
+        #self.socket.send_string("ACK_NEXT_STATE")
         print("[Python] Received next state:", next_state_msg)
 
         next_state = self._parse_state(next_state_msg)
@@ -235,18 +235,16 @@ def exp_schedule(initial_value, decay=0.99):
 if __name__ == '__main__':
     
 
-    
-
     n = 3
     env = Simu5GEnv(n)
-    #env.wait_for_handshake()
+    env.wait_for_handshake()
     model = DQN(policy=CustomDQNPolicy, env=env, learning_rate= exp_schedule(0.01),target_update_interval = 100 , learning_starts = 100, verbose=1)
 
     # callback = EpisodeLoggingCallback(log_dir="logs/episode_logs", verbose=1)
     callback = CustomTrainingCallback()
-
-    try:
-        model.learn(total_timesteps=50000, callback=callback)
+    model.learn(total_timesteps=50000)
+    #try:
+     #   model.learn(total_timesteps=50000, callback=callback)
     # model.save()
-    except KeyboardInterrupt as e:
-        print('end')
+    #except KeyboardInterrupt as e:
+      #  print('end')

@@ -67,7 +67,7 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
 
     // 1. Read vehicle state from file
     auto [vid, currentMEC, speed] = readAndRemoveStateLine();
-    //std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY))  = readAndRemoveStateLine();
+
     EV << "Vehicle state: vid=" << vid << ", currentMEC=" << currentMEC << ", speed=(" << speed.first << "," << speed.second << ")\n";
 
     // 2. Build the RL state
