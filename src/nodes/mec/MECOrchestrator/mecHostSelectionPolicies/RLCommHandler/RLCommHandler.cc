@@ -120,5 +120,24 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
     }
 }
 
+/*
+void RLCommHandler::sendDone() {
+    try {
+        nlohmann::json doneMsg;
+        doneMsg["done"] = true;
 
+        std::string payload = doneMsg.dump();
+        zmq::message_t msg(payload.begin(), payload.end());
+
+        std::cout << "[ZMQ] Sending done message to Python agent...\n";
+        clientSocket.send(msg, zmq::send_flags::none);
+
+        //zmq::message_t reply;
+        //clientSocket.recv(reply);  // Optional: wait for ACK
+        //std::string ack(static_cast<char*>(reply.data()), reply.size());
+        //std::cout << "[ZMQ] Received ACK for done: " << ack << "\n";
+    } catch (const zmq::error_t& e) {
+        std::cerr << "[ZMQ Error] Failed to send done: " << e.what() << "\n";
+    }
+}*/
 

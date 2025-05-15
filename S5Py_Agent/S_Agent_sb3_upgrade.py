@@ -191,7 +191,7 @@ class Simu5GEnv(gym.Env):
 
         next_state = self._parse_state(next_state_msg)
         return next_state, reward, termineted, truncated, info
-
+       
     def _parse_state(self, msg):
         vec = []
 

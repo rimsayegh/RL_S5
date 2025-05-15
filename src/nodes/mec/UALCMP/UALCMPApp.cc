@@ -39,10 +39,14 @@
 #include "nodes/mec/UALCMP/UALCMPMessages/UALCMPMessages_m.h"
 #include "nodes/mec/UALCMP/UALCMPMessages/UALCMPMessages_types.h"
 
+//L2s-ESME
+//#include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/RLCommHandler/RLCommHandler.h"
+
 #include <fstream>
 
 Define_Module(UALCMPApp);
 
+//RLCommHandler RlComm;
 std::ofstream UFile;
 
 UALCMPApp::UALCMPApp()
@@ -573,9 +577,14 @@ CreateContextAppMessage* UALCMPApp::parseContextCreateRequest(const nlohmann::js
     }
 }
 
+
 void UALCMPApp::finish()
 {
     return;
+    //L2S-ESME
+    //std::cout << "[UALCMPApp] Simulation finishing, sending DONE message to Python agent.\n";
+
+    //RlComm.sendDone();
 }
 
 UALCMPApp::~UALCMPApp(){

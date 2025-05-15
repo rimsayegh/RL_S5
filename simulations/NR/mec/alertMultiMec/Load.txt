@@ -1,6 +1,9 @@
-Time:2.01476006069 / The mecHost: AlertMultiMec.mecHost1 has load: 0.0000000000
-Time:2.01476006069 / The mecHost: AlertMultiMec.mecHost2 has load: 0.0000000000
-Time:2.01476006069 / The mecHost: AlertMultiMec.mecHost3 has load: 0.0000000000
-Time:2.017751173639 / The mecHost: AlertMultiMec.mecHost1 has load: 0.0071429512
-Time:2.017751173639 / The mecHost: AlertMultiMec.mecHost2 has load: 0.0000000000
-Time:2.017751173639 / The mecHost: AlertMultiMec.mecHost3 has load: 0.0000000000
+Time:2.013260666463 / The mecHost: AlertMultiMec.mecHost1 has load: 0.0000000000
+Time:2.013260666463 / The mecHost: AlertMultiMec.mecHost2 has load: 0.0000000000
+Time:2.013260666463 / The mecHost: AlertMultiMec.mecHost3 has load: 0.0000000000
+Time:2.014755592735 / The mecHost: AlertMultiMec.mecHost1 has load: 0.0071429512
+Time:2.014755592735 / The mecHost: AlertMultiMec.mecHost2 has load: 0.0000000000
+Time:2.014755592735 / The mecHost: AlertMultiMec.mecHost3 has load: 0.0000000000
+Time:77.530052642612 / The mecHost: AlertMultiMec.mecHost1 has load: 0.0071429512
+Time:77.530052642612 / The mecHost: AlertMultiMec.mecHost2 has load: 0.0071429512
+Time:77.530052642612 / The mecHost: AlertMultiMec.mecHost3 has load: 0.0000000000

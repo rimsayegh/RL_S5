@@ -444,6 +444,7 @@ EventNotification* CircleNotificationSubscription::handleSubscription()
                  VeFile.open("Speed.txt", std::ios::app);  // Open file for appending
 
                   if (VeFile.is_open()) {
+                      std::cout << "VId: "<< intVId << ";" << "Speed: ["<< speed.x << ";" << speed.y << "]" << std::endl;
                        VeFile << "VId: "<< intVId << ";" << "Speed: ["<< speed.x << ";" << speed.y << "]" << std::endl;
 
                        VeFile.close();

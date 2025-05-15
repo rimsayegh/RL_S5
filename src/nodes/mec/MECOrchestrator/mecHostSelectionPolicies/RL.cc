@@ -68,7 +68,7 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     // 1. Read vehicle state from file
     auto [vid, currentMEC, speed] = readAndRemoveStateLine();
 
-    EV << "Vehicle state: vid=" << vid << ", currentMEC=" << currentMEC << ", speed=(" << speed.first << "," << speed.second << ")\n";
+    std::cout << "Vehicle state: vid=" << vid << ", currentMEC=" << currentMEC << ", speed=(" << speed.first << "," << speed.second << std::endl;
 
     // 2. Build the RL state
     nlohmann::json rlState;
@@ -92,9 +92,10 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     for (const auto& mec : MEC) {
         cModule* host = std::get<0>(mec);
         std::string name = host->getFullName();
-
+        std::cout << "name: "<< name << std::endl;
         if (name == currentMEC) {
             currentMECIndex = index;
+            std::cout << "currentMECIndex: "<< currentMECIndex << std::endl;
         }
 
         nlohmann::json mecEntry;
@@ -278,7 +279,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
    ////Receive Action
     //nlohmann::json response = rlComm.receiveAction(); //this is likely blocking, meaning if the agent does not reply, SImu5g will hang. //solution is to use a timeout or non-blocking mode.
-    int response = rlComm.receiveAction(1000);  // wait max 1 second
+    int response = rlComm.receiveAction(2000);  // wait max 2 s
     //if (response.empty()) {
     //    EV << "No action received from agent. Falling back to random selection.\n";
         //bestHost = fallbackRandomOrHeuristic();

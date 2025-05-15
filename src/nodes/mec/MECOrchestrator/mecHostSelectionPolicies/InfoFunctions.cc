@@ -243,8 +243,9 @@ void processSpeedFile(cModule* currentMEC) {
 
 // Function to extract and delete the first line in State.txt
 std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine() {
-    //std::ifstream inputFile("State.txt");
-    //std::ofstream tempFile("temp.txt");
+    std::ifstream inputFile("State.txt");
+    std::ofstream tempFile("temp.txt");
+    std::ifstream MFile("Migrate.txt");
 
     std::string line;
     bool firstLineProcessed = false;
@@ -252,12 +253,12 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
     int vid = -1;
     std::string currentMEC = "";
     double speedX = 0.0, speedY = 0.0;
-/*
-    if (inputFile.is_open() && tempFile.is_open()) {
+
+    if (inputFile.is_open() && tempFile.is_open() && MFile.is_open()) {
         std::cout << "Heree1111 " << std::endl;
         while (std::getline(inputFile, line)) {
             if (!firstLineProcessed) {
-                // Example line: VId: 12;Speed: [5.4;2.1]; CurrentMEC: MEC_2
+                // Example line: VId: 12;Speed: [5.4;2.1]; CurrentMEC: mecHost3
                 std::stringstream ss(line);
                 std::string token;
                 std::cout << "Heree222 " << std::endl;
@@ -265,13 +266,31 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
                     if (token.find("VId:") != std::string::npos) {
                         std::cout << "Heree222111 " << std::endl;
                         vid = std::stoi(token.substr(token.find(":") + 1));
-                    } else if (token.find("Speed:") != std::string::npos) {
+                    } else if (token.find("Speed: ") != std::string::npos) {
                         std::cout << "Heree222222 " << std::endl;
                         size_t open = token.find("[");
                         size_t semi = token.find(";", open);
                         size_t close = token.find("]", semi);
-                        speedX = std::stod(token.substr(open + 1, semi - open - 1));
-                        speedY = std::stod(token.substr(semi + 1, close - semi - 1));
+                        if (open != std::string::npos && semi != std::string::npos && close != std::string::npos) {
+                                std::string speedX_str = token.substr(open + 1, semi - open - 1);
+                                std::string speedY_str = token.substr(semi + 1, close - semi - 1);
+
+                                std::cout << "Extracted strings -> speedX: '" << speedX_str << "', speedY: '" << speedY_str << "'" << std::endl;
+
+                                try {
+                                    speedX = std::stod(speedX_str);
+                                    speedY = std::stod(speedY_str);
+                                    std::cout << "Parsed speeds: " << speedX << ", " << speedY << std::endl;
+                                } catch (const std::invalid_argument& e) {
+                                    std::cerr << "ERROR: Invalid argument in stod(). speedX_str: '" << speedX_str
+                                              << "', speedY_str: '" << speedY_str << "'" << std::endl;
+                                }
+                            } else {
+                                std::cerr << "ERROR: Couldn't find expected delimiters in token: " << token << std::endl;
+                            }
+                        //speedX = std::stod(token.substr(open + 1, semi - open - 1));
+                        //speedY = std::stod(token.substr(semi + 1, close - semi - 1));
+                        std::cout << "Heree222222 " << speedX << speedY<< std::endl;
                     } else if (token.find("CurrentMEC:") != std::string::npos) {
                         std::cout << "Heree222333 " << std::endl;
                         currentMEC = token.substr(token.find(":") + 2);  // +2 for ": "
@@ -291,7 +310,7 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
         std::rename("temp.txt", "State.txt");
 
         return std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY));
-    } else {*/
+    } else {
         std::cout << "Heree333 " << std::endl;
         int Num = rand() % 101;
 
@@ -341,8 +360,8 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
                     std::string mecName = "None";
                     std::string newLine = line + "; CurrentMEC: " + mecName;
 
-                    outputFile << newLine << std::endl;
-                    firstLineProcessed = true;
+                    //outputFile << newLine << std::endl;
+                    //firstLineProcessed = true;
                 } else {
                     tempFile << line << std::endl;
                 }
@@ -362,12 +381,12 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
         }
         std::cerr << "Error: Cannot open State.txt or temp.txt" << std::endl;
 
-    //}
+    }
 
     //return std::make_tuple(vid, currentMEC, std::make_pair(speedX, speedY));
 }
 
-
+/*
 void sendReward(double lbd, double delay, double power) {
     // --- Max values for normalization ---
     const double maxLBD = 1.0;         // Load balance degree in [0, 1]
@@ -411,4 +430,4 @@ void sendReward(double lbd, double delay, double power) {
     } catch (const std::exception& e) {
         EV_ERROR << "ZeroMQ error in sendRewardToAgent(): " << e.what() << endl;
     }
-}
+}*/

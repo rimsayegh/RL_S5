@@ -1,2 +1,0 @@
-VId: 52;Speed: [-27.7623;3.3999e-15]; CurrentMEC: None
-VId: 56;Speed: [-30.8656;3.77995e-15]; CurrentMEC: None

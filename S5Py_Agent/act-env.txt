@@ -34,6 +34,21 @@ And run it like:
 
 
 
+ """
+        msg = self.socket.recv_json()
+        
+        if msg.get("done", False):
+            #self.socket.send_string("ACK_DONE")
+            print("✅ [Python] Received DONE from Simu5G — ending episode.")
+            obs = np.zeros(self.observation_space.shape, dtype=np.float32)
+            return obs, 0.0, True, False, {}
+        else:
+            msg_json = json.loads(msg)
+            print("[Python] Received next state:", msg_json)
+            next_state = self._parse_state(msg_json)
+            return next_state, reward, terminated, truncated, info
+        """
+
 
 
 
