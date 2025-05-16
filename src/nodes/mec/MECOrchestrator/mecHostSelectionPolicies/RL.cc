@@ -46,6 +46,10 @@ std::vector<double> pastDistances_;
 
 RLCommHandler rlComm;  // single reusable instance
 
+bool simulationShouldEnd() {
+    std::cout<<"SimTime:"<< simTime()<<std::endl;
+    return simTime() >= 78;
+}
 inline double calculateDistance(double x1, double y1, double x2, double y2)
 {
     return std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
@@ -299,6 +303,10 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     //}
 
 
+    if (simulationShouldEnd()) {
+        rlComm.sendDone();
+    }
+    std::cout<<"SimTime:"<< simTime()<<std::endl;
 
 
     return bestHost;  ///Based on the Action received

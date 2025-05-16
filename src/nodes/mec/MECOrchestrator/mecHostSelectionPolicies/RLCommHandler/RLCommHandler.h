@@ -16,7 +16,7 @@ public:
     RLCommHandler();                      // Constructor
     ~RLCommHandler();                     // Destructor
 
-    //void sendDone();
+    void sendDone();
     void sendTestMessage();
     void sendState(const nlohmann::json& state);
     int receiveAction(int timeout);

@@ -120,7 +120,7 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
     }
 }
 
-/*
+
 void RLCommHandler::sendDone() {
     try {
         nlohmann::json doneMsg;
@@ -139,5 +139,5 @@ void RLCommHandler::sendDone() {
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Failed to send done: " << e.what() << "\n";
     }
-}*/
+}
 

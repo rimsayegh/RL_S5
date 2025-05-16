@@ -266,10 +266,11 @@ std::tuple<int, std::string, std::pair<double, double>> readAndRemoveStateLine()
                     if (token.find("VId:") != std::string::npos) {
                         std::cout << "Heree222111 " << std::endl;
                         vid = std::stoi(token.substr(token.find(":") + 1));
-                    } else if (token.find("Speed: ") != std::string::npos) {
+                    }
+                    if (token.find("Speed:") != std::string::npos) {
                         std::cout << "Heree222222 " << std::endl;
                         size_t open = token.find("[");
-                        size_t semi = token.find(";", open);
+                        size_t semi = token.find(",", open);
                         size_t close = token.find("]", semi);
                         if (open != std::string::npos && semi != std::string::npos && close != std::string::npos) {
                                 std::string speedX_str = token.substr(open + 1, semi - open - 1);

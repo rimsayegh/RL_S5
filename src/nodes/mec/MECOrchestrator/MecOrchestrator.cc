@@ -128,6 +128,11 @@ void MecOrchestrator::handleMessage(cMessage *msg)
 
 }
 
+//L2S-ESME
+/*bool MecOrchestrator::simulationShouldEnd() {
+    return simTime() >= 188;
+}
+*/
 void MecOrchestrator::handleUALCMPMessage(cMessage* msg)
 {
     UALCMPMessage* lcmMsg = check_and_cast<UALCMPMessage*>(msg);

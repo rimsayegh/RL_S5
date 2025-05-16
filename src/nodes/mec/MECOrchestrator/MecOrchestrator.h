@@ -132,6 +132,7 @@ class MecOrchestrator : public cSimpleModule
         //L2S-ESME
         void sendMigrationNotification(int vehicleId);
 
+        //bool simulationShouldEnd();
     protected:
 
         virtual int numInitStages() const { return inet::NUM_INIT_STAGES; }

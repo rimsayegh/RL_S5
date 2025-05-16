@@ -8,6 +8,10 @@ import time
 import os
 import shutil
 import pickle
+
+import subprocess
+import signal
+
 import torch.nn as nn
 import torch.optim as optim
 from stable_baselines3 import DQN
@@ -184,14 +188,30 @@ class Simu5GEnv(gym.Env):
 
         termineted = False  # Set to True if applicable
         truncated = False   # Set to True if episode ends abnormally
-
+        
+        msg = self.socket.recv_json()
+        
+        if msg.get("done", False):
+            #self.socket.send_string("ACK_DONE")
+            print("✅ [Python] Received DONE from Simu5G — ending episode.")
+            next_state = np.zeros(self.observation_space.shape, dtype=np.float32)
+            termineted = True
+            #return obs, 0.0, True, False, {}
+        else:
+            #msg_json = json.loads(msg)
+            print("[Python] Received next state:", msg)
+            next_state = self._parse_state(msg)
+            #return next_state, reward, terminated, truncated, info
+        
+        """
         next_state_msg = self.socket.recv_json()
         #self.socket.send_string("ACK_NEXT_STATE")
         print("[Python] Received next state:", next_state_msg)
-
+        
         next_state = self._parse_state(next_state_msg)
+        """
         return next_state, reward, termineted, truncated, info
-       
+        
     def _parse_state(self, msg):
         vec = []
 
@@ -221,7 +241,24 @@ class Simu5GEnv(gym.Env):
     def render(self):
         pass  # Optional
 
+    def _restart_simulation(self):
+        # Kill any previous instances of Simu5G
+        os.system("killall -q opp_run opp_run_release inet")
+        time.sleep(1)
+
+        # Start Simu5G as a subprocess
+        self.simu5g_process = subprocess.Popen(
+            ["bash", "start.sh"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            preexec_fn=os.setsid
+        )
+        time.sleep(2)
+
     def close(self):
+        if self.simu5g_process:
+            os.killpg(os.getpgid(self.simu5g_process.pid), signal.SIGTERM)
+            self.simu5g_process = None
         self.socket.close()
         self.context.term()
 
