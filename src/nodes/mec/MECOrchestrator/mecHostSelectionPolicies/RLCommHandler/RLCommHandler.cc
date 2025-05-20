@@ -86,7 +86,7 @@ int RLCommHandler::receiveAction(int timeout_ms) {
         return -1;
     }
 }
-
+/*
 void RLCommHandler::sendReward(double lbd, double delay, double power, bool success) {
     const double maxLBD = 1.0;
     const double maxDelay = 0.5;
@@ -119,8 +119,40 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
         std::cerr << "[ZMQ Error] Failed to send reward: " << e.what() << std::endl;
     }
 }
+*/
 
+void RLCommHandler::sendReward(int R, double delay, double fairness, bool load) {
+    const double maxLBD = 1.0;
+    const double maxDelay = 0.5;
+    const double maxPower = 10.0;
 
+    double normLBD = std::min(lbd / maxLBD, 1.0);
+    double normDelay = std::min(delay / maxDelay, 1.0);
+    double normPower = std::min(power / maxPower, 1.0);
+
+    double alpha = 0.3, gamma = 0.3, delta = 0.2;
+    double cost = alpha * normLBD + gamma * normDelay + delta * normPower;
+    double reward = std::exp(-cost);
+
+    nlohmann::json rewardjson;
+    rewardjson["reward"] = reward;
+    rewardjson["success"] = success;
+
+    try {
+        std::string payload = rewardjson.dump();
+        zmq::message_t msg(payload.begin(), payload.end());
+        std::cout << "[ZMQ] Sending reward: " << payload << std::endl;
+        clientSocket.send(msg, zmq::send_flags::none);
+
+        zmq::message_t reply;
+        clientSocket.recv(reply);
+        std::string replyStr(static_cast<char*>(reply.data()), reply.size());
+        std::cout << "[ZMQ] Received ACK for reward: " << replyStr << std::endl;
+
+    } catch (const zmq::error_t& e) {
+        std::cerr << "[ZMQ Error] Failed to send reward: " << e.what() << std::endl;
+    }
+}
 void RLCommHandler::sendDone() {
     try {
         nlohmann::json doneMsg;

@@ -1,2 +1,1 @@
-Coordinates: [2357.72;1400]
-Coordinates: [2357.72;1400]
+Coordinates: [2359.25;1400]

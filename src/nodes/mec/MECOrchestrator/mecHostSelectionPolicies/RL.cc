@@ -278,26 +278,27 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     removeFirstLineFromFile("Vehicle.txt");
 
+    ////Send REWARD
+    double load = 10;
+    double fairness = 0.5;
+
+    bool success = 1; //Test
+    if (user >=1){
+        //bool success = (allocation_successful && delay <= maxDelay);
+        rlComm.sendReward(succ_user, delay, fairness, load);
+
+    }
+
     ////Send State
     buildAndSendRLState(MEC, REQ, LBD, LBDThreshold, vehicleX, vehicleY);
 
    ////Receive Action
-    //nlohmann::json response = rlComm.receiveAction(); //this is likely blocking, meaning if the agent does not reply, SImu5g will hang. //solution is to use a timeout or non-blocking mode.
     int response = rlComm.receiveAction(2000);  // wait max 2 s
-    //if (response.empty()) {
-    //    EV << "No action received from agent. Falling back to random selection.\n";
-        //bestHost = fallbackRandomOrHeuristic();
-    //} else {
-        //int selectedIndex = response["selected_mec"];
+
     bestHost = indexToMECMap[response];
 
+    succ_user++;
     ////Send Reward
-    double power = 10;
-    double delay = 0.5;
-
-    bool success = 1; //Test
-    //bool success = (allocation_successful && delay <= maxDelay);
-    rlComm.sendReward(LBD, delay, power, success);
 
 
     //}

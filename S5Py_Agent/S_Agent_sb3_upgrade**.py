@@ -18,7 +18,7 @@ from stable_baselines3 import DQN
 from stable_baselines3.dqn.policies import DQNPolicy
 from stable_baselines3.common.callbacks import BaseCallback
 
-# 1. Define a custom DQN policy
+#custom DQN policy
 class CustomDQNPolicy(DQNPolicy):
     def __init__(self,  *args, **kwargs):
         super().__init__(*args, **kwargs, net_arch=[], activation_fn=nn.ReLU)
@@ -41,7 +41,7 @@ class CustomDQNPolicy(DQNPolicy):
             nn.ReLU(),
         )
 
-        # Copy architecture for target network
+        #target network
         self.q_net_target = nn.Sequential(
             nn.Linear(input_size, hidden1),
             nn.Tanh(),
@@ -58,8 +58,6 @@ class CustomDQNPolicy(DQNPolicy):
         self.optimizer = optim.RMSprop(self.parameters(), lr=self.lr_schedule(1), alpha=0.99)
 
 
-
-# === 3. Epsilon Decay Callback ===
 class EpsilonDecayCallback(BaseCallback):
     def __init__(self, epsilon_start=0.1, beta_eps=0.0001, verbose=0):
         super().__init__(verbose)
@@ -103,7 +101,6 @@ class Simu5GEnv(gym.Env):
         self.action_dim = n_mec
         self.action_space = spaces.Discrete(self.action_dim)
 
-        # You must define observation space properly later
         self.observation_space = spaces.Box(low=-1e10, high=1e10, shape=(6*n_mec+11,), dtype=np.float32)
 
     def wait_for_handshake(self):
