@@ -83,6 +83,11 @@ void buildAndSendRLState(const std::vector<std::tuple<cModule*, double, double, 
     rlState["vehicle"]["speed_y"] = speed.second;
     //rlState["vehicle"]["currentMEC"] = currentMEC;
 
+    //Traffic info : direction and density (nb of vehicles per km)
+    rlState["Traffic"]["direction"] = 0;
+
+    rlState["Traffic"]["density"] = 33;
+
     for (const auto& req : REQ) {
         rlState["Requirements"]["cpuR"] = std::get<2>(req);
         rlState["Requirements"]["ramR"] = std::get<0>(req);
@@ -252,6 +257,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     // Compute the dynamic threshold for LBD
     double LBDThreshold = meanLBD + lamda * stdDevLBD;
 
+    double fairness = calculateFairness(MEC);
 
     RsFile_.open("LBD.txt", std::ios::app);
 
@@ -279,13 +285,13 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     removeFirstLineFromFile("Vehicle.txt");
 
     ////Send REWARD
-    double load = 10;
-    double fairness = 0.5;
+    //double load = 10;
+    //double fairness = 0.5;
+    double delay = 20.0;
 
-    bool success = 1; //Test
     if (user >=1){
         //bool success = (allocation_successful && delay <= maxDelay);
-        rlComm.sendReward(succ_user, delay, fairness, load);
+        rlComm.sendReward(delay, fairness, LBD, distance);
 
     }
 
@@ -297,7 +303,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     bestHost = indexToMECMap[response];
 
-    succ_user++;
+    succ_user++;  //How you know ?? success or not !!!!
     ////Send Reward
 
 

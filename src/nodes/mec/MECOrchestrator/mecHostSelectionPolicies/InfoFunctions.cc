@@ -193,6 +193,25 @@ double calculateLBD(const std::vector<std::tuple<cModule*, double, double, doubl
     return loadBalancingDegree;
 }
 
+double calculateFairness(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC){
+    int K = MEC.size();
+    if (K == 0) return 0.0;  // Avoid division by zero
+
+    // Step 1: Compute the mean Load
+    double sumLoad = 0.0;
+    for (const auto& entry : MEC) {
+        sumLoad += std::get<1>(entry);  // Load is the 2nd element in the tuple
+    }
+
+    // Step 2: Compute the variance (LBD formula)
+    double sumLoad_sq = 0.0;
+    for (const auto& entry : MEC) {
+        sumLoad_sq += pow(std::get<1>(entry));  // Load is the 2nd element
+    }
+    double fairness = pow(sumLoad) / (K*sumLoad_sq);
+
+    return fairness;
+}
 double calculateMean(const std::vector<double>& values) {
     if (values.empty()) return 0.0;
     return std::accumulate(values.begin(), values.end(), 0.0) / values.size();

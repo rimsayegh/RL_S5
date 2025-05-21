@@ -22,7 +22,7 @@ Define_Module(VirtualisationInfrastructureManager);
 std::ofstream VFile;
 std::ofstream VIFile;
 std::ofstream VIRFile;
-
+std::ofstream SucFile;
 VirtualisationInfrastructureManager::VirtualisationInfrastructureManager()
 {
     currentMEApps = 0;
@@ -169,8 +169,13 @@ bool VirtualisationInfrastructureManager::instantiateEmulatedMEApp(CreateAppMess
         double disk = msg->getRequiredDisk();
         double cpu = msg->getRequiredCpu();
 
-        if(isAllocable(ram, disk, cpu))
+        int success_info = 0; //L2S-ESME  to track the acceptance ratio
+
+        if(isAllocable(ram, disk, cpu)){
+            success_info = 1;
             allocateResources(ram, disk, cpu);
+        }
+
         else
         {
             EV << "VirtualisationInfrastructureManager::instantiateEmulatedMEApp - Mec Application with required resources:\n" <<
@@ -178,7 +183,7 @@ bool VirtualisationInfrastructureManager::instantiateEmulatedMEApp(CreateAppMess
                     "disk: " << disk << endl <<
                     "cpu: " << cpu << endl <<
                     "cannot be instantiated due to unavailable resources" << endl;
-
+            success_info = 0;
             return false;
         }
         // creating MEApp module instance
@@ -270,8 +275,16 @@ MecAppInstanceInfo* VirtualisationInfrastructureManager::instantiateMEApp(Create
         double disk = msg->getRequiredDisk();
         double cpu = msg->getRequiredCpu();
 
+        SucFile.open("success.txt", std::ios::app);
+
+
         if(isAllocable(ram, disk, cpu))
             allocateResources(ram, disk, cpu);
+            if (SucFile.is_open()) {
+                  SucFile << "True"<< std::endl;
+
+                  SucFile.close();
+               }
         else
         {
             EV << "VirtualisationInfrastructureManager::instantiateMEApp - Mec Applciation with required resources:\n" <<
@@ -282,6 +295,11 @@ MecAppInstanceInfo* VirtualisationInfrastructureManager::instantiateMEApp(Create
 
             MecAppInstanceInfo* instanceInfo = new MecAppInstanceInfo();
             instanceInfo->status = false;
+            if (SucFile.is_open()) {
+                SucFile << "False"<< std::endl;
+
+                SucFile.close();
+             }
             return instanceInfo;
         }
         // creating MEApp module instance

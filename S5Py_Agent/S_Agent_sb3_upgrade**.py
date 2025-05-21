@@ -17,6 +17,8 @@ import torch.optim as optim
 from stable_baselines3 import DQN
 from stable_baselines3.dqn.policies import DQNPolicy
 from stable_baselines3.common.callbacks import BaseCallback
+from torch.utils.tensorboard import SummaryWriter
+from stable_baselines3.common.callbacks import CallbackList
 
 #custom DQN policy
 class CustomDQNPolicy(DQNPolicy):
@@ -70,6 +72,43 @@ class EpsilonDecayCallback(BaseCallback):
         return True
 
 
+class TensorboardCallback(BaseCallback):
+    def __init__(self, log_dir="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g", verbose=0):
+        super().__init__(verbose)
+        self.writer = SummaryWriter(log_dir=log_dir)
+        self.episode_rewards = []
+        self.episode_successes = []
+        self.total_tasks = 0
+        self.success_tasks = 0
+
+    def _on_step(self) -> bool:
+        info = self.locals.get("infos", [{}])
+        if info and isinstance(info[0], dict):
+            success = info[0].get("success")
+            if success is not None:
+                self.total_tasks += 1
+                if success:
+                    self.success_tasks += 1
+        return True
+
+    def _on_rollout_end(self) -> None:
+        reward = np.sum(self.locals["rewards"])
+        self.episode_rewards.append(reward)
+
+        success_rate = (self.success_tasks / self.total_tasks) if self.total_tasks else 0.0
+        self.episode_successes.append(success_rate)
+
+        self.writer.add_scalar("Reward/Episode", reward, self.num_timesteps)
+        self.writer.add_scalar("SuccessRate/Episode", success_rate, self.num_timesteps)
+
+        # Reset for next episode
+        self.total_tasks = 0
+        self.success_tasks = 0
+
+    def _on_training_end(self) -> None:
+        self.writer.close()
+
+
 class CustomTrainingCallback(BaseCallback):
     def __init__(self):
         super().__init__()
@@ -96,6 +135,9 @@ class Simu5GEnv(gym.Env):
         self.socket = self.context.socket(zmq.REP)
         self.socket.bind("tcp://*:5560")
         self.replay_buffer = []
+        self.total_task = 0
+        self.suc_tasks = 0
+        self.A_R= 0
         print("✅ Unified socket bound and waiting on port 5560")
 
         self.action_dim = n_mec
@@ -140,6 +182,9 @@ class Simu5GEnv(gym.Env):
 
             # Save logs if not first episode
         if self.num_episodes > 1:
+            self.A_R = self.success_tasks/self.total_task
+            print (f"The acceptance ratio in episode {self.num_episodes -1} is: ", self.A_R)
+
             self.manage_simulation_logs(files_to_manage=files_to_manage, episode_num=self.num_episodes - 1)
 
             # Kill previous Simu5G
@@ -176,6 +221,7 @@ class Simu5GEnv(gym.Env):
 
     def step(self, action):
 
+        self.total_task+=1
         print(action)
         # self.socket.send_json({"selected_mec": int(action)})
         self.socket.send_string(f"{int(action)}")
@@ -187,6 +233,8 @@ class Simu5GEnv(gym.Env):
         reward = reward_msg["reward"]
         success = reward_msg.get("success", False)
         info = {"success": success}
+        if success is True:
+            self.suc_tasks+=1
        
 
         termineted = False  # Set to True if applicable
@@ -226,6 +274,9 @@ class Simu5GEnv(gym.Env):
         vec.append(msg["vehicle"]["currentMEC"])
         vec.append(msg["lbd"])
         vec.append(msg["lbd_threshold"])
+
+        vec.append(msg["Traffic"]["direction"])
+        vec.append(msg["Traffic"]["density"])
 
         for mec in msg["mec_list"]:
             vec.append(mec["index"])
@@ -291,6 +342,11 @@ if __name__ == '__main__':
 
     # callback = EpisodeLoggingCallback(log_dir="logs/episode_logs", verbose=1)
     callback = CustomTrainingCallback()
+    Callback_= TensorboardCallback(log_dir="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
+    #callback = CallbackList([TensorboardCallback(), CustomTrainingCallback()])
+
+    model.learn(total_timesteps=50000, callback=Callback_)
+
     model.learn(total_timesteps=50000)
     #try:
      #   model.learn(total_timesteps=50000, callback=callback)

@@ -11,7 +11,7 @@ class RLCommHandler {
 private:
     zmq::context_t context;
     zmq::socket_t clientSocket; // REQ-REP communication (state, action, reward)
-
+    int success_users;
 public:
     RLCommHandler();                      // Constructor
     ~RLCommHandler();                     // Destructor
@@ -21,5 +21,5 @@ public:
     void sendState(const nlohmann::json& state);
     int receiveAction(int timeout);
     //void sendReward(double lbd, double delay, double power, bool success);
-    void sendReward(int R, double delay, double fairness, bool load);
+    void sendReward(double delay, double fairness, bool load, double distance);
 };

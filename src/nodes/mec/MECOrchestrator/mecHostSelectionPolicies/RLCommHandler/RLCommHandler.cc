@@ -9,7 +9,9 @@
 #include <cmath>
 #include <chrono>
 #include <thread>
-
+#include <fstream>
+#include <string>
+#include <algorithm>
 
 RLCommHandler::RLCommHandler()
     : context(1),
@@ -36,6 +38,7 @@ RLCommHandler::RLCommHandler()
     } catch (const zmq::error_t& e) {
         std::cerr << "[ZMQ Error] Initialization failed: " << e.what() << std::endl;
     }
+    success_users =0;
 }
 
 RLCommHandler::~RLCommHandler() {
@@ -121,19 +124,55 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
 }
 */
 
-void RLCommHandler::sendReward(int R, double delay, double fairness, bool load) {
+void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double distance) {
     const double maxLBD = 1.0;
-    const double maxDelay = 0.5;
-    const double maxPower = 10.0;
+    const double minLBD = 0;
+    //const double maxDelay = 0.5;
+    //const double maxPower = 10.0;
 
     double normLBD = std::min(lbd / maxLBD, 1.0);
-    double normDelay = std::min(delay / maxDelay, 1.0);
-    double normPower = std::min(power / maxPower, 1.0);
+    //double normDelay = std::min(delay / maxDelay, 1.0);
+    //double normPower = std::min(power / maxPower, 1.0);
 
     double alpha = 0.3, gamma = 0.3, delta = 0.2;
-    double cost = alpha * normLBD + gamma * normDelay + delta * normPower;
-    double reward = std::exp(-cost);
+    //double cost = alpha * normLBD + gamma * normDelay + delta * normPower;
+    //double reward = std::exp(-cost);
 
+    double reward = 0;
+    //check if it success or not !
+
+    std::ifstream file("success.txt");
+    std::string line;
+    bool success = false;
+    if (file.is_open()) {
+        if (std::getline(file, line)) {
+           // Remove leading/trailing whitespace
+           line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
+
+            if (line == "True") {
+               std::cout << "Successfully allocated." << std::endl;
+               success = true;
+               success_users ++;
+               reward = 10 - (alpha * LBD) - (gamma * distance) - (delta * fairness); //I have to normalize it or use indicator function
+
+            } else if (line == "False") {
+               std::cout << "Failed to be allocated." << std::endl;
+               success = false;
+               reward = -100;
+
+            } else {
+                std::cout << "Unexpected value in the first line: " << line << std::endl;
+            }
+        } else {
+           std::cout << "File is empty." << std::endl;
+        }
+        file.close();
+    } else {
+       std::cerr << "Failed to open success.txt" << std::endl;
+    }
+
+
+    ///
     nlohmann::json rewardjson;
     rewardjson["reward"] = reward;
     rewardjson["success"] = success;

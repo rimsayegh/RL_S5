@@ -35,6 +35,8 @@ double calculateLoadBalancingDegree(const std::vector<std::tuple<cModule*, doubl
 
 double calculateLBD(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC);
 
+double calculateFairness(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC);
+
 double calculateMean(const std::vector<double>& values);
 
 double calculateStdDev(const std::vector<double>& values, double mean);

@@ -317,7 +317,7 @@ void MecOrchestrator::startMECApp(UALCMPMessage* msg)
          if(desc.isMecAppEmulated())
          {
              EV << "MecOrchestrator::startMECApp - MEC app is emulated" << endl;
-             bool result = mecpm->instantiateEmulatedMEApp(createAppMsg);
+             bool result = mecpm->instantiateEmulatedMEApp(createAppMsg); //if result = true ==> allocated successfully
              appInfo = new MecAppInstanceInfo();
              appInfo->status = result;
              appInfo->endPoint.addr = inet::L3Address(desc.getExternalAddress().c_str());
