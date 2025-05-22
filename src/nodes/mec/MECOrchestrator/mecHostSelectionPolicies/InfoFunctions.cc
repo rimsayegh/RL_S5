@@ -206,9 +206,9 @@ double calculateFairness(const std::vector<std::tuple<cModule*, double, double, 
     // Step 2: Compute the variance (LBD formula)
     double sumLoad_sq = 0.0;
     for (const auto& entry : MEC) {
-        sumLoad_sq += pow(std::get<1>(entry));  // Load is the 2nd element
+        sumLoad_sq += pow(std::get<1>(entry),2);  // Load is the 2nd element
     }
-    double fairness = pow(sumLoad) / (K*sumLoad_sq);
+    double fairness = pow(sumLoad,2) / (K*sumLoad_sq);
 
     return fairness;
 }

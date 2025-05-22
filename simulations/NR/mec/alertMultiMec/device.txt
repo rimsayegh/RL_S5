@@ -1,8 +1,0 @@
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/1
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/0
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/1
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/1
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/1
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/1
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/1
-Send stop app in the Device App to the ualcmp, the context id is:/example/dev_app/v1/app_contexts/0

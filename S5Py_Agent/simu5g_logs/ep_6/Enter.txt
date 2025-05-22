@@ -1,8 +1,13 @@
 The vehicle is entering :Yes
 Coordinates: [2357.14;1400]
-The vehicle is entering :24363
+The vehicle is entering :24579
 status: Retrieved 
 return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.79;1400]
+The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes

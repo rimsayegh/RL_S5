@@ -143,7 +143,7 @@ class Simu5GEnv(gym.Env):
         self.action_dim = n_mec
         self.action_space = spaces.Discrete(self.action_dim)
 
-        self.observation_space = spaces.Box(low=-1e10, high=1e10, shape=(6*n_mec+11,), dtype=np.float32)
+        self.observation_space = spaces.Box(low=-1e10, high=1e10, shape=(6*n_mec+13,), dtype=np.float32)
 
     def wait_for_handshake(self):
         print("⏳ Waiting for handshake from Simu5G...")
@@ -177,12 +177,13 @@ class Simu5GEnv(gym.Env):
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Interruption.txt",
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/loc.txt",
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/mecapp.txt",
-            "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Migrate.txt"
+            "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Migrate.txt",
+            "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/success.txt"
         ]
 
             # Save logs if not first episode
         if self.num_episodes > 1:
-            self.A_R = self.success_tasks/self.total_task
+            self.A_R = self.suc_tasks/self.total_task
             print (f"The acceptance ratio in episode {self.num_episodes -1} is: ", self.A_R)
 
             self.manage_simulation_logs(files_to_manage=files_to_manage, episode_num=self.num_episodes - 1)
@@ -312,7 +313,7 @@ class Simu5GEnv(gym.Env):
     def manage_simulation_logs(self, files_to_manage, episode_num, log_root="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/simu5g_logs"):
         ep_dir = os.path.join(log_root, f"ep_{episode_num}")
         os.makedirs(ep_dir, exist_ok=True)
-
+        os.remove("/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/.cmdenv-log")
         for filepath in files_to_manage:
             if os.path.exists(filepath):
                 filename = os.path.basename(filepath)
@@ -338,14 +339,12 @@ if __name__ == '__main__':
     n = 3
     env = Simu5GEnv(n)
     env.wait_for_handshake()
-    model = DQN(policy=CustomDQNPolicy, env=env, learning_rate= exp_schedule(0.01),target_update_interval = 100 , learning_starts = 100, verbose=1)
+    model = DQN(policy=CustomDQNPolicy, env=env, learning_rate= exp_schedule(0.01),target_update_interval = 100 , learning_starts = 100, verbose=1, tensorboard_log="./home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
 
     # callback = EpisodeLoggingCallback(log_dir="logs/episode_logs", verbose=1)
     callback = CustomTrainingCallback()
-    Callback_= TensorboardCallback(log_dir="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
+    #Callback_= TensorboardCallback(log_dir="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
     #callback = CallbackList([TensorboardCallback(), CustomTrainingCallback()])
-
-    model.learn(total_timesteps=50000, callback=Callback_)
 
     model.learn(total_timesteps=50000)
     #try:

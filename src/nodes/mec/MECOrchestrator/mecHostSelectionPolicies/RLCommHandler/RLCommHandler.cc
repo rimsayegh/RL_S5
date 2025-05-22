@@ -124,19 +124,22 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
 }
 */
 
-void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double distance) {
+void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double LBDThreshold, double distance) {
     const double maxLBD = 1.0;
     const double minLBD = 0;
     //const double maxDelay = 0.5;
     //const double maxPower = 10.0;
-
-    double normLBD = std::min(lbd / maxLBD, 1.0);
+    double safe_distance = std::max(distance, 1e-6);  // avoid division by zero
+    //double normLBD = std::min(lbd / maxLBD, 1.0);
     //double normDelay = std::min(delay / maxDelay, 1.0);
     //double normPower = std::min(power / maxPower, 1.0);
-
+    double penalty = std::exp(-1.0 / safe_distance);
     double alpha = 0.3, gamma = 0.3, delta = 0.2;
     //double cost = alpha * normLBD + gamma * normDelay + delta * normPower;
     //double reward = std::exp(-cost);
+
+
+    double penalty_lbd = std::max(0.0, (LBD - LBDThreshold) / LBDThreshold);
 
     double reward = 0;
     //check if it success or not !
@@ -153,7 +156,7 @@ void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double 
                std::cout << "Successfully allocated." << std::endl;
                success = true;
                success_users ++;
-               reward = 10 - (alpha * LBD) - (gamma * distance) - (delta * fairness); //I have to normalize it or use indicator function
+               reward = 10 - (alpha * penalty_lbd) - (gamma * penalty) - (delta *(1 - fairness)); //I have to normalize it or use indicator function
 
             } else if (line == "False") {
                std::cout << "Failed to be allocated." << std::endl;

@@ -1,8 +1,0 @@
- X: 4709.33 Y :1400 Speed: 34.2098 DataRate: 5
- X: 4813.15 Y :1400 Speed: 25.3043 DataRate: 5
- X: 4801.79 Y :1400 Speed: 34.8153 DataRate: 5
- X: 4714.74 Y :1400 Speed: 34.1447 DataRate: 5
- X: 4770.22 Y :1400 Speed: 28.404 DataRate: 5
- X: 4742.61 Y :1400 Speed: 35.7653 DataRate: 5
- X: 4726.21 Y :1400 Speed: 34.8785 DataRate: 5
- X: 4744.73 Y :1400 Speed: 29.4526 DataRate: 5

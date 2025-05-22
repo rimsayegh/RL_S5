@@ -288,12 +288,18 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     //double load = 10;
     //double fairness = 0.5;
     double delay = 20.0;
-
+    double distance = 10.0;
     if (user >=1){
         //bool success = (allocation_successful && delay <= maxDelay);
-        rlComm.sendReward(delay, fairness, LBD, distance);
+        rlComm.sendReward(delay, fairness, LBD, LBDThreshold, distance);
 
     }
+
+    if (simulationShouldEnd()) {
+            rlComm.sendDone();
+        }
+        std::cout<<"SimTime:"<< simTime()<<std::endl;
+
 
     ////Send State
     buildAndSendRLState(MEC, REQ, LBD, LBDThreshold, vehicleX, vehicleY);
@@ -309,13 +315,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     //}
 
-
-    if (simulationShouldEnd()) {
-        rlComm.sendDone();
-    }
-    std::cout<<"SimTime:"<< simTime()<<std::endl;
-
-
+    user++;
     return bestHost;  ///Based on the Action received
 
 

@@ -21,5 +21,5 @@ public:
     void sendState(const nlohmann::json& state);
     int receiveAction(int timeout);
     //void sendReward(double lbd, double delay, double power, bool success);
-    void sendReward(double delay, double fairness, bool load, double distance);
+    void sendReward(double delay, double fairness, bool load, double LBDThreshold, double distance);
 };

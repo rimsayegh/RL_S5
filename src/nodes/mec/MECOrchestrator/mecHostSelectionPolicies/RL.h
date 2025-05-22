@@ -20,8 +20,8 @@ class RL : public SelectionPolicyBase
 {
     protected:
         virtual cModule* findBestMecHost(const ApplicationDescriptor&) override;
-        int user;
-        int succ_user;
+        int user =0;
+        int succ_user =0;
     public:
         RL(MecOrchestrator* mecOrchestrator):SelectionPolicyBase(mecOrchestrator){}
       virtual ~RL(){}
