@@ -8,6 +8,7 @@ import time
 import os
 import shutil
 import pickle
+import copy
 
 import subprocess
 import signal
@@ -110,20 +111,39 @@ class TensorboardCallback(BaseCallback):
 
 
 class CustomTrainingCallback(BaseCallback):
-    def __init__(self):
-        super().__init__()
+    def __init__(self, verbose=0):
+        super().__init__(verbose)
+        os.makedirs("/home/rim/Documents/XBG", exist_ok=True)
         self.x_bg = []
-        self.save_path = "data.pkl"
-        
-    def _on_step(self) -> None:
-        # Save the observation and action to X_BG
-        obs = self.locals['obs']
-        action = self.locals['actions']
-        self.x_bg.append((obs.copy(), action))
+        self.save_path = "/home/rim/Documents/XBG/data.pkl"
+        self.step_counter = 0
+
+    def _on_step(self) -> bool:
+        try:
+            obs = self.locals.get("obs")
+            action = self.locals.get("actions")
+            reward = self.locals.get("rewards")
+            if obs is not None and action is not None and reward is not None:
+                entry = {
+                    "step": self.step_counter,
+                    "obs": copy.deepcopy(obs),
+                    "action": action,
+                    "reward": reward
+                }
+                self.x_bg.append(entry)
+                self.step_counter += 1
+        except Exception as e:
+            print(f"[Callback Error] {e}")
+        return True
 
     def _on_training_end(self):
-        with open(self.save_path, "wb") as f:
-            pickle.dump(self.x_bg, f)
+        try:
+            with open(self.save_path, "wb") as f:
+                pickle.dump(self.x_bg, f)
+            print(f"[Callback] Saved background dataset to {self.save_path}")
+        except Exception as e:
+            print(f"[Callback Error] Failed to save dataset: {e}")
+
 
 
 class Simu5GEnv(gym.Env):
@@ -339,14 +359,16 @@ if __name__ == '__main__':
     n = 3
     env = Simu5GEnv(n)
     env.wait_for_handshake()
-    model = DQN(policy=CustomDQNPolicy, env=env, learning_rate= exp_schedule(0.01),target_update_interval = 100 , learning_starts = 100, verbose=1, tensorboard_log="./home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
+    model = DQN(policy=CustomDQNPolicy, env=env, train_freq = [20, "step"], learning_rate= exp_schedule(0.01),target_update_interval = 50 , learning_starts = 50, verbose=1, tensorboard_log="./home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
 
-    # callback = EpisodeLoggingCallback(log_dir="logs/episode_logs", verbose=1)
+    ##model = DQN.load("/home/rim/Documents/saved_models/dqn_simu5g_final", env=env)
+
     callback = CustomTrainingCallback()
     #Callback_= TensorboardCallback(log_dir="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
     #callback = CallbackList([TensorboardCallback(), CustomTrainingCallback()])
 
-    model.learn(total_timesteps=50000)
+    model.learn(total_timesteps=500, callback=callback)
+    model.save("/home/rim/Documents/saved_models/dqn_simu5g_final")
     #try:
      #   model.learn(total_timesteps=50000, callback=callback)
     # model.save()

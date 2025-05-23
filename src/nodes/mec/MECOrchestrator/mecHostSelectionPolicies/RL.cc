@@ -291,8 +291,8 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     double distance = 10.0;
     if (user >=1){
         //bool success = (allocation_successful && delay <= maxDelay);
-        rlComm.sendReward(delay, fairness, LBD, LBDThreshold, distance);
-
+        rlComm.sendReward(delay, fairness, LBD, LBDThreshold, dist);
+        dist = 0;
     }
 
     if (simulationShouldEnd()) {
@@ -309,6 +309,14 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     bestHost = indexToMECMap[response];
 
+    for (const auto& mec : MEC) {
+        cModule* host = std::get<0>(mec);
+        std::string nam = host->getFullName();
+        std::cout << "name: "<< nam << std::endl;
+        if (name == bestHost) {
+            dist = std::get<2>(mec);
+            std::cout << "distance : "<< dist << std::endl;
+        }
     succ_user++;  //How you know ?? success or not !!!!
     ////Send Reward
 
