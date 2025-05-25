@@ -1,6 +1,40 @@
 UESafetyApp::Received ACK and send to MEC at: 2.0215
-MECSafetyApp - Received message from UEs:680and the mecHost is: (omnetpp::cModule)mecHost2 id=18
-MECSafetyApp - Received message from UEs at: 2.023500414402
-UESafetyApp::Received ACK and send to MEC at: 2.0275
-UESafetyApp::Received ACK and send to MEC at: 6.0215
-The migration of vehicle: 680 started at: 91.028538990905
+UESafetyApp::Received ACK and send to MEC at: 2.023
+MECSafetyApp - Received message from UEs:791and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.023500303697
+UESafetyApp::Received ACK and send to MEC at: 2.0245
+MECSafetyApp - Received message from UEs:583and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.025000303697
+UESafetyApp::Received ACK and send to MEC at: 2.02575
+UESafetyApp::Received ACK and send to MEC at: 2.026
+MECSafetyApp - Received message from UEs:739and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.026500303697
+UESafetyApp::Received ACK and send to MEC at: 2.02725
+UESafetyApp::Received ACK and send to MEC at: 2.02775
+MECSafetyApp - Received message from UEs:1051and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.027750370097
+UESafetyApp::Received ACK and send to MEC at: 2.029
+MECSafetyApp - Received message from UEs:843and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.029500303697
+MECSafetyApp - Received message from UEs:999and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.030750303697
+MECSafetyApp - Received message from UEs:687and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.032500303697
+MECSafetyApp - Received message from UEs:635and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.033750303697
+UESafetyApp::Received ACK and send to MEC at: 6.023
+MECSafetyApp - Received message from UEs:895and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 6.025000303709
+UESafetyApp::Received ACK and send to MEC at: 9.9235
+MECSafetyApp - Received message from UEs:947and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 9.930000303709
+The migration of vehicle: 635 started at: 77.52854197064
+The migration of vehicle: 999 started at: 81.528542824832
+The migration of vehicle: 1051 started at: 82.628581282699
+The migration of vehicle: 843 started at: 84.928535819599
+The migration of vehicle: 895 started at: 87.528628793127
+The migration of vehicle: 791 started at: 90.028535385093
+The migration of vehicle: 583 started at: 91.028574686813
+The migration of vehicle: 687 started at: 91.028575288923
+The migration of vehicle: 739 started at: 97.428541597458
+The migration of vehicle: 947 started at: 100.728555246667

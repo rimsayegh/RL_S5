@@ -1,28 +1,126 @@
 Simulation started at 0
-The location service is in the mecHost: (omnetpp::cModule)mecHost1 id=17
+The location service is in the mecHost: (omnetpp::cModule)mecHost1 id=24
 Simulation started at 0
-The location service is in the mecHost: (omnetpp::cModule)mecHost2 id=18
+The location service is in the mecHost: (omnetpp::cModule)mecHost2 id=25
 Simulation started at 0
-The location service is in the mecHost: (omnetpp::cModule)mecHost3 id=19
+The location service is in the mecHost: (omnetpp::cModule)mecHost3 id=26
 The request Id in the Orchestrator is : 0
-The ueAppID in the Orchestrator- StartMecApp- is : 680
-Send Create Context ACK, the contextId is: 0and the RequestId is:0
+The ueAppID in the Orchestrator- StartMecApp- is : 791
 The request Id in the Orchestrator is : 1
-The ueAppID in the Orchestrator- StartMecApp- is : 628
-Send Create Context ACK, the contextId is: 1and the RequestId is:1
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4001
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4001
+The ueAppID in the Orchestrator- StartMecApp- is : 583
+Send Create Context ACK, the contextId is: 416574208and the RequestId is:0
 The request Id in the Orchestrator is : 2
-The ueAppID in the Orchestrator- StartMecApp- is : 576
-Send Create Context ACK, the contextId is: 2and the RequestId is:2
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4002
+The ueAppID in the Orchestrator- StartMecApp- is : 739
+Send Create Context ACK, the contextId is: 416574209and the RequestId is:1
+The request Id in the Orchestrator is : 3
+The ueAppID in the Orchestrator- StartMecApp- is : 999
+The request Id in the Orchestrator is : 4
+The ueAppID in the Orchestrator- StartMecApp- is : 1051
+The request Id in the Orchestrator is : 5
+The ueAppID in the Orchestrator- StartMecApp- is : 843
+Send Create Context ACK, the contextId is: 416574210and the RequestId is:2
+The request Id in the Orchestrator is : 6
+The ueAppID in the Orchestrator- StartMecApp- is : 635
+Send Create Context ACK, the contextId is: 416574211and the RequestId is:3
+Send Create Context ACK, the contextId is: 416574212and the RequestId is:4
+Send Create Context ACK, the contextId is: 416574213and the RequestId is:5
+The request Id in the Orchestrator is : 7
+The ueAppID in the Orchestrator- StartMecApp- is : 687
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4001
+Send Create Context ACK, the contextId is: 416574214and the RequestId is:6
+Send Create Context ACK, the contextId is: 416574215and the RequestId is:7
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4002
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4003
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4005
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4006
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4004
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4007
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4008
+The request Id in the Orchestrator is : 8
+The ueAppID in the Orchestrator- StartMecApp- is : 895
+Send Create Context ACK, the contextId is: 416574216and the RequestId is:8
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4009
+The request Id in the Orchestrator is : 9
+The ueAppID in the Orchestrator- StartMecApp- is : 947
+Send Create Context ACK, the contextId is: 416574217and the RequestId is:9
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4010
 LocationService::handlePUTRequest - Migration
-LocationService::handlePUTRequest - Vehicle app ID is : 680
-The vehicle Id successfully received by the Orchestrator, it is : 680
-The contextId before relocate : 0
-The initial MEC Host : (omnetpp::cModule)mecHost2 id=18
-The ueAppID  -Relocation- : 680
-ContextId after relocate: 3
-Relocation- best Host: (omnetpp::cModule)mecHost1 id=17
-The app is allocate ? 1
-The vehicle Id successfully received by the mecPlatformManager, it is : 680
+LocationService::handlePUTRequest - Vehicle app ID is : 635
+The vehicle Id successfully received by the Orchestrator, it is : 635
+The contextId before relocate : 416574214
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 635
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 635
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 999
+The vehicle Id successfully received by the Orchestrator, it is : 999
+The contextId before relocate : 416574211
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 999
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 999
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1051
+The vehicle Id successfully received by the Orchestrator, it is : 1051
+The contextId before relocate : 416574212
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 1051
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1051
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 843
+The vehicle Id successfully received by the Orchestrator, it is : 843
+The contextId before relocate : 416574213
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 843
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 843
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 895
+The vehicle Id successfully received by the Orchestrator, it is : 895
+The contextId before relocate : 416574216
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 895
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 895
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 791
+The vehicle Id successfully received by the Orchestrator, it is : 791
+The contextId before relocate : 416574208
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 791
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 791
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 583
+The vehicle Id successfully received by the Orchestrator, it is : 583
+The contextId before relocate : 416574209
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 583
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 583
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 687
+The vehicle Id successfully received by the Orchestrator, it is : 687
+The contextId before relocate : 416574215
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 687
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 687
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 739
+The vehicle Id successfully received by the Orchestrator, it is : 739
+The contextId before relocate : 416574210
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 739
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 739
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 947
+The vehicle Id successfully received by the Orchestrator, it is : 947
+The contextId before relocate : 416574217
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
+The ueAppID  -Relocation- : 947
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 947

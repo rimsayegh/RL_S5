@@ -9,6 +9,7 @@ import os
 import shutil
 import pickle
 import copy
+import pandas as pd
 
 import subprocess
 import signal
@@ -20,6 +21,10 @@ from stable_baselines3.dqn.policies import DQNPolicy
 from stable_baselines3.common.callbacks import BaseCallback
 from torch.utils.tensorboard import SummaryWriter
 from stable_baselines3.common.callbacks import CallbackList
+from stable_baselines3.common.monitor import Monitor
+
+from pathlib import Path
+script_dir = Path(__file__).resolve().parent
 
 #custom DQN policy
 class CustomDQNPolicy(DQNPolicy):
@@ -159,7 +164,7 @@ class Simu5GEnv(gym.Env):
         self.donesocket = self.context.socket(zmq.REP)
         self.donesocket.bind("tcp://*:5555")
 
-
+        self.acceptance_ratios = []
         self.replay_buffer = []
         self.total_task = 0
         self.suc_tasks = 0
@@ -210,6 +215,7 @@ class Simu5GEnv(gym.Env):
             # Save logs if not first episode
         if self.num_episodes > 1:
             self.A_R = self.suc_tasks/self.total_task
+            self.acceptance_ratios.append(self.A_R)
             print (f"The acceptance ratio in episode {self.num_episodes -1} is: ", self.A_R)
 
             self.manage_simulation_logs(files_to_manage=files_to_manage, episode_num=self.num_episodes - 1)
@@ -256,8 +262,20 @@ class Simu5GEnv(gym.Env):
         self.socket.send_string(f"{int(action)}")
         print("[Python] Sent action:", action)
 
-        try:
-            reward_msg = self.socket.recv_json()
+        
+        reward_msg = self.socket.recv_json()
+        if reward_msg.get("done", False):
+            #self.socket.send_string("ACK_DONE")
+            print("✅ [Python] Received DONE from Simu5G — ending episode.")
+            next_state = np.zeros(self.observation_space.shape, dtype=np.float32)
+            termineted = True
+            reward = 8
+            info = {"success": True}
+            if success is True:
+                self.suc_tasks+=1
+            return next_state, reward, termineted, truncated, info
+
+        else:
             print("[Python] Received reward:", reward_msg)
             self.socket.send_string("ACK_REWARD")
             reward = reward_msg["reward"]
@@ -265,9 +283,7 @@ class Simu5GEnv(gym.Env):
             info = {"success": success}
             if success is True:
                 self.suc_tasks+=1
-        except Exception as e:
-            reward = 10
-            info = {"success": True}
+        
 
         msg = self.socket.recv_json()
         
@@ -335,6 +351,7 @@ class Simu5GEnv(gym.Env):
         ep_dir = os.path.join(log_root, f"ep_{episode_num}")
         os.makedirs(ep_dir, exist_ok=True)
         os.remove("/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/.cmdenv-log")
+        #os.remove("/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/results")
         for filepath in files_to_manage:
             if os.path.exists(filepath):
                 filename = os.path.basename(filepath)
@@ -360,7 +377,12 @@ if __name__ == '__main__':
     n = 3
     env = Simu5GEnv(n)
     env.wait_for_handshake()
-    model = DQN(policy=CustomDQNPolicy, env=env, train_freq=20, learning_rate= exp_schedule(0.01),target_update_interval = 50 , learning_starts = 50, verbose=1, tensorboard_log="./home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
+
+    log_dir = "dqn_simu5g/DQN_3"
+    os.makedirs(log_dir, exist_ok=True)
+    env = Monitor(env, log_dir)
+
+    model = DQN(policy=CustomDQNPolicy, env=env, train_freq=40, learning_rate= exp_schedule(0.01),target_update_interval = 50 , learning_starts = 50, verbose=1, tensorboard_log="dqn_simu5g")
 
     ##model = DQN.load("/home/rim/Documents/saved_models/dqn_simu5g_final", env=env)
 
@@ -368,8 +390,10 @@ if __name__ == '__main__':
     #Callback_= TensorboardCallback(log_dir="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
     #callback = CallbackList([TensorboardCallback(), CustomTrainingCallback()])
 
-    model.learn(total_timesteps=500, callback=callback)
+    model.learn(total_timesteps=200, callback=callback)  #20 steps * 10 episodes = 200 timesteps
     model.save("/home/rim/Documents/saved_models/dqn_simu5g_final")
+    ratios = env.acceptance_ratios
+    pd.DataFrame(ratios, columns=["acceptance_ratio"]).to_csv("./home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/acceptance_ratios.csv", index=False)
     #try:
      #   model.learn(total_timesteps=50000, callback=callback)
     # model.save()

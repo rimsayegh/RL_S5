@@ -1,7 +1,17 @@
 The vehicle is entering :Yes
-Coordinates: [2360;1400]
+Coordinates: [2357.1;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.49;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.7;1400]
+The vehicle is entering :1
 status: Retrieved 
 return Notification Event 

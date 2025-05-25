@@ -114,7 +114,7 @@ void MecOrchestrator::initialize(int stage)
 
 void MecOrchestrator::SDone() {
     nlohmann::json rewardjson;
-    rewardjson["reward"] = 10;
+    rewardjson["reward"] = 9;
     rewardjson["success"] = true;
 
     try {
