@@ -20,6 +20,10 @@ message MECOrchestratorMessage {
     bool success;   
 }
 
+message Done {
+    
+     bool sendDone;
+} 
 class CreateAppMessage extends inet::FieldsChunk {
    
     unsigned int sno;

@@ -38,21 +38,32 @@
 #include <chrono>  // For std::chrono::seconds, std::chrono::milliseconds
 #include <zmq.hpp>
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/InfoFunctions.h"
-
+//#include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/RLCommHandler/RLCommHandler.h"
 
 Define_Module(MecOrchestrator);
 
 std::ofstream OFile;
-
+//RLCommHandler RlPComm;
 MecOrchestrator::MecOrchestrator()
+: dcontext(1),
+      doneSocket(dcontext, zmq::socket_type::req)  // single REQ socket for state, reward, and action
+
 {
+
     meAppMap.clear();
     mecApplicationDescriptors_.clear();
     mecHostSelectionPolicy_ = nullptr;
+    try {
+            // --- Step 1: Connect to Python (should already bind)
+            doneSocket.connect("tcp://localhost:5560");
+
+        } catch (const zmq::error_t& e) {
+            std::cerr << "[ZMQ Error] Initialization failed: " << e.what() << std::endl;
+        }
      // Inside a function:
-    zmq::context_t context(1);
-    zmq::socket_t socket(context, zmq::socket_type::rep);
-    socket.bind("tcp://*:5555");
+    //zmq::context_t context(1);
+    //zmq::socket_t socket(context, zmq::socket_type::rep);
+    //socket.bind("tcp://*:5555");
 }
 
 void MecOrchestrator::initialize(int stage)
@@ -94,6 +105,50 @@ void MecOrchestrator::initialize(int stage)
     getConnectedMecHosts();
     onboardApplicationPackages();
 
+    //Test to send DOne msg to python agent
+    Done *msg = new Done("Done");
+    msg->setSendD(true);
+    scheduleAt(simTime() + 185, msg);
+
+}
+
+void MecOrchestrator::SDone() {
+    nlohmann::json rewardjson;
+    rewardjson["reward"] = 10;
+    rewardjson["success"] = true;
+
+    try {
+        std::string payload = rewardjson.dump();
+        zmq::message_t msg(payload.begin(), payload.end());
+        std::cout << "[ZMQ] Sending reward: " << payload << std::endl;
+        doneSocket.send(msg, zmq::send_flags::none);
+
+        zmq::message_t reply;
+        doneSocket.recv(reply);
+        std::string replyStr(static_cast<char*>(reply.data()), reply.size());
+        std::cout << "[ZMQ] Received ACK for reward: " << replyStr << std::endl;
+
+    } catch (const zmq::error_t& e) {
+        std::cerr << "[ZMQ Error] Failed to send reward: " << e.what() << std::endl;
+    }
+
+    try {
+        nlohmann::json doneMsg;
+        doneMsg["done"] = true;
+
+        std::string payload = doneMsg.dump();
+        zmq::message_t msg(payload.begin(), payload.end());
+
+        std::cout << "[ZMQ] Sending done message to Python agent...\n";
+        doneSocket.send(msg, zmq::send_flags::none);
+
+        //zmq::message_t reply;
+        //clientSocket.recv(reply);  // Optional: wait for ACK
+        //std::string ack(static_cast<char*>(reply.data()), reply.size());
+        //std::cout << "[ZMQ] Received ACK for done: " << ack << "\n";
+    } catch (const zmq::error_t& e) {
+        std::cerr << "[ZMQ Error] Failed to send done: " << e.what() << "\n";
+    }
 }
 
 void MecOrchestrator::handleMessage(cMessage *msg)
@@ -113,6 +168,17 @@ void MecOrchestrator::handleMessage(cMessage *msg)
             }
             else if( strcmp(meoMsg->getType(), DELETE_CONTEXT_APP) == 0)
                 sendDeleteAppContextAck(meoMsg->getSuccess(), meoMsg->getRequestId(), meoMsg->getContextId());
+        }
+        else if(strcmp(msg->getName(), "Done") == 0) ///test
+        {
+            Done* meoMsg = check_and_cast<Done*>(msg);
+            if(meoMsg->getSendD()){
+                SDone();
+                std::cout<<"SimTime Stop in orchestrator:"<< simTime()<<std::endl;
+                //RlPComm.sendDone();
+
+
+            }
         }
     }
 

@@ -25,7 +25,8 @@ class RL : public SelectionPolicyBase
         double dist = 0;
     public:
         RL(MecOrchestrator* mecOrchestrator):SelectionPolicyBase(mecOrchestrator){}
-      virtual ~RL(){}
+        virtual ~RL();
+        //virtual void finish();
 };
 
 

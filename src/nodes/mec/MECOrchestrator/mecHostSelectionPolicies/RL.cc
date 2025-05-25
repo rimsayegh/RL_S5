@@ -46,8 +46,12 @@ std::vector<double> pastDistances_;
 
 RLCommHandler rlComm;  // single reusable instance
 
+RL::~RL() {
+    //rlComm.sendDone();
+}
+
 bool simulationShouldEnd() {
-    std::cout<<"SimTime:"<< simTime()<<std::endl;
+    std::cout<<"[Simu5G] Check SimTime:"<< simTime()<<std::endl;
     return simTime() >= 78;
 }
 inline double calculateDistance(double x1, double y1, double x2, double y2)
@@ -137,6 +141,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 {
     auto start = std::chrono::high_resolution_clock::now();
     cModule* bestHost = nullptr;
+    cModule* stpHost = nullptr;
     double maxCompositeScore = -1;
     std::vector<std::tuple<cModule*, double, double, double, double, double>> MEC;
     std::vector<std::tuple< double, double, double>> REQ;
@@ -230,6 +235,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
         MEC.push_back(std::make_tuple(mecHost, load, distance, AvResources.ram, AvResources.disk, AvResources.cpu));
 
         indexToMECMap[index] = mecHost; // to create an index to MEC map
+        stpHost = mecHost;
         ++index;
 
         RsFile_.open("Load.txt", std::ios::app);  // Open file for appending
@@ -288,7 +294,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     //double load = 10;
     //double fairness = 0.5;
     double delay = 20.0;
-    double distance = 10.0;
+    //double distance = 10.0;
     if (user >=1){
         //bool success = (allocation_successful && delay <= maxDelay);
         rlComm.sendReward(delay, fairness, LBD, LBDThreshold, dist);
@@ -296,9 +302,13 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     }
 
     if (simulationShouldEnd()) {
-            rlComm.sendDone();
+            //rlComm.sendDone();
+            //bestHost= stpHost;
+            std::cout<<"SimTime Stop:"<< simTime() << "with "<< stpHost <<std::endl;
+            //return bestHost;
+
         }
-        std::cout<<"SimTime:"<< simTime()<<std::endl;
+
 
 
     ////Send State
@@ -313,15 +323,21 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
         cModule* host = std::get<0>(mec);
         std::string nam = host->getFullName();
         std::cout << "name: "<< nam << std::endl;
-        if (name == bestHost) {
+        if (host == bestHost) {
             dist = std::get<2>(mec);
             std::cout << "distance : "<< dist << std::endl;
         }
-    succ_user++;  //How you know ?? success or not !!!!
+    }
+    succ_user++;
     ////Send Reward
 
 
     //}
+    /*if (user >=5){
+           //bool success = (allocation_successful && delay <= maxDelay);
+           rlComm.sendReward(delay, fairness, LBD, LBDThreshold, dist);
+           dist = 0;
+       }*/
 
     user++;
     return bestHost;  ///Based on the Action received
@@ -329,5 +345,8 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     }
 
-
+/*void RL::finish(){
+    //stc::cout<< "[RL] Destructor called, sending done message to Python. \n";
+    rlComm.sendDone();
+}*/
 

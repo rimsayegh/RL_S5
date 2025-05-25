@@ -28,6 +28,13 @@
 
 #include "nodes/mec/MECOrchestrator/ApplicationDescriptor/ApplicationDescriptor.h"
 
+#include "nodes/mec/utils/httpUtils/json.hpp"
+#include <zmq.hpp>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+
+
 using namespace omnetpp;
 
 struct mecAppMapEntry
@@ -108,6 +115,8 @@ class MecOrchestrator : public cSimpleModule
     double instantiationTime;
     double terminationTime;
 
+    zmq::context_t dcontext;
+    zmq::socket_t doneSocket;
     public:
         MecOrchestrator();
         const ApplicationDescriptor* getApplicationDescriptorByAppName(std::string& appName) const;
@@ -131,7 +140,7 @@ class MecOrchestrator : public cSimpleModule
 
         //L2S-ESME
         void sendMigrationNotification(int vehicleId);
-
+        void SDone();
         //bool simulationShouldEnd();
     protected:
 

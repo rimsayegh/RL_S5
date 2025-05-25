@@ -139,7 +139,8 @@ void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double 
     //double reward = std::exp(-cost);
 
 
-    double penalty_lbd = std::max(0.0, (LBD - LBDThreshold) / LBDThreshold);
+    double penalty_lbd_raw = std::max(0.0, (LBD - LBDThreshold) / LBDThreshold);
+    double penalty_lbd = std::min(penalty_lbd_raw, 1.0);
 
     double reward = 0;
     //check if it success or not !
@@ -156,6 +157,7 @@ void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double 
                std::cout << "Successfully allocated." << std::endl;
                success = true;
                success_users ++;
+               std::cout << "the reward components:"<< penalty_lbd<< ";" <<penalty << ";" <<fairness<< std::endl;
                reward = 10 - (alpha * penalty_lbd) - (gamma * penalty) - (delta *(1 - fairness)); //I have to normalize it or use indicator function
 
             } else if (line == "False") {

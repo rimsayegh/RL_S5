@@ -154,6 +154,12 @@ class Simu5GEnv(gym.Env):
         self.context = zmq.Context()
         self.socket = self.context.socket(zmq.REP)
         self.socket.bind("tcp://*:5560")
+
+        self.context = zmq.Context()
+        self.donesocket = self.context.socket(zmq.REP)
+        self.donesocket.bind("tcp://*:5555")
+
+
         self.replay_buffer = []
         self.total_task = 0
         self.suc_tasks = 0
@@ -241,26 +247,28 @@ class Simu5GEnv(gym.Env):
 
 
     def step(self, action):
-
+        termineted = False  # Set to True if applicable
+        truncated = False   # Set to True if episode ends abnormally
+        
         self.total_task+=1
         print(action)
         # self.socket.send_json({"selected_mec": int(action)})
         self.socket.send_string(f"{int(action)}")
         print("[Python] Sent action:", action)
 
-        reward_msg = self.socket.recv_json()
-        print("[Python] Received reward:", reward_msg)
-        self.socket.send_string("ACK_REWARD")
-        reward = reward_msg["reward"]
-        success = reward_msg.get("success", False)
-        info = {"success": success}
-        if success is True:
-            self.suc_tasks+=1
-       
+        try:
+            reward_msg = self.socket.recv_json()
+            print("[Python] Received reward:", reward_msg)
+            self.socket.send_string("ACK_REWARD")
+            reward = reward_msg["reward"]
+            success = reward_msg.get("success", False)
+            info = {"success": success}
+            if success is True:
+                self.suc_tasks+=1
+        except Exception as e:
+            reward = 10
+            info = {"success": True}
 
-        termineted = False  # Set to True if applicable
-        truncated = False   # Set to True if episode ends abnormally
-        
         msg = self.socket.recv_json()
         
         if msg.get("done", False):
@@ -274,14 +282,7 @@ class Simu5GEnv(gym.Env):
             print("[Python] Received next state:", msg)
             next_state = self._parse_state(msg)
             #return next_state, reward, terminated, truncated, info
-        
-        """
-        next_state_msg = self.socket.recv_json()
-        #self.socket.send_string("ACK_NEXT_STATE")
-        print("[Python] Received next state:", next_state_msg)
-        
-        next_state = self._parse_state(next_state_msg)
-        """
+      
         return next_state, reward, termineted, truncated, info
         
     def _parse_state(self, msg):
@@ -359,7 +360,7 @@ if __name__ == '__main__':
     n = 3
     env = Simu5GEnv(n)
     env.wait_for_handshake()
-    model = DQN(policy=CustomDQNPolicy, env=env, train_freq = [20, "step"], learning_rate= exp_schedule(0.01),target_update_interval = 50 , learning_starts = 50, verbose=1, tensorboard_log="./home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
+    model = DQN(policy=CustomDQNPolicy, env=env, train_freq=20, learning_rate= exp_schedule(0.01),target_update_interval = 50 , learning_starts = 50, verbose=1, tensorboard_log="./home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
 
     ##model = DQN.load("/home/rim/Documents/saved_models/dqn_simu5g_final", env=env)
 
