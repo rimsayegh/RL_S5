@@ -1,0 +1,3 @@
+Interruption Time : 0.007500414422
+Interruption Time : 0.008000414497
+Interruption Time : 0.002000414497

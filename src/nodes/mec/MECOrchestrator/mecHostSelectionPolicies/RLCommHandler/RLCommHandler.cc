@@ -124,7 +124,7 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
 }
 */
 
-void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double LBDThreshold, double distance) {
+void RLCommHandler::sendReward(int user, double delay, double fairness, bool LBD , double LBDThreshold, double distance) {
     const double maxLBD = 1.0;
     const double minLBD = 0;
     //const double maxDelay = 0.5;
@@ -134,7 +134,7 @@ void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double 
     //double normDelay = std::min(delay / maxDelay, 1.0);
     //double normPower = std::min(power / maxPower, 1.0);
     double penalty = std::exp(-1.0 / safe_distance);
-    double alpha = 0.3, gamma = 0.3, delta = 0.2;
+    double alpha = 1, gamma = 2, delta = 1;
     //double cost = alpha * normLBD + gamma * normDelay + delta * normPower;
     //double reward = std::exp(-cost);
 
@@ -146,31 +146,46 @@ void RLCommHandler::sendReward(double delay, double fairness, bool LBD , double 
     //check if it success or not !
 
     std::ifstream file("success.txt");
-    std::string line;
+    std::string line = "False";
     bool success = false;
     if (file.is_open()) {
-        if (std::getline(file, line)) {
+        //if (std::getline(file, line)) {
            // Remove leading/trailing whitespace
-           line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
-
-            if (line == "True") {
-               std::cout << "Successfully allocated." << std::endl;
-               success = true;
-               success_users ++;
-               std::cout << "the reward components:"<< penalty_lbd<< ";" <<penalty << ";" <<fairness<< std::endl;
-               reward = 10 - (alpha * penalty_lbd) - (gamma * penalty) - (delta *(1 - fairness)); //I have to normalize it or use indicator function
-
-            } else if (line == "False") {
-               std::cout << "Failed to be allocated." << std::endl;
-               success = false;
-               reward = -100;
-
-            } else {
-                std::cout << "Unexpected value in the first line: " << line << std::endl;
-            }
-        } else {
-           std::cout << "File is empty." << std::endl;
+        int currentLine = 0;
+        while (std::getline(file, line)) {
+           std::cout << "line:"<< line << std::endl;
+           if (currentLine == user-1) {
+               // Remove whitespace
+               line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
+               //std::cout << "line:"<< line << std::endl;
+               break;
+           }
+           currentLine++;
         }
+       line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
+       std::cout << "line:"<< line << std::endl;
+        if (line == "True") {
+           std::cout << "Successfully allocated." << std::endl;
+           success = true;
+           success_users ++;
+           std::cout << "the reward components:"<< penalty_lbd<< ";" <<penalty << ";" <<fairness<< std::endl;
+           reward = 10 - (alpha * penalty_lbd) - (gamma * penalty) - (delta *(1 - fairness)); //I have to normalize it or use indicator function
+           std::cout << "line:"<< line << std::endl;
+
+        } else if (line == "False") {
+           std::cout << "Failed to be allocated." << std::endl;
+           success = false;
+           reward = -10;
+           std::cout << "line:"<< line << std::endl;
+
+        } else {
+            std::cout << "Unexpected value in the first line: " << line << std::endl;
+        }
+    /*}
+    else {
+       std::cout << "File is empty." << std::endl;
+    }*/
+
         file.close();
     } else {
        std::cerr << "Failed to open success.txt" << std::endl;

@@ -43,6 +43,7 @@
 Define_Module(MecOrchestrator);
 
 std::ofstream OFile;
+std::ofstream SuFile;
 //RLCommHandler RlPComm;
 MecOrchestrator::MecOrchestrator()
 : dcontext(1),
@@ -108,6 +109,7 @@ void MecOrchestrator::initialize(int stage)
     //Test to send DOne msg to python agent
     Done *msg = new Done("Done");
     msg->setSendD(true);
+    Enter_Method_Silent();
     scheduleAt(simTime() + 185, msg);
 
 }
@@ -671,6 +673,18 @@ bool MecOrchestrator::relocateMECApp(UALCMPMessage* msg){
             msg->setSuccess(false);
             processingTime += instantiationTime/2;
            // scheduleAt(simTime() + processingTime, msg);
+            //Test..............
+            if(same != -1)
+            {
+                SuFile.open("success.txt", std::ios::app);
+                if (SuFile.is_open()) {
+                  SuFile << "True"<< std::endl;
+
+                  SuFile.close();
+               }
+
+            }
+            //////
 
             return false;
         }

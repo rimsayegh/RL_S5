@@ -183,9 +183,9 @@ class VirtualisationInfrastructureManager : public cSimpleModule
         bool isAllocable(double ram, double disk, double cpu)
         {
             return (currentMEApps < maxMECApps &&
-                    ram  < maxRam - allocatedRam &&
-                    disk < maxDisk - allocatedDisk &&
-                    cpu  < maxCPU - allocatedCPU);
+                    ram  <= maxRam - allocatedRam &&
+                    disk <= maxDisk - allocatedDisk &&
+                    cpu  <= maxCPU - allocatedCPU);
         }
 
         /*

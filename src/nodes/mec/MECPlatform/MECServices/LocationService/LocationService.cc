@@ -152,7 +152,11 @@ void LocationService::handleMessage(cMessage *msg)
                 }
             }
             if(subTimer->getSubIdSetSize() > 0)
+            {
+                Enter_Method_Silent();
                 scheduleAt(simTime()+subTimer->getPeriod(), msg);
+            }
+
             return;
         }
 

@@ -297,7 +297,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     //double distance = 10.0;
     if (user >=1){
         //bool success = (allocation_successful && delay <= maxDelay);
-        rlComm.sendReward(delay, fairness, LBD, LBDThreshold, dist);
+        rlComm.sendReward(user,delay, fairness, LBD, LBDThreshold, dist);
         dist = 0;
     }
 

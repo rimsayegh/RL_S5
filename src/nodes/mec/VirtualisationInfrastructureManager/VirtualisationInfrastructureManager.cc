@@ -279,12 +279,15 @@ MecAppInstanceInfo* VirtualisationInfrastructureManager::instantiateMEApp(Create
 
 
         if(isAllocable(ram, disk, cpu))
+        {
             allocateResources(ram, disk, cpu);
             if (SucFile.is_open()) {
                   SucFile << "True"<< std::endl;
 
                   SucFile.close();
                }
+        }
+
         else
         {
             EV << "VirtualisationInfrastructureManager::instantiateMEApp - Mec Applciation with required resources:\n" <<

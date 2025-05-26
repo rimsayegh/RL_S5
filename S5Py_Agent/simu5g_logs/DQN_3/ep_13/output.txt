@@ -1,0 +1,59 @@
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost1 id=24
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost2 id=25
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost3 id=26
+The request Id in the Orchestrator is : 0
+The ueAppID in the Orchestrator- StartMecApp- is : 791
+The request Id in the Orchestrator is : 1
+The ueAppID in the Orchestrator- StartMecApp- is : 583
+Send Create Context ACK, the contextId is: -743347456and the RequestId is:0
+The request Id in the Orchestrator is : 2
+The ueAppID in the Orchestrator- StartMecApp- is : 739
+Send Create Context ACK, the contextId is: -743347455and the RequestId is:1
+The request Id in the Orchestrator is : 3
+The ueAppID in the Orchestrator- StartMecApp- is : 999
+The request Id in the Orchestrator is : 4
+The ueAppID in the Orchestrator- StartMecApp- is : 1051
+The request Id in the Orchestrator is : 5
+The ueAppID in the Orchestrator- StartMecApp- is : 843
+Send Create Context ACK, the contextId is: -743347454and the RequestId is:2
+The request Id in the Orchestrator is : 6
+The ueAppID in the Orchestrator- StartMecApp- is : 635
+Send Create Context ACK, the contextId is: -743347453and the RequestId is:3
+Send Create Context ACK, the contextId is: -743347452and the RequestId is:4
+Send Create Context ACK, the contextId is: -743347451and the RequestId is:5
+The request Id in the Orchestrator is : 7
+The ueAppID in the Orchestrator- StartMecApp- is : 687
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4001
+Send Create Context ACK, the contextId is: -743347450and the RequestId is:6
+Send Create Context ACK, the contextId is: -743347449and the RequestId is:7
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4002
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4003
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4004
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4005
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4001
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4006
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4007
+The request Id in the Orchestrator is : 8
+The ueAppID in the Orchestrator- StartMecApp- is : 895
+Send Create Context ACK, the contextId is: -743347448and the RequestId is:8
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4008
+The request Id in the Orchestrator is : 9
+The ueAppID in the Orchestrator- StartMecApp- is : 947
+Send Create Context ACK, the contextId is: -743347447and the RequestId is:9
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4009
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 999
+The vehicle Id successfully received by the Orchestrator, it is : 999
+The contextId before relocate : -743347453
+The initial MEC Host : (omnetpp::cModule)mecHost2 id=25
+The ueAppID  -Relocation- : 999
+ContextId after relocate: -743347446
+Relocation- best Host: (omnetpp::cModule)mecHost1 id=24
+The app is allocate ? 1
+The vehicle Id successfully received by the mecPlatformManager, it is : 999
+Send Create Context ACK, the contextId is: -743347446and the RequestId is:3
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4010
+The application deleted with context Id: -743347453

@@ -1,0 +1,7 @@
+The vehicle is entering :Yes
+Coordinates: [2357.62;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 

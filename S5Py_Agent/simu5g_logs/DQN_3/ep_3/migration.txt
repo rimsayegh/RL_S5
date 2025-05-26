@@ -1,0 +1,31 @@
+UESafetyApp::Received ACK and send to MEC at: 2.0215
+UESafetyApp::Received ACK and send to MEC at: 2.023
+UESafetyApp::Received ACK and send to MEC at: 2.0245
+UESafetyApp::Received ACK and send to MEC at: 2.02575
+UESafetyApp::Received ACK and send to MEC at: 2.026
+UESafetyApp::Received ACK and send to MEC at: 2.02725
+UESafetyApp::Received ACK and send to MEC at: 2.02775
+UESafetyApp::Received ACK and send to MEC at: 2.029
+MECSafetyApp - Received message from UEs:843and the mecHost is: (omnetpp::cModule)mecHost2 id=25
+MECSafetyApp - Received message from UEs at: 2.029500414422
+MECSafetyApp - Received message from UEs:635and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 2.035250303612
+UESafetyApp::Received ACK and send to MEC at: 5.6575
+MECSafetyApp - Received message from UEs:947and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 5.661000303624
+UESafetyApp::Received ACK and send to MEC at: 6.0215
+MECSafetyApp - Received message from UEs:895and the mecHost is: (omnetpp::cModule)mecHost3 id=26
+MECSafetyApp - Received message from UEs at: 6.023500303636
+The migration of vehicle: 635 started at: 77.534529697751
+UESafetyApp::Received ACK and send to MEC at: 82.54225
+MECSafetyApp - Received message from UEs:635and the mecHost is: (omnetpp::cModule)mecHost2 id=25
+MECSafetyApp - Received message from UEs at: 82.544250303643
+The migration of vehicle: 843 started at: 84.934544020024
+The migration of vehicle: 895 started at: 87.434551822369
+UESafetyApp::Received ACK and send to MEC at: 89.94225
+MECSafetyApp - Received message from UEs:843and the mecHost is: (omnetpp::cModule)mecHost1 id=24
+MECSafetyApp - Received message from UEs at: 89.944250414497
+The migration of vehicle: 947 started at: 100.734537565551
+UESafetyApp::Received ACK and send to MEC at: 105.74075
+MECSafetyApp - Received message from UEs:947and the mecHost is: (omnetpp::cModule)mecHost1 id=24
+MECSafetyApp - Received message from UEs at: 105.744250414497
