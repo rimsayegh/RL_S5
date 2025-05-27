@@ -32,6 +32,9 @@
 #include "nodes/mec/MECOrchestrator/mecHostSelectionPolicies/RL.h"
 
 #include <fstream>
+#include <sstream>
+#include <vector>
+#include <thread>
 //emulation debug
 #include <iostream>
 #include <thread>  // For std::this_thread::sleep_for
@@ -629,8 +632,15 @@ bool MecOrchestrator::relocateMECApp(UALCMPMessage* msg){
              msg->setType(CREATE_CONTEXT_APP);
              msg->setRequestId(contAppMsg->getRequestId());
              msg->setSuccess(false);
-             processingTime += instantiationTime;
+             //processingTime += instantiationTime;
+             processingTime += 5;
+             Enter_Method("relocateMECApp not sucess");
+
+             std::cout<<"Happen 1: "<< simTime() <<std::endl;
+             take(msg);
              scheduleAt(simTime() + processingTime, msg);
+
+             std::cout<<"Happen 2: "<< simTime() <<std::endl;
 
              EV << "ESME:processingTime " << processingTime << endl;
              return false;
@@ -656,8 +666,9 @@ bool MecOrchestrator::relocateMECApp(UALCMPMessage* msg){
          contextIdCounter++;
 
          processingTime += 5;
+         std::cout<<"Happen 3: "<< simTime() <<std::endl;
          scheduleAt(simTime() + processingTime, msg);
-
+         std::cout<<"Happen 4: "<< simTime() <<std::endl;
          delete appInfo;
 
          return true;

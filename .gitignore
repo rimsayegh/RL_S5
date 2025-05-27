@@ -80,3 +80,4 @@ vim files
 *.ipynb
 /S5Py_Agent/rl-env/
 S5Py_Agent/rl-env/
+/S5Py_Agent/simu5g_logs/
