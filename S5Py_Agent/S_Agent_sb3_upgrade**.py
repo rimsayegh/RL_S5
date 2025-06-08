@@ -382,7 +382,7 @@ if __name__ == '__main__':
     #os.makedirs(log_dir, exist_ok=True)
     #env = Monitor(env, log_dir)
 
-    model = DQN(policy=CustomDQNPolicy, env=env, train_freq=4, learning_rate= exp_schedule(0.01),target_update_interval = 50 , learning_starts = 20, verbose=1, tensorboard_log="dqn_simu5g")
+    model = DQN(policy=CustomDQNPolicy, env=env, train_freq=10, learning_rate= exp_schedule(0.01),target_update_interval = 50 , learning_starts = 50, verbose=1, tensorboard_log="dqn_simu5g")
 
     ##model = DQN.load("/home/rim/Documents/saved_models/dqn_simu5g_final", env=env)
 
@@ -390,7 +390,7 @@ if __name__ == '__main__':
     #Callback_= TensorboardCallback(log_dir="/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/S5Py_Agent/dqn_simu5g")
     #callback = CallbackList([TensorboardCallback(), CustomTrainingCallback()])
 
-    model.learn(total_timesteps=1000, callback=callback)  #20 steps * 10 episodes = 200 timesteps #20 steps * 10 episodes = 200 timesteps
+    model.learn(total_timesteps=5000, callback=callback)  #20 steps * 10 episodes = 200 timesteps #20 steps * 10 episodes = 200 timesteps
     
     
     model.save("/home/rim/Documents/saved_models/dqn_simu5g_final")
