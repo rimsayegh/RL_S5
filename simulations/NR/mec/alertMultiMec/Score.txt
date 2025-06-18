@@ -1,0 +1,55 @@
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4499.3056167480
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1072.1898306270
+The minimum distance between vehicle and MEC host is : 1072.1898306270 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4366.1596409202
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1030.8006645322
+The minimum distance between vehicle and MEC host is : 1030.8006645322 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4328.7990394681
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1022.1649202061
+The minimum distance between vehicle and MEC host is : 1022.1649202061 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4429.8075592062
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1048.5776135318
+The minimum distance between vehicle and MEC host is : 1048.5776135318 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4349.2531833523
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1026.7245262971
+The minimum distance between vehicle and MEC host is : 1026.7245262971 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4398.5908229909
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1039.3850239926
+The minimum distance between vehicle and MEC host is : 1039.3850239926 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4431.1519479251
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1048.9936060816
+The minimum distance between vehicle and MEC host is : 1048.9936060816 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4343.0151671851
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1025.2905648644
+The minimum distance between vehicle and MEC host is : 1025.2905648644 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4412.2058895863
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1043.2836680884
+The minimum distance between vehicle and MEC host is : 1043.2836680884 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4370.2578386292
+The mecHost : (omnetpp::cModule)mecHost3 id=116 with distance: 1031.8302070108
+The minimum distance between vehicle and MEC host is : 1031.8302070108 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost3 id=116
+The mecHost : (omnetpp::cModule)mecHost1 id=114 with distance: 4449.0304939503
+The mecHost : (omnetpp::cModule)mecHost2 id=115 with distance: 2540.2976865124
+The minimum distance between vehicle and MEC host is : 2540.2976865124 units
+The relocation duration is : 0ms
+The closest MEC Host is : (omnetpp::cModule)mecHost2 id=115

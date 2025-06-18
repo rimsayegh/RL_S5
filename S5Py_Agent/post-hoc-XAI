@@ -1,0 +1,50 @@
+import shap
+import numpy as np
+import copy
+
+
+def evaluate_model_performance(model, X):
+    """Compute average Q-value or policy confidence on dataset X."""
+    q_values = model.predict(X)  # Assume q_values shape = (num_samples, num_actions)
+    max_q = np.max(q_values, axis=1)
+    return np.mean(max_q)
+
+
+def iterative_shap_feature_selection(model, X, X_bg, delta):
+    """
+    Post-hoc SHAP-based Feature Selection
+    Args:
+        model: Trained DRL model (only one agent)
+        X: Hold-out dataset (n_samples x n_features)
+        X_bg: Background dataset for SHAP
+        delta: Precision threshold for acceptable performance drop
+    Returns:
+        selected_features: List of indices of retained features
+    """
+    explainer = shap.DeepExplainer(model, X_bg)
+    shap_values = explainer.shap_values(X)[0]  # Get SHAP matrix S (n_samples x n_features)
+
+    # Step 1: Get global importance ranking (mean absolute SHAP value)
+    mean_shap = np.mean(np.abs(shap_values), axis=0)  # shape: (n_features,)
+    ranked_features = np.argsort(-mean_shap)  # Descending order
+
+    # Step 2: Evaluate original performance
+    alpha_original = evaluate_model_performance(model, X)
+
+    # Step 3: Iterative masking
+    p = 1
+    L = X.shape[1]
+    while p < L:
+        X_masked = copy.deepcopy(X)
+        mask_indices = ranked_features[-p:]  # p least important features
+        X_masked[:, mask_indices] = 0  # Mask them (set to 0 or neutral)
+
+        alpha_simplified = evaluate_model_performance(model, X_masked)
+        if abs(alpha_original - alpha_simplified) >= delta:
+            retained = ranked_features[:-p + 1]  # All features except the last (p-1)
+            return list(retained)
+        p += 1
+
+    # Final fallback
+    retained = ranked_features[:-1]
+    return list(retained)

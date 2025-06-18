@@ -1,83 +1,318 @@
 Simulation started at 0
-The location service is in the mecHost: (omnetpp::cModule)mecHost1 id=24
+The location service is in the mecHost: (omnetpp::cModule)mecHost1 id=114
 Simulation started at 0
-The location service is in the mecHost: (omnetpp::cModule)mecHost2 id=25
+The location service is in the mecHost: (omnetpp::cModule)mecHost2 id=115
 Simulation started at 0
-The location service is in the mecHost: (omnetpp::cModule)mecHost3 id=26
+The location service is in the mecHost: (omnetpp::cModule)mecHost3 id=116
 The request Id in the Orchestrator is : 0
-The ueAppID in the Orchestrator- StartMecApp- is : 791
+The ueAppID in the Orchestrator- StartMecApp- is : 881
 The request Id in the Orchestrator is : 1
-The ueAppID in the Orchestrator- StartMecApp- is : 583
-Send Create Context ACK, the contextId is: -1394042112and the RequestId is:0
+The ueAppID in the Orchestrator- StartMecApp- is : 985
 The request Id in the Orchestrator is : 2
-The ueAppID in the Orchestrator- StartMecApp- is : 739
-Send Create Context ACK, the contextId is: -1394042111and the RequestId is:1
+The ueAppID in the Orchestrator- StartMecApp- is : 1089
 The request Id in the Orchestrator is : 3
-The ueAppID in the Orchestrator- StartMecApp- is : 999
+The ueAppID in the Orchestrator- StartMecApp- is : 1141
 The request Id in the Orchestrator is : 4
-The ueAppID in the Orchestrator- StartMecApp- is : 1051
+The ueAppID in the Orchestrator- StartMecApp- is : 1193
 The request Id in the Orchestrator is : 5
-The ueAppID in the Orchestrator- StartMecApp- is : 843
+The ueAppID in the Orchestrator- StartMecApp- is : 1297
 The request Id in the Orchestrator is : 6
-The ueAppID in the Orchestrator- StartMecApp- is : 687
+The ueAppID in the Orchestrator- StartMecApp- is : 725
 The request Id in the Orchestrator is : 7
-The ueAppID in the Orchestrator- StartMecApp- is : 635
-Send Create Context ACK, the contextId is: -1394042110and the RequestId is:4
-Send Create Context ACK, the contextId is: -1394042109and the RequestId is:5
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4001
-Send Create Context ACK, the contextId is: -1394042108and the RequestId is:7
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4001
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4003
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4002
-UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4004
+The ueAppID in the Orchestrator- StartMecApp- is : 1037
 The request Id in the Orchestrator is : 8
-The ueAppID in the Orchestrator- StartMecApp- is : 895
+The ueAppID in the Orchestrator- StartMecApp- is : 829
+Send Create Context ACK, the contextId is: 1365833280and the RequestId is:0
+Send Create Context ACK, the contextId is: 1365833281and the RequestId is:1
+Send Create Context ACK, the contextId is: 1365833282and the RequestId is:2
 The request Id in the Orchestrator is : 9
-The ueAppID in the Orchestrator- StartMecApp- is : 947
-LocationService::handlePUTRequest - Migration
-LocationService::handlePUTRequest - Vehicle app ID is : 635
-The vehicle Id successfully received by the Orchestrator, it is : 635
-The contextId before relocate : -1394042108
-The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
-The ueAppID  -Relocation- : 635
-The app is allocate ? 0
-The vehicle Id successfully received by the mecPlatformManager, it is : 635
-LocationService::handlePUTRequest - Migration
-LocationService::handlePUTRequest - Vehicle app ID is : 1051
-The vehicle Id successfully received by the Orchestrator, it is : 1051
-The contextId before relocate : -1394042110
-The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
-The ueAppID  -Relocation- : 1051
-The app is allocate ? 0
-The vehicle Id successfully received by the mecPlatformManager, it is : 1051
-LocationService::handlePUTRequest - Migration
-LocationService::handlePUTRequest - Vehicle app ID is : 843
-The vehicle Id successfully received by the Orchestrator, it is : 843
-The contextId before relocate : -1394042109
-The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
-The ueAppID  -Relocation- : 843
-ContextId after relocate: -1394042107
-Relocation- best Host: (omnetpp::cModule)mecHost2 id=25
-The app is allocate ? 0
-The vehicle Id successfully received by the mecPlatformManager, it is : 843
-LocationService::handlePUTRequest - Migration
-LocationService::handlePUTRequest - Vehicle app ID is : 791
-The vehicle Id successfully received by the Orchestrator, it is : 791
-The contextId before relocate : -1394042112
-The initial MEC Host : (omnetpp::cModule)mecHost3 id=26
-The ueAppID  -Relocation- : 791
-The app is allocate ? 0
-The vehicle Id successfully received by the mecPlatformManager, it is : 791
-LocationService::handlePUTRequest - Migration
-LocationService::handlePUTRequest - Vehicle app ID is : 583
-The vehicle Id successfully received by the Orchestrator, it is : 583
-The contextId before relocate : -1394042111
-The initial MEC Host : (omnetpp::cModule)mecHost2 id=25
-The ueAppID  -Relocation- : 583
-ContextId after relocate: -1394042107
-Relocation- best Host: (omnetpp::cModule)mecHost1 id=24
-The app is allocate ? 1
-The vehicle Id successfully received by the mecPlatformManager, it is : 583
-Send Create Context ACK, the contextId is: -1394042107and the RequestId is:1
+The ueAppID in the Orchestrator- StartMecApp- is : 1765
+The request Id in the Orchestrator is : 10
+The ueAppID in the Orchestrator- StartMecApp- is : 1973
+The request Id in the Orchestrator is : 11
+The ueAppID in the Orchestrator- StartMecApp- is : 1349
+The request Id in the Orchestrator is : 12
+The ueAppID in the Orchestrator- StartMecApp- is : 777
+Send Create Context ACK, the contextId is: 1365833283and the RequestId is:3
+Send Create Context ACK, the contextId is: 1365833284and the RequestId is:4
+Send Create Context ACK, the contextId is: 1365833285and the RequestId is:5
+The request Id in the Orchestrator is : 13
+The ueAppID in the Orchestrator- StartMecApp- is : 2129
+Send Create Context ACK, the contextId is: 1365833286and the RequestId is:6
+Send Create Context ACK, the contextId is: 1365833287and the RequestId is:7
+Send Create Context ACK, the contextId is: 1365833288and the RequestId is:8
+The request Id in the Orchestrator is : 14
+The ueAppID in the Orchestrator- StartMecApp- is : 1453
+Send Create Context ACK, the contextId is: 1365833289and the RequestId is:9
+Send Create Context ACK, the contextId is: 1365833290and the RequestId is:10
+The request Id in the Orchestrator is : 15
+The ueAppID in the Orchestrator- StartMecApp- is : 1245
+The request Id in the Orchestrator is : 16
+The ueAppID in the Orchestrator- StartMecApp- is : 1609
+The request Id in the Orchestrator is : 17
+The ueAppID in the Orchestrator- StartMecApp- is : 673
+Send Create Context ACK, the contextId is: 1365833291and the RequestId is:11
+The request Id in the Orchestrator is : 18
+The ueAppID in the Orchestrator- StartMecApp- is : 2181
+The request Id in the Orchestrator is : 19
+The ueAppID in the Orchestrator- StartMecApp- is : 2337
+The request Id in the Orchestrator is : 20
+The ueAppID in the Orchestrator- StartMecApp- is : 2389
+The request Id in the Orchestrator is : 21
+The ueAppID in the Orchestrator- StartMecApp- is : 1661
+The request Id in the Orchestrator is : 22
+The ueAppID in the Orchestrator- StartMecApp- is : 1869
+The request Id in the Orchestrator is : 23
+The ueAppID in the Orchestrator- StartMecApp- is : 1921
+The request Id in the Orchestrator is : 24
+The ueAppID in the Orchestrator- StartMecApp- is : 1401
+The request Id in the Orchestrator is : 25
+The ueAppID in the Orchestrator- StartMecApp- is : 2493
+The request Id in the Orchestrator is : 26
+The ueAppID in the Orchestrator- StartMecApp- is : 2285
+The request Id in the Orchestrator is : 27
+The ueAppID in the Orchestrator- StartMecApp- is : 1713
+The request Id in the Orchestrator is : 28
+The ueAppID in the Orchestrator- StartMecApp- is : 2025
+The request Id in the Orchestrator is : 29
+The ueAppID in the Orchestrator- StartMecApp- is : 2077
+The request Id in the Orchestrator is : 30
+The ueAppID in the Orchestrator- StartMecApp- is : 3169
+The request Id in the Orchestrator is : 31
+The ueAppID in the Orchestrator- StartMecApp- is : 2545
+The request Id in the Orchestrator is : 32
+The ueAppID in the Orchestrator- StartMecApp- is : 2233
+The request Id in the Orchestrator is : 33
+The ueAppID in the Orchestrator- StartMecApp- is : 2909
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4001
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4002
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4003
+The request Id in the Orchestrator is : 34
+The ueAppID in the Orchestrator- StartMecApp- is : 1817
+The request Id in the Orchestrator is : 35
+The ueAppID in the Orchestrator- StartMecApp- is : 2441
+The request Id in the Orchestrator is : 36
+The ueAppID in the Orchestrator- StartMecApp- is : 1505
+The request Id in the Orchestrator is : 37
+The ueAppID in the Orchestrator- StartMecApp- is : 2649
+The request Id in the Orchestrator is : 38
+The ueAppID in the Orchestrator- StartMecApp- is : 2805
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4004
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4006
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4007
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4008
+The request Id in the Orchestrator is : 39
+The ueAppID in the Orchestrator- StartMecApp- is : 3585
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4009
+The request Id in the Orchestrator is : 40
+The ueAppID in the Orchestrator- StartMecApp- is : 3013
+The request Id in the Orchestrator is : 41
+The ueAppID in the Orchestrator- StartMecApp- is : 3065
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4001
+The request Id in the Orchestrator is : 42
+The ueAppID in the Orchestrator- StartMecApp- is : 2753
+The request Id in the Orchestrator is : 43
+The ueAppID in the Orchestrator- StartMecApp- is : 2701
+The request Id in the Orchestrator is : 44
+The ueAppID in the Orchestrator- StartMecApp- is : 2857
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4005
 UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4001
-The application deleted with context Id: -1394042111
+The request Id in the Orchestrator is : 45
+The ueAppID in the Orchestrator- StartMecApp- is : 3221
+The request Id in the Orchestrator is : 46
+The ueAppID in the Orchestrator- StartMecApp- is : 3377
+The request Id in the Orchestrator is : 47
+The ueAppID in the Orchestrator- StartMecApp- is : 2961
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4010
+The request Id in the Orchestrator is : 48
+The ueAppID in the Orchestrator- StartMecApp- is : 3429
+The request Id in the Orchestrator is : 49
+The ueAppID in the Orchestrator- StartMecApp- is : 4105
+The request Id in the Orchestrator is : 50
+The ueAppID in the Orchestrator- StartMecApp- is : 3689
+The request Id in the Orchestrator is : 51
+The ueAppID in the Orchestrator- StartMecApp- is : 3897
+The request Id in the Orchestrator is : 52
+The ueAppID in the Orchestrator- StartMecApp- is : 3117
+The request Id in the Orchestrator is : 53
+The ueAppID in the Orchestrator- StartMecApp- is : 3481
+The request Id in the Orchestrator is : 54
+The ueAppID in the Orchestrator- StartMecApp- is : 3741
+The request Id in the Orchestrator is : 55
+The ueAppID in the Orchestrator- StartMecApp- is : 3845
+The request Id in the Orchestrator is : 56
+The ueAppID in the Orchestrator- StartMecApp- is : 4001
+The request Id in the Orchestrator is : 57
+The ueAppID in the Orchestrator- StartMecApp- is : 3533
+The request Id in the Orchestrator is : 58
+The ueAppID in the Orchestrator- StartMecApp- is : 3273
+The request Id in the Orchestrator is : 59
+The ueAppID in the Orchestrator- StartMecApp- is : 3325
+The request Id in the Orchestrator is : 60
+The ueAppID in the Orchestrator- StartMecApp- is : 4417
+The request Id in the Orchestrator is : 61
+The ueAppID in the Orchestrator- StartMecApp- is : 4469
+The request Id in the Orchestrator is : 62
+The ueAppID in the Orchestrator- StartMecApp- is : 4261
+The request Id in the Orchestrator is : 63
+The ueAppID in the Orchestrator- StartMecApp- is : 4053
+The request Id in the Orchestrator is : 64
+The ueAppID in the Orchestrator- StartMecApp- is : 4729
+The request Id in the Orchestrator is : 65
+The ueAppID in the Orchestrator- StartMecApp- is : 4209
+The request Id in the Orchestrator is : 66
+The ueAppID in the Orchestrator- StartMecApp- is : 4313
+The request Id in the Orchestrator is : 67
+The ueAppID in the Orchestrator- StartMecApp- is : 4365
+The request Id in the Orchestrator is : 68
+The ueAppID in the Orchestrator- StartMecApp- is : 4885
+The request Id in the Orchestrator is : 69
+The ueAppID in the Orchestrator- StartMecApp- is : 4521
+The request Id in the Orchestrator is : 70
+The ueAppID in the Orchestrator- StartMecApp- is : 4157
+The request Id in the Orchestrator is : 71
+The ueAppID in the Orchestrator- StartMecApp- is : 5041
+The request Id in the Orchestrator is : 72
+The ueAppID in the Orchestrator- StartMecApp- is : 5249
+The request Id in the Orchestrator is : 73
+The ueAppID in the Orchestrator- StartMecApp- is : 4781
+The request Id in the Orchestrator is : 74
+The ueAppID in the Orchestrator- StartMecApp- is : 4573
+The request Id in the Orchestrator is : 75
+The ueAppID in the Orchestrator- StartMecApp- is : 4677
+The request Id in the Orchestrator is : 76
+The ueAppID in the Orchestrator- StartMecApp- is : 5353
+The request Id in the Orchestrator is : 77
+The ueAppID in the Orchestrator- StartMecApp- is : 4625
+The request Id in the Orchestrator is : 78
+The ueAppID in the Orchestrator- StartMecApp- is : 5769
+The request Id in the Orchestrator is : 79
+The ueAppID in the Orchestrator- StartMecApp- is : 5197
+The request Id in the Orchestrator is : 80
+The ueAppID in the Orchestrator- StartMecApp- is : 4989
+The request Id in the Orchestrator is : 81
+The ueAppID in the Orchestrator- StartMecApp- is : 4833
+The request Id in the Orchestrator is : 82
+The ueAppID in the Orchestrator- StartMecApp- is : 5613
+The request Id in the Orchestrator is : 83
+The ueAppID in the Orchestrator- StartMecApp- is : 5301
+The request Id in the Orchestrator is : 84
+The ueAppID in the Orchestrator- StartMecApp- is : 4937
+The request Id in the Orchestrator is : 85
+The ueAppID in the Orchestrator- StartMecApp- is : 5509
+The request Id in the Orchestrator is : 86
+The ueAppID in the Orchestrator- StartMecApp- is : 5561
+The request Id in the Orchestrator is : 87
+The ueAppID in the Orchestrator- StartMecApp- is : 5717
+The request Id in the Orchestrator is : 88
+The ueAppID in the Orchestrator- StartMecApp- is : 5093
+The request Id in the Orchestrator is : 89
+The ueAppID in the Orchestrator- StartMecApp- is : 5457
+The request Id in the Orchestrator is : 90
+The ueAppID in the Orchestrator- StartMecApp- is : 5665
+The request Id in the Orchestrator is : 91
+The ueAppID in the Orchestrator- StartMecApp- is : 933
+The request Id in the Orchestrator is : 92
+The ueAppID in the Orchestrator- StartMecApp- is : 3637
+The request Id in the Orchestrator is : 93
+The ueAppID in the Orchestrator- StartMecApp- is : 3793
+The request Id in the Orchestrator is : 94
+The ueAppID in the Orchestrator- StartMecApp- is : 5145
+The request Id in the Orchestrator is : 95
+The ueAppID in the Orchestrator- StartMecApp- is : 5821
+The request Id in the Orchestrator is : 96
+The ueAppID in the Orchestrator- StartMecApp- is : 1557
+The request Id in the Orchestrator is : 97
+The ueAppID in the Orchestrator- StartMecApp- is : 3949
+The request Id in the Orchestrator is : 98
+The ueAppID in the Orchestrator- StartMecApp- is : 2597
+The request Id in the Orchestrator is : 99
+The ueAppID in the Orchestrator- StartMecApp- is : 5405
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1765
+The vehicle Id successfully received by the Orchestrator, it is : 1765
+The contextId before relocate : 1365833289
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 1765
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1765
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 725
+The vehicle Id successfully received by the Orchestrator, it is : 725
+The contextId before relocate : 1365833286
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 725
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 725
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1973
+The vehicle Id successfully received by the Orchestrator, it is : 1973
+The contextId before relocate : 1365833290
+The initial MEC Host : (omnetpp::cModule)mecHost2 id=115
+The ueAppID  -Relocation- : 1973
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1973
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1089
+The vehicle Id successfully received by the Orchestrator, it is : 1089
+The contextId before relocate : 1365833282
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 1089
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1089
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1141
+The vehicle Id successfully received by the Orchestrator, it is : 1141
+The contextId before relocate : 1365833283
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 1141
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1141
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 985
+The vehicle Id successfully received by the Orchestrator, it is : 985
+The contextId before relocate : 1365833281
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 985
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 985
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 881
+The vehicle Id successfully received by the Orchestrator, it is : 881
+The contextId before relocate : 1365833280
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 881
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 881
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1193
+The vehicle Id successfully received by the Orchestrator, it is : 1193
+The contextId before relocate : 1365833284
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 1193
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1193
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 829
+The vehicle Id successfully received by the Orchestrator, it is : 829
+The contextId before relocate : 1365833288
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 829
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 829
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1037
+The vehicle Id successfully received by the Orchestrator, it is : 1037
+The contextId before relocate : 1365833287
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 1037
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1037
+LocationService::handlePUTRequest - Migration
+LocationService::handlePUTRequest - Vehicle app ID is : 1297
+The vehicle Id successfully received by the Orchestrator, it is : 1297
+The contextId before relocate : 1365833285
+The initial MEC Host : (omnetpp::cModule)mecHost3 id=116
+The ueAppID  -Relocation- : 1297
+The app is allocate ? 0
+The vehicle Id successfully received by the mecPlatformManager, it is : 1297

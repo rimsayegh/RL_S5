@@ -363,6 +363,21 @@ class Simu5GEnv(gym.Env):
                 os.remove(filepath)  # delete original file
         print(f"📁 Logs saved and cleaned for episode {episode_num}")
 
+        results_dir = "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/results"
+        extensions_to_delete = [".vec", ".sca", ".vci", ".csv", ".elog"]
+        
+        if os.path.exists(results_dir):
+            for file in os.listdir(results_dir):
+                print("Checking file:", file)
+                if any(file.endswith(ext) for ext in extensions_to_delete):
+                    full_path = os.path.join(results_dir, file)
+                    os.remove(full_path)
+                    print("Deleted:", full_path)
+        else:
+            print("❗ Results folder does not exist.")
+
+
+
     def close(self):
         os.system ("stop.sh")
         self.socket.close()
@@ -431,7 +446,7 @@ def objective(trial):
 
 if __name__ == "__main__":
     study = optuna.create_study(direction="maximize")
-    study.optimize(objective, n_trials=20)
+    study.optimize(objective, n_trials=5)
 
     print("Best trial:")
     print(study.best_trial)

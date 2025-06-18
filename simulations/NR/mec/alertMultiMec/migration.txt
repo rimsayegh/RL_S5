@@ -1,23 +1,45 @@
-UESafetyApp::Received ACK and send to MEC at: 2.0215
 UESafetyApp::Received ACK and send to MEC at: 2.023
-MECSafetyApp - Received message from UEs:791and the mecHost is: (omnetpp::cModule)mecHost3 id=26
-MECSafetyApp - Received message from UEs at: 2.023500303648
-MECSafetyApp - Received message from UEs:583and the mecHost is: (omnetpp::cModule)mecHost2 id=25
-MECSafetyApp - Received message from UEs at: 2.025000414521
-UESafetyApp::Received ACK and send to MEC at: 2.026
-UESafetyApp::Received ACK and send to MEC at: 2.02725
-UESafetyApp::Received ACK and send to MEC at: 2.02775
-MECSafetyApp - Received message from UEs:1051and the mecHost is: (omnetpp::cModule)mecHost3 id=26
-MECSafetyApp - Received message from UEs at: 2.029250303648
-MECSafetyApp - Received message from UEs:843and the mecHost is: (omnetpp::cModule)mecHost3 id=26
-MECSafetyApp - Received message from UEs at: 2.031000303648
-MECSafetyApp - Received message from UEs:635and the mecHost is: (omnetpp::cModule)mecHost3 id=26
-MECSafetyApp - Received message from UEs at: 2.035750303648
-The migration of vehicle: 635 started at: 77.52852850089
-The migration of vehicle: 1051 started at: 82.62854665144
-The migration of vehicle: 843 started at: 84.928550973627
-The migration of vehicle: 791 started at: 90.028543475819
-The migration of vehicle: 583 started at: 91.028615722954
-UESafetyApp::Received ACK and send to MEC at: 96.03625
-MECSafetyApp - Received message from UEs:583and the mecHost is: (omnetpp::cModule)mecHost1 id=24
-MECSafetyApp - Received message from UEs at: 96.039750414467
+UESafetyApp::Received ACK and send to MEC at: 2.023
+UESafetyApp::Received ACK and send to MEC at: 2.023
+UESafetyApp::Received ACK and send to MEC at: 2.02425
+UESafetyApp::Received ACK and send to MEC at: 2.02425
+UESafetyApp::Received ACK and send to MEC at: 2.0245
+UESafetyApp::Received ACK and send to MEC at: 2.0245
+UESafetyApp::Received ACK and send to MEC at: 2.02475
+MECSafetyApp - Received message from UEs:881and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.025000303721
+MECSafetyApp - Received message from UEs:985and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.025000364521
+MECSafetyApp - Received message from UEs:1089and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.025000425321
+UESafetyApp::Received ACK and send to MEC at: 2.02525
+UESafetyApp::Received ACK and send to MEC at: 2.02575
+UESafetyApp::Received ACK and send to MEC at: 2.02575
+MECSafetyApp - Received message from UEs:1141and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.026250303721
+MECSafetyApp - Received message from UEs:1297and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.026250364521
+MECSafetyApp - Received message from UEs:725and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.026500303721
+UESafetyApp::Received ACK and send to MEC at: 2.02675
+MECSafetyApp - Received message from UEs:1973and the mecHost is: (omnetpp::cModule)mecHost2 id=115
+MECSafetyApp - Received message from UEs at: 2.027250414521
+MECSafetyApp - Received message from UEs:1037and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.028000303721
+MECSafetyApp - Received message from UEs:829and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.028250303721
+MECSafetyApp - Received message from UEs:1765and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.028750303721
+MECSafetyApp - Received message from UEs:1193and the mecHost is: (omnetpp::cModule)mecHost3 id=116
+MECSafetyApp - Received message from UEs at: 2.029250303721
+The migration of vehicle: 1765 started at: 71.530041582423
+The migration of vehicle: 725 started at: 77.530065393369
+The migration of vehicle: 1973 started at: 78.530099813535
+The migration of vehicle: 1089 started at: 81.530044934925
+The migration of vehicle: 1141 started at: 82.630116457164
+The migration of vehicle: 985 started at: 87.530049908545
+The migration of vehicle: 881 started at: 90.030040111417
+The migration of vehicle: 1193 started at: 97.130059653563
+The migration of vehicle: 829 started at: 97.430046734355
+The migration of vehicle: 1037 started at: 100.730043740807
+The migration of vehicle: 1297 started at: 101.630084228997
