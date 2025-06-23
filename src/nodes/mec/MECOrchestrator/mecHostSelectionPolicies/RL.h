@@ -23,6 +23,8 @@ class RL : public SelectionPolicyBase
         int user =0;
         int succ_user =0;
         double dist = 0;
+        double avgdist = 0;
+        double Load_Before[3];
     public:
         RL(MecOrchestrator* mecOrchestrator):SelectionPolicyBase(mecOrchestrator){}
         virtual ~RL();

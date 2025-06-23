@@ -28,6 +28,22 @@ using namespace std;
 std::ofstream CSVFile;
 
 
+double calculateVariance(const double arr[], int size) {
+    if (size == 0) return 0.0;
+
+    double sum = 0.0;
+    for (int i = 0; i < size; ++i)
+        sum += arr[i];
+
+    double mean = sum / size;
+
+    double variance = 0.0;
+    for (int i = 0; i < size; ++i)
+        variance += pow(arr[i] - mean, 2);
+
+    return variance / size;  // Use '/ (size - 1)' for sample variance
+}
+
 
 //Write in a csv file
 void writeToCSV(simtime_t time, std::string Type, double Vehicle_x, double Vehicle_y, double Speed, double DataRate,double Distance1,double Distance2,double Distance3, double Min_Distance, double Max_Distance, double MEC_Load1,double MEC_Load2, double MEC_Load3, double Min_Load, double Max_Load, double LBD,
@@ -212,6 +228,28 @@ double calculateFairness(const std::vector<std::tuple<cModule*, double, double, 
 
     return fairness;
 }
+
+
+double calculateFair(const std::vector<std::tuple<cModule*, double, double>>& MEC){
+    int K = MEC.size();
+    if (K == 0) return 0.0;  // Avoid division by zero
+
+    // Step 1: Compute the mean Load
+    double sumLoad = 0.0;
+    for (const auto& entry : MEC) {
+        sumLoad += std::get<1>(entry);  // Load is the 2nd element in the tuple
+    }
+
+    // Step 2: Compute the variance (LBD formula)
+    double sumLoad_sq = 0.0;
+    for (const auto& entry : MEC) {
+        sumLoad_sq += pow(std::get<1>(entry),2);  // Load is the 2nd element
+    }
+    double fairness = pow(sumLoad,2) / (K*sumLoad_sq);
+
+    return fairness;
+}
+
 double calculateMean(const std::vector<double>& values) {
     if (values.empty()) return 0.0;
     return std::accumulate(values.begin(), values.end(), 0.0) / values.size();

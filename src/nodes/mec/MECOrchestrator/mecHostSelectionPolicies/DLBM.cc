@@ -36,7 +36,7 @@ std::ofstream RsFile;
 std::ofstream UTsFile;
 std::ofstream Track;
 std::ofstream csvFile;
-
+std::ofstream costData;
 std::vector<double> pastLBDs; // Store the past LBD values globally
 std::vector<double> pastLoads;
 std::vector<double> pastDistances;
@@ -189,6 +189,33 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
                Flag =1;
            }
 
+    double fairness = calculateFair(MEC);
+
+    double minD = std::numeric_limits<double>::max(); // start with the highest possible value
+    double maxD = std::numeric_limits<double>::lowest(); // start with the lowest possible value
+
+    double avgLoad = 0;
+    double avgD = 0;
+    for (const auto& entry : MEC) {
+        double distance = std::get<2>(entry);
+        double L = std::get<1>(entry);
+        avgLoad+= L;
+        if (distance < minD) {
+            minD = distance;
+        }
+        if (distance > maxD) {
+            maxD = distance;
+        }
+    }
+    for (const auto& entry : MEC) {
+         double distance = std::get<2>(entry);
+         double dnorm = (distance - minD) / (maxD - minD);
+         avgD += dnorm;
+        }
+
+    avgD = avgD/3;
+    avgLoad= avgLoad/3;
+
     for (const auto& entry : MEC) {
             cModule* mecHost = std::get<0>(entry);
             double load = std::get<1>(entry);
@@ -211,20 +238,56 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
 
             // Compute normalized values
             double load_norm = (load - minLoad) / (maxLoad - minLoad);
-            double distance_norm = (distance - minDistance) / (maxDistance - minDistance);
 
+            double distance_norm_old = (distance - minDistance) / (maxDistance - minDistance);
+
+            double distance_norm = (distance - minD) / (maxD - minD);
+
+            double bettta = avgLoad / avgD;
             // Compute Cost Functions
-            double CF1 = alpha_ * load_norm + (1 - alpha_) * distance_norm;
+            double fairnessBias = 1.0 - load;
+
+            double CF = ((1 - fairness) * load) + (fairness * bettta * distance_norm ) - lamda_ * fairnessBias;
+            //double CF = (1 - fairness ) * load + (fairness) * distance_norm;
+
+
             double CF2 = betta_ * distance_norm + (1 - betta_) * load_norm;
 
+            costData.open("cost_log.csv", std::ios::app);
+
+            if (costData.is_open()) {
+                costData << std::fixed << std::setprecision(10);
+
+                static bool headerWritten = false;
+                if (!headerWritten) {
+                    costData << "Time,cost,fairness,load,distance,avgLoad,avgD, bettta\n";
+                    headerWritten = true;
+                }
+
+                costData << simTime() << ","
+                        << CF << ","
+                        << fairness << ","
+
+                        << load << ","
+
+                        << distance_norm << ","
+
+                        << avgLoad << ","
+                        << avgD << ","
+                        << bettta<< "\n";
+
+                costData.close();
+            } else {
+                EV << "Error: Could not open CSV file!" << endl;
+            }
             // Store results in bestHosts
-            bestHosts.push_back(std::make_tuple(mecHost, load, distance, CF1, CF2));
+            bestHosts.push_back(std::make_tuple(mecHost, load, distance, CF, CF2));
 
             RsFile.open("vector.txt", std::ios::app);
 
             if (RsFile.is_open()) {
                RsFile << std::fixed << std::setprecision(10);  // Ensures 10 decimal places
-               RsFile << "Time:" << simTime() << " / " <<"The mecHost: " << mecHost->getFullPath() << " has load: " << load << ", distance: " << distance << ", CF1: "<< CF1 << ", CF2: " << CF2 << std::endl;
+               RsFile << "Time:" << simTime() << " / " <<"The mecHost: " << mecHost->getFullPath() << " has load: " << load << ", distance: " << distance << ", CF: "<< CF << ", CF2: " << CF2 << std::endl;
                RsFile.close();
             }
         }
@@ -267,10 +330,10 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         RsFile.close();
     }
 
-    cModule* bestMecHost = nullptr;
+    //cModule* bestMecHost = nullptr;
 
 
-    if (LBD > LBDThreshold) {
+    //if (LBD > LBDThreshold) {
         //bestMecHost = minLoadIter->first;  // Select MEC host with the smallest load
 
         //Sort the MEChsots based on the Load-Based Cost Function CF1
@@ -288,9 +351,23 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         if (Track.is_open()) {
 
             Track << std::fixed << std::setprecision(10);  // Ensures 10 decimal places
-            Track << "Load Aware - Best Host is: " << bestMecHost << std::endl;
+            Track << "Best Host is: " << bestMecHost << ";" << "with Fairness: "<< fairness << std::endl;
 
             Track.close();
+        }
+        RsFile.open("Score.txt", std::ios::app);  // Open file for appending
+
+        if (RsFile.is_open()) {
+            RsFile << "The closest MEC Host is : " << bestMecHost << std::endl;
+            RsFile.close();
+        }
+        ResourceDescriptor resources = appDesc.getVirtualResources();
+        UTsFile.open("Util.txt", std::ios::app);  // Open file for appending
+        if (UTsFile.is_open()) {
+            UTsFile << "The : " << bestMecHost << " , "<< " CPU "  << resources.cpu << std::endl;
+            UTsFile << "The : " << bestMecHost << " , "<< " RAM "  << resources.ram << std::endl;
+            UTsFile << "The : " << bestMecHost << " , "<< " Disk "  << resources.disk << std::endl;
+            UTsFile.close();
         }
         //Save the data in the dataset
         /*std::string Type;
@@ -306,8 +383,8 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         writeToCSV(simTime(), Type, vehicleX, vehicleY, Speed, DataRate, bestDistance,Distance2, Distance3, minDistance, maxDistance, bestLoad,Load2, Load3, minLoad, maxLoad, LBD, C1, C2, bestMecHost, alpha_, betta_, lamda_);
 */
         return bestMecHost;
-    }
-    else{
+  //  }
+   /* else{
         cModule* closestMecHost = nullptr;
 
         //Sort the MEChsots based on the Distance-Based Cost Function CF2
@@ -367,7 +444,7 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
             Track.close();
         }
         //Add Data to the Dataset
-        /*std::string Type;
+        std::string Type;
         Type = "Distance Aware";
         double bestDistance = std::get<2>(bestHosts[0]);
         double Distance2 = std::get<2>(bestHosts[1]);
@@ -378,13 +455,14 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         double C1 = std::get<3>(bestHosts[0]);
         double C2 = std::get<4>(bestHosts[0]);
         writeToCSV(simTime(), Type, vehicleX, vehicleY, Speed, DataRate, bestDistance,Distance2, Distance3, minDistance, maxDistance, bestLoad,Load2, Load3, minLoad, maxLoad, LBD, C1, C2, closestMecHost, alpha_, betta_, lamda_);
-*/
+
         return closestMecHost;  // Return the closest MEC host
     }
+*/
 
-    cModule* mecHost = std::get<0>(bestHosts.front());
+  //  cModule* mecHost = std::get<0>(bestHosts.front());
 
-    return mecHost;
+   // return mecHost;
 
 
     }

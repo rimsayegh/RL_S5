@@ -43,6 +43,8 @@ std::vector<double> pastLBDs_; // Store the past LBD values globally
 std::vector<double> pastLoads_;
 std::vector<double> pastDistances_;
 
+double PreLoad= 0;
+
 
 RLCommHandler rlComm;  // single reusable instance
 
@@ -148,6 +150,9 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     std::map<int, cModule*> indexToMECMap;
 
+    double Load_After[3];
+
+
     int index = 0;
     indexToMECMap.clear();
     // Read Base Stations from BS.txt
@@ -196,7 +201,7 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     //EV << "VID: " << vid << ", Current MEC: " << mecName << ", Speed X: " << speed.first << ", Speed Y: " << speed.second << endl;
 
 
-
+    int k = 0;
     ///Save info about all MEC hosts ( name, Load, distance, resources)
     for (auto mecHost : mecOrchestrator_->mecHosts)
     {
@@ -210,7 +215,8 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
         //Calculate the Load and the Distance
         double load = vim->CalculateLoad();
-
+        Load_After[k]= load;
+        k++;
         //Distance
         double distance = 0;
 
@@ -248,6 +254,23 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     }
 
+    double minLoad = 0;
+    double maxLoad = 0;
+    double minDistance = 0;
+    double maxDistance = 0;
+    double load_norm = 0;
+    double distance_norm = 0;
+
+    if (!pastLoads_.empty()) {
+              // Compute min/max dynamically before each allocation
+              minLoad = *std::min_element(pastLoads_.begin(), pastLoads_.end());
+              maxLoad = *std::max_element(pastLoads_.begin(), pastLoads_.end());
+
+              minDistance = *std::min_element(pastDistances_.begin(), pastDistances_.end());
+              maxDistance = *std::max_element(pastDistances_.begin(), pastDistances_.end());
+
+              Flag =1;
+           }
 
     //Calculate the Load Balance degree
     double LBD = calculateLBD(MEC);
@@ -294,11 +317,20 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     //double load = 10;
     //double fairness = 0.5;
     double delay = 20.0;
+    double var_before = 0;
+    double var_after = 0;
+
     //double distance = 10.0;
     if (user >=1){
+        var_before= calculateVariance(Load_Before,3);
+        var_after= calculateVariance(Load_After,3);
+        std::cout << "Load_B: "<< Load_Before[0] << ";" << Load_Before[1] << ";" << Load_Before[2] << std::endl;
         //bool success = (allocation_successful && delay <= maxDelay);
-        rlComm.sendReward(user,delay, fairness, LBD, LBDThreshold, dist);
-        dist = 0;
+        rlComm.sendReward(user,avgdist, fairness, load_norm, LBDThreshold, distance_norm, var_before, var_after);
+        //dist = 0;
+        for (int i = 0; i < 3; ++i) {
+                Load_Before[i] = 0;
+            }
     }
 
     if (simulationShouldEnd()) {
@@ -318,13 +350,41 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     int response = rlComm.receiveAction(2000);  // wait max 2 s
 
     bestHost = indexToMECMap[response];
-
+    int j=0;
     for (const auto& mec : MEC) {
         cModule* host = std::get<0>(mec);
         std::string nam = host->getFullName();
         std::cout << "name: "<< nam << std::endl;
+
+        Load_Before[j]= std::get<1>(mec);
+
+        std::cout << "Load_Before: "<< Load_Before[j] << std::endl;
+        j++;
         if (host == bestHost) {
-            dist = std::get<2>(mec);
+            double Distance = std::get<2>(mec);
+             double PreL = std::get<1>(mec);
+
+            if (pastLoads_.empty()) {
+                //double minLoad = maxLoad = load;
+                //double minDistance = maxDistance = distance;
+                load_norm = 0;
+                distance_norm = 0;
+
+            }
+
+            if(maxLoad == minLoad){
+                maxLoad += 0.001;
+            }
+            if(maxDistance == minDistance){
+                maxDistance += 1;
+            }
+
+            // Compute normalized values
+            PreLoad = (PreL - minLoad) / (maxLoad - minLoad);
+            dist = (Distance - minDistance) / (maxDistance - minDistance);
+            double avdist = (minDistance + maxDistance)/2;
+            avgdist = (avdist - minDistance) / (maxDistance - minDistance);
+
             std::cout << "distance : "<< dist << std::endl;
         }
     }

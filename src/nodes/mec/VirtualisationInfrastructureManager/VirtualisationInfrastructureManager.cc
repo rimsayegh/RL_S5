@@ -17,12 +17,13 @@
 #include <iostream>
 #include <thread>  // For std::this_thread::sleep_for
 #include <chrono>
-
+#include <iomanip>
 Define_Module(VirtualisationInfrastructureManager);
 std::ofstream VFile;
 std::ofstream VIFile;
 std::ofstream VIRFile;
 std::ofstream SucFile;
+std::ofstream Tlog;
 VirtualisationInfrastructureManager::VirtualisationInfrastructureManager()
 {
     currentMEApps = 0;
@@ -797,6 +798,32 @@ double VirtualisationInfrastructureManager::calculateProcessingTime(int ueAppID,
         {
             currentSpeed = ueApp->second.resources.cpu *(maxCPU/allocatedCPU);
             time = numOfInstructions/(pow(10,6)*currentSpeed);
+            //L2s_ESME
+            Tlog.open("time_log.csv", std::ios::app);
+
+            if (Tlog.is_open()) {
+                Tlog << std::fixed << std::setprecision(10);
+
+                static bool headerWritten = false;
+                if (!headerWritten) {
+                    Tlog << "Time,currentSpeed,CPUrequired,maxCPU,allocatedCPU,nbInstructions,processingTime\n";
+                    headerWritten = true;
+                }
+
+                Tlog << simTime() << ","
+                        << currentSpeed << ","
+                        << ueApp->second.resources.cpu << ","
+                        << maxCPU << ","
+                        << allocatedCPU << ","
+                        << numOfInstructions <<","
+                        << time <<  "\n";
+
+                Tlog.close();
+            } else {
+                EV << "Error: Could not open CSV file!" << endl;
+            }
+
+            //L2s-ESME
         }
         else
         {

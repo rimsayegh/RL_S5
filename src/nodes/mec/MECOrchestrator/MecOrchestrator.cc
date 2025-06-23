@@ -178,7 +178,7 @@ void MecOrchestrator::handleMessage(cMessage *msg)
         {
             Done* meoMsg = check_and_cast<Done*>(msg);
             if(meoMsg->getSendD()){
-                SDone();
+                //SDone();    //Stop it in case of a heuristic algorithm
                 std::cout<<"SimTime Stop in orchestrator:"<< simTime()<<std::endl;
                 //RlPComm.sendDone();
 
@@ -689,7 +689,7 @@ bool MecOrchestrator::relocateMECApp(UALCMPMessage* msg){
             {
                 SuFile.open("success.txt", std::ios::app);
                 if (SuFile.is_open()) {
-                  SuFile << "True"<< std::endl;
+                  SuFile << "False"<< std::endl;
 
                   SuFile.close();
                }

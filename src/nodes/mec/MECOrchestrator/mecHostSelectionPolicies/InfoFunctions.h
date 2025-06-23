@@ -23,6 +23,8 @@ using namespace omnetpp;
 #include "common/binder/Binder.h"
 
 
+double calculateVariance(const double arr[], int size);
+
 void writeToCSV(simtime_t time, std::string Type, double Vehicle_x, double Vehicle_y, double Speed, double DataRate,double Distance1,double Distance2,double Distance3, double Min_Distance, double Max_Distance, double MEC_Load1,double MEC_Load2, double MEC_Load3, double Min_Load, double Max_Load, double LBD,
                 double CF1, double CF2, cModule* Best_MEC, double alpha, double betta, double lamda);
 
@@ -36,6 +38,8 @@ double calculateLoadBalancingDegree(const std::vector<std::tuple<cModule*, doubl
 double calculateLBD(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC);
 
 double calculateFairness(const std::vector<std::tuple<cModule*, double, double, double, double, double>>& MEC);
+
+double calculateFair(const std::vector<std::tuple<cModule*, double, double>>& MEC);
 
 double calculateMean(const std::vector<double>& values);
 

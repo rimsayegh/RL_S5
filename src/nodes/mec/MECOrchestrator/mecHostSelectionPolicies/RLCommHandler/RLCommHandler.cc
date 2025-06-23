@@ -12,6 +12,11 @@
 #include <fstream>
 #include <string>
 #include <algorithm>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+
+std::ofstream rewarddata;
 
 RLCommHandler::RLCommHandler()
     : context(1),
@@ -123,7 +128,7 @@ void RLCommHandler::sendReward(double lbd, double delay, double power, bool succ
     }
 }
 */
-
+/*
 void RLCommHandler::sendReward(int user, double delay, double fairness, bool LBD , double LBDThreshold, double distance) {
     const double maxLBD = 1.0;
     const double minLBD = 0;
@@ -181,10 +186,111 @@ void RLCommHandler::sendReward(int user, double delay, double fairness, bool LBD
         } else {
             std::cout << "Unexpected value in the first line: " << line << std::endl;
         }
-    /*}
-    else {
-       std::cout << "File is empty." << std::endl;
-    }*/
+
+
+        file.close();
+    } else {
+       std::cerr << "Failed to open success.txt" << std::endl;
+    }
+
+
+    ///
+    nlohmann::json rewardjson;
+    rewardjson["reward"] = reward;
+    rewardjson["success"] = success;
+
+    try {
+        std::string payload = rewardjson.dump();
+        zmq::message_t msg(payload.begin(), payload.end());
+        std::cout << "[ZMQ] Sending reward: " << payload << std::endl;
+        clientSocket.send(msg, zmq::send_flags::none);
+
+        zmq::message_t reply;
+        clientSocket.recv(reply);
+        std::string replyStr(static_cast<char*>(reply.data()), reply.size());
+        std::cout << "[ZMQ] Received ACK for reward: " << replyStr << std::endl;
+
+    } catch (const zmq::error_t& e) {
+        std::cerr << "[ZMQ Error] Failed to send reward: " << e.what() << std::endl;
+    }
+}*/
+
+/*
+void RLCommHandler::sendReward(int user, double avgdist, double fairness, bool PreLoad , double LBDThreshold, double distance, double var_before, double var_after) {
+
+    double alpha = 1, gamma = 2, delta = 1;
+
+    double reward = 0;
+    //check if it success or not !
+    int load_penalize = 0;
+    int dist_penalize = 0;
+    int fair_penalize = 0;
+
+    std::ifstream file("success.txt");
+    std::string line = "False";
+    bool success = false;
+    if (file.is_open()) {
+        //if (std::getline(file, line)) {
+           // Remove leading/trailing whitespace
+        int currentLine = 0;
+        while (std::getline(file, line)) {
+           std::cout << "line:"<< line << std::endl;
+           if (currentLine == user-1) {
+               // Remove whitespace
+               line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
+               //std::cout << "line:"<< line << std::endl;
+               break;
+           }
+           currentLine++;
+        }
+       line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
+       std::cout << "line:"<< line << std::endl;
+
+       rewarddata.open("reward_log.csv", std::ios::app);
+
+       if (rewarddata.is_open()) {
+           rewarddata << std::fixed << std::setprecision(10);
+
+           static bool headerWritten = false;
+           if (!headerWritten) {
+               rewarddata << "user,avgdist,fairness,PreLoad,PreDistance\n";
+               headerWritten = true;
+           }
+
+           rewarddata << user << ","
+                   << avgdist << ","
+                   << fairness << ","
+                   << PreLoad << ","
+                   << distance << "\n";
+
+           rewarddata.close();
+       }
+        if (line == "True") {
+           std::cout << "Successfully allocated." << std::endl;
+           success = true;
+           success_users ++;
+           if(PreLoad >= 0.6 ){
+               load_penalize = 1;
+           }
+           if(distance > avgdist){
+              dist_penalize = 1;
+           }
+           if(fairness < 0.5){
+              fair_penalize = 1;
+           }
+           reward = 20 - (alpha * load_penalize) - (gamma * dist_penalize) - (delta *fair_penalize); //I have to normalize it or use indicator function
+           std::cout << "line:"<< line << std::endl;
+
+        } else if (line == "False") {
+           std::cout << "Failed to be allocated." << std::endl;
+           success = false;
+           reward = -10;
+           std::cout << "line:"<< line << std::endl;
+
+        } else {
+            std::cout << "Unexpected value in the first line: " << line << std::endl;
+        }
+
 
         file.close();
     } else {
@@ -212,6 +318,107 @@ void RLCommHandler::sendReward(int user, double delay, double fairness, bool LBD
         std::cerr << "[ZMQ Error] Failed to send reward: " << e.what() << std::endl;
     }
 }
+*/
+
+void RLCommHandler::sendReward(int user, double avgdist, double fairness, bool PreLoad , double LBDThreshold, double distance, double var_before, double var_after) {
+
+    double alpha = 1, gamma = 2, delta = 1;
+
+    double reward = 0;
+    int M =3;
+    double S = (M*M)/(M-1);
+    double del = var_before - var_after;
+
+
+    std::ifstream file("success.txt");
+    std::string line = "False";
+    bool success = false;
+    if (file.is_open()) {
+        //if (std::getline(file, line)) {
+           // Remove leading/trailing whitespace
+        int currentLine = 0;
+        while (std::getline(file, line)) {
+           std::cout << "line:"<< line << std::endl;
+           if (currentLine == user-1) {
+               // Remove whitespace
+               line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
+               //std::cout << "line:"<< line << std::endl;
+               break;
+           }
+           currentLine++;
+        }
+       line.erase(std::remove_if(line.begin(), line.end(), ::isspace), line.end());
+       std::cout << "line:"<< line << std::endl;
+
+
+        if (line == "True") {
+           std::cout << "Successfully allocated." << std::endl;
+           success = true;
+           success_users ++;
+
+           double rew = S * del;
+           reward = 1 + std::clamp(rew, -1.0, 1.0);
+           //reward = 20 - (alpha * load_penalize) - (gamma * dist_penalize) - (delta *fair_penalize); //I have to normalize it or use indicator function
+           std::cout << "line:"<< line << std::endl;
+
+        } else if (line == "False") {
+           std::cout << "Failed to be allocated." << std::endl;
+           success = false;
+           reward = 0;
+           std::cout << "line:"<< line << std::endl;
+
+        } else {
+            std::cout << "Unexpected value in the first line: " << line << std::endl;
+        }
+
+
+        file.close();
+    } else {
+       std::cerr << "Failed to open success.txt" << std::endl;
+    }
+
+    rewarddata.open("reward_log.csv", std::ios::app);
+
+   if (rewarddata.is_open()) {
+      rewarddata << std::fixed << std::setprecision(10);
+
+      static bool headerWritten = false;
+      if (!headerWritten) {
+          rewarddata << "user, reward, var_before,var_after,S,delta\n";
+          headerWritten = true;
+      }
+
+      rewarddata << user << ","
+              << reward << ","
+              << var_before << ","
+              << var_after << ","
+              << S << ","
+              << del << "\n";
+
+      rewarddata.close();
+   }
+
+    ///
+    nlohmann::json rewardjson;
+    rewardjson["reward"] = reward;
+    rewardjson["success"] = success;
+
+    try {
+        std::string payload = rewardjson.dump();
+        zmq::message_t msg(payload.begin(), payload.end());
+        std::cout << "[ZMQ] Sending reward: " << payload << std::endl;
+        clientSocket.send(msg, zmq::send_flags::none);
+
+        zmq::message_t reply;
+        clientSocket.recv(reply);
+        std::string replyStr(static_cast<char*>(reply.data()), reply.size());
+        std::cout << "[ZMQ] Received ACK for reward: " << replyStr << std::endl;
+
+    } catch (const zmq::error_t& e) {
+        std::cerr << "[ZMQ Error] Failed to send reward: " << e.what() << std::endl;
+    }
+}
+
 void RLCommHandler::sendDone() {
     try {
         nlohmann::json doneMsg;
