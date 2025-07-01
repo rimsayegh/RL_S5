@@ -58,12 +58,12 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
     cModule* bestHost = nullptr;
     double maxCompositeScore = -1;
     std::vector<std::tuple<cModule*, double, double>> MEC;
-
+    std::vector<std::tuple<cModule*, double, double>> ALL;
     std::vector<std::tuple<cModule*, double, double, double, double>> bestHosts;
 
     // Read Base Stations from BS.txt
     auto baseStations = readBaseStations("BS.txt");
-
+    double ddiisstt = 0;
 
     // Read Vehicle coordinates from Vehicle.txt
     std::string line;
@@ -109,6 +109,20 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         ResourceDescriptor resources = appDesc.getVirtualResources();
         bool res = vim->isAllocable(resources.ram, resources.disk, resources.cpu);
         vim->PrintResources();
+        double LLOOAADD = vim->CalculateLoad();
+        std::string mecHostName = mecHost->getName();
+
+        for (const auto& baseStation : baseStations)
+        {
+           if (mecHostName == "mecHost" + baseStation.first.substr(2))
+           {
+               double bsX = baseStation.second.first;
+               double bsY = baseStation.second.second;
+               ddiisstt = CalculateDistance(vehicleX, vehicleY, bsX, bsY);
+               break;
+           }
+        }
+        ALL.push_back(std::make_tuple(mecHost, LLOOAADD, ddiisstt));
         if (!res)
         {
             continue;
@@ -189,14 +203,14 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
                Flag =1;
            }
 
-    double fairness = calculateFair(MEC);
+    double fairness = calculateFair(ALL);
 
     double minD = std::numeric_limits<double>::max(); // start with the highest possible value
     double maxD = std::numeric_limits<double>::lowest(); // start with the lowest possible value
 
     double avgLoad = 0;
     double avgD = 0;
-    for (const auto& entry : MEC) {
+    for (const auto& entry : ALL) {
         double distance = std::get<2>(entry);
         double L = std::get<1>(entry);
         avgLoad+= L;
@@ -207,20 +221,20 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
             maxD = distance;
         }
     }
-    for (const auto& entry : MEC) {
+    for (const auto& entry : ALL) {
          double distance = std::get<2>(entry);
          double dnorm = (distance - minD) / (maxD - minD);
          avgD += dnorm;
         }
 
-    avgD = avgD/3;
-    avgLoad= avgLoad/3;
+    avgD = avgD/ALL.size();
+    avgLoad= avgLoad/ALL.size();
 
     for (const auto& entry : MEC) {
             cModule* mecHost = std::get<0>(entry);
             double load = std::get<1>(entry);
             double distance = std::get<2>(entry);
-
+            std::cout << "MEC: "<< mecHost << std::endl;
             if (pastLoads.empty()) {
                 //double minLoad = maxLoad = load;
                 //double minDistance = maxDistance = distance;
@@ -260,11 +274,12 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
 
                 static bool headerWritten = false;
                 if (!headerWritten) {
-                    costData << "Time,cost,fairness,load,distance,avgLoad,avgD, bettta\n";
+                    costData << "Time,name,cost,fairness,load,distance,avgLoad,avgD, bettta, lambda, fairnessBias\n";
                     headerWritten = true;
                 }
 
                 costData << simTime() << ","
+                        << mecHost << ","
                         << CF << ","
                         << fairness << ","
 
@@ -274,8 +289,9 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
 
                         << avgLoad << ","
                         << avgD << ","
-                        << bettta<< "\n";
-
+                        << bettta<< ","
+                        << lamda_<< ","
+                        << fairnessBias<< "\n";
                 costData.close();
             } else {
                 EV << "Error: Could not open CSV file!" << endl;
@@ -351,7 +367,7 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         if (Track.is_open()) {
 
             Track << std::fixed << std::setprecision(10);  // Ensures 10 decimal places
-            Track << "Best Host is: " << bestMecHost << ";" << "with Fairness: "<< fairness << std::endl;
+            Track << "Time:" << simTime()<< ";" << "Best Host is: " << bestMecHost << ";" << "with Fairness: "<< fairness << std::endl;
 
             Track.close();
         }

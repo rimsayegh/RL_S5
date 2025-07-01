@@ -1,57 +1,43 @@
 The vehicle is entering :Yes
-Coordinates: [2358.28;1400]
-The vehicle is entering :23714
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.31;1400]
-The vehicle is entering :31339
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2357.36;1400]
+Coordinates: [2358.22;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2357.78;1400]
+Coordinates: [2357.3;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.32;1400]
+Coordinates: [2357.72;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.42;1400]
+Coordinates: [2359.36;1400]
+The vehicle is entering :4
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.55;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2358.6;1400]
-The vehicle is entering :1
+Coordinates: [2359.55;1400]
+The vehicle is entering :21951
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.61;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.83;1400]
-The vehicle is entering :1
+Coordinates: [2358.77;1400]
+The vehicle is entering :21951
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.03;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
+Coordinates: [2357.69;1400]
+The vehicle is entering :21951
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
@@ -59,7 +45,7 @@ return Notification Event
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2358.05;1400]
+Coordinates: [2357.99;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
@@ -69,77 +55,137 @@ status: Retrieved
 return Notification Event 
 status: Retrieved 
 return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.66;1400]
+The vehicle is entering :0
+status: Retrieved 
+return Notification Event 
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2358.51;1400]
-The vehicle is entering :23713
+Coordinates: [2357.05;1400]
+The vehicle is entering :2
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2357.67;1400]
+Coordinates: [2358.46;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2358.54;1400]
-The vehicle is entering :23713
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2359.2;1400]
+Coordinates: [2357.62;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2359.1;1400]
-The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2357.38;1400]
+Coordinates: [2359.15;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.33;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.44;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.66;1400]
+The vehicle is entering :1076160513
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2359.5;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
 Coordinates: [2358.49;1400]
-The vehicle is entering :23715
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.73;1400]
+The vehicle is entering :4
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
 return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.68;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.2;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.75;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.29;1400]
+The vehicle is entering :4
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.43;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.58;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2357.41;1400]
+The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
 Coordinates: [2357.71;1400]
-The vehicle is entering :23713
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
+The vehicle is entering :21951
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2358.54;1400]
+Coordinates: [2359.53;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.56;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.78;1400]
-The vehicle is entering :1
+Coordinates: [2359.63;1400]
+The vehicle is entering :21951
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
@@ -147,64 +193,14 @@ return Notification Event
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.68;1400]
-The vehicle is entering :23713
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2357.73;1400]
-The vehicle is entering :23713
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.8;1400]
-The vehicle is entering :23713
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2357.47;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.34;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2357.63;1400]
-The vehicle is entering :23713
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2357.45;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2359.58;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2359.68;1400]
+Coordinates: [2357.35;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
 return Notification Event 
-status: Retrieved 
-return Notification Event 
-status: Retrieved 
-return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2358.43;1400]
+Coordinates: [2358.39;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
@@ -222,38 +218,12 @@ status: Retrieved
 return Notification Event 
 status: Retrieved 
 return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2357.65;1400]
-The vehicle is entering :23715
+status: Retrieved 
+return Notification Event 
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.66;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.27;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.71;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2359.47;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.19;1400]
-The vehicle is entering :1
-status: Retrieved 
-return Notification Event 
-The vehicle is entering :Yes
-Coordinates: [2358.95;1400]
+Coordinates: [2357.6;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
@@ -262,6 +232,36 @@ Coordinates: [2359.62;1400]
 The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.22;1400]
+The vehicle is entering :21951
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2359.42;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.67;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.15;1400]
+The vehicle is entering :21951
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2358.91;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
+The vehicle is entering :Yes
+Coordinates: [2359.58;1400]
+The vehicle is entering :1
+status: Retrieved 
+return Notification Event 
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
@@ -269,8 +269,8 @@ return Notification Event
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2358.28;1400]
-The vehicle is entering :23713
+Coordinates: [2358.23;1400]
+The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 status: Retrieved 
@@ -284,8 +284,8 @@ return Notification Event
 status: Retrieved 
 return Notification Event 
 The vehicle is entering :Yes
-Coordinates: [2359.88;1400]
-The vehicle is entering :23714
+Coordinates: [2359.84;1400]
+The vehicle is entering :1
 status: Retrieved 
 return Notification Event 
 status: Retrieved 

@@ -390,8 +390,17 @@ cModule* RL::findBestMecHost(const ApplicationDescriptor& appDesc)
     }
     succ_user++;
     ////Send Reward
+    minDist = 0;
+    for (const auto& entry : MEC) {
+            double distance = std::get<2>(entry);
+            double L = std::get<1>(entry);
 
+            if (distance < minDist) {
+                minDist = distance;
+            }
 
+        }
+     minDist = (minDist - minDistance) / (maxDistance - minDistance);
     //}
     /*if (user >=5){
            //bool success = (allocation_successful && delay <= maxDelay);
