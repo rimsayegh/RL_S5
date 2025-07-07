@@ -346,139 +346,45 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         RsFile.close();
     }
 
-    //cModule* bestMecHost = nullptr;
+    //Sort the MEChsots based on the Load-Based Cost Function CF1
+    std::sort(bestHosts.begin(), bestHosts.end(), [](const auto& a, const auto& b) {
+        return std::get<3>(a) < std::get<3>(b);  // Compare CF1 (4th element)
+    });
+
+    // Retrieve the MEC host with the lowest CF1
+    cModule* bestMecHost = std::get<0>(bestHosts.front());
 
 
-    //if (LBD > LBDThreshold) {
-        //bestMecHost = minLoadIter->first;  // Select MEC host with the smallest load
+    auto end = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double, std::milli> duration_ms = end - start;
 
-        //Sort the MEChsots based on the Load-Based Cost Function CF1
-        std::sort(bestHosts.begin(), bestHosts.end(), [](const auto& a, const auto& b) {
-            return std::get<3>(a) < std::get<3>(b);  // Compare CF1 (4th element)
-        });
+    removeFirstLineFromFile("Vehicle.txt");
 
-        // Retrieve the MEC host with the lowest CF1
-        cModule* bestMecHost = std::get<0>(bestHosts.front());
+    Track.open("Track.txt", std::ios::app);
 
-        removeFirstLineFromFile("Vehicle.txt");
+    if (Track.is_open()) {
 
-        Track.open("Track.txt", std::ios::app);
+        Track << std::fixed << std::setprecision(10);  // Ensures 10 decimal places
+        Track << "Time:" << simTime()<< ";" << "Best Host is: " << bestMecHost << ";" << "with Fairness: "<< fairness << ";" << " Selection took: " << duration_ms.count()  << std::endl;
 
-        if (Track.is_open()) {
-
-            Track << std::fixed << std::setprecision(10);  // Ensures 10 decimal places
-            Track << "Time:" << simTime()<< ";" << "Best Host is: " << bestMecHost << ";" << "with Fairness: "<< fairness << std::endl;
-
-            Track.close();
-        }
-        RsFile.open("Score.txt", std::ios::app);  // Open file for appending
-
-        if (RsFile.is_open()) {
-            RsFile << "The closest MEC Host is : " << bestMecHost << std::endl;
-            RsFile.close();
-        }
-        ResourceDescriptor resources = appDesc.getVirtualResources();
-        UTsFile.open("Util.txt", std::ios::app);  // Open file for appending
-        if (UTsFile.is_open()) {
-            UTsFile << "The : " << bestMecHost << " , "<< " CPU "  << resources.cpu << std::endl;
-            UTsFile << "The : " << bestMecHost << " , "<< " RAM "  << resources.ram << std::endl;
-            UTsFile << "The : " << bestMecHost << " , "<< " Disk "  << resources.disk << std::endl;
-            UTsFile.close();
-        }
-        //Save the data in the dataset
-        /*std::string Type;
-        Type = "Load Aware";
-        double bestDistance = std::get<2>(bestHosts[0]);
-        double Distance2 = std::get<2>(bestHosts[1]);
-        double Distance3 = std::get<2>(bestHosts[2]);
-        double bestLoad = std::get<1>(bestHosts[0]);
-        double Load2 = std::get<1>(bestHosts[1]);
-        double Load3 = std::get<1>(bestHosts[2]);
-        double C1 = std::get<3>(bestHosts[0]);
-        double C2 = std::get<4>(bestHosts[0]);
-        writeToCSV(simTime(), Type, vehicleX, vehicleY, Speed, DataRate, bestDistance,Distance2, Distance3, minDistance, maxDistance, bestLoad,Load2, Load3, minLoad, maxLoad, LBD, C1, C2, bestMecHost, alpha_, betta_, lamda_);
-*/
-        return bestMecHost;
-  //  }
-   /* else{
-        cModule* closestMecHost = nullptr;
-
-        //Sort the MEChsots based on the Distance-Based Cost Function CF2
-        std::sort(bestHosts.begin(), bestHosts.end(), [](const auto& a, const auto& b) {
-            return std::get<4>(a) < std::get<4>(b);  // Compare CF2 (5th element)
-        });
-
-        // Retrieve the MEC host with the lowest CF2
-        closestMecHost = std::get<0>(bestHosts.front());
-
-
-
-
-        // Delete first row from Vehicle.txt
-        removeFirstLineFromFile("Vehicle.txt");
-
-
-        // Log the minimum distance
-        RsFile.open("Score.txt", std::ios::app);
-        if (RsFile.is_open()) {
-            RsFile << "The minimum distance between vehicle and MEC host is : " << std::get<2>(bestHosts.front()) << " units" << std::endl;
-            RsFile.close();
-        }
-
-        auto end = std::chrono::high_resolution_clock::now();
-        long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-
-        RsFile.open("Score.txt", std::ios::app);
-        if (RsFile.is_open()) {
-            RsFile << "The relocation duration is : " << duration << "ms" << std::endl;
-            RsFile.close();
-        }
-
-        RsFile.open("Score.txt", std::ios::app);  // Open file for appending
-
-        if (RsFile.is_open()) {
-            RsFile << "The closest MEC Host is : " << closestMecHost << std::endl;
-            RsFile.close();
-        }
-        ResourceDescriptor resources = appDesc.getVirtualResources();
-        UTsFile.open("Util.txt", std::ios::app);  // Open file for appending
-        if (UTsFile.is_open()) {
-            UTsFile << "The : " << closestMecHost << " , "<< " CPU "  << resources.cpu << std::endl;
-            UTsFile << "The : " << closestMecHost << " , "<< " RAM "  << resources.ram << std::endl;
-            UTsFile << "The : " << closestMecHost << " , "<< " Disk "  << resources.disk << std::endl;
-            UTsFile.close();
-        }
-        //VirtualisationInfrastructureManager* vim = check_and_cast<VirtualisationInfrastructureManager*>(closestMecHost->getSubmodule("vim"));
-       // vim->PrintResources();
-        Track.open("Track.txt", std::ios::app);  // Open file for appending
-
-        if (Track.is_open()) {
-
-            Track << std::fixed << std::setprecision(10);  // Ensures 10 decimal places
-            Track << "Distance Aware - Best Host is: " << closestMecHost << std::endl;
-
-            Track.close();
-        }
-        //Add Data to the Dataset
-        std::string Type;
-        Type = "Distance Aware";
-        double bestDistance = std::get<2>(bestHosts[0]);
-        double Distance2 = std::get<2>(bestHosts[1]);
-        double Distance3 = std::get<2>(bestHosts[2]);
-        double bestLoad = std::get<1>(bestHosts[0]);
-        double Load2 = std::get<1>(bestHosts[1]);
-        double Load3 = std::get<1>(bestHosts[2]);
-        double C1 = std::get<3>(bestHosts[0]);
-        double C2 = std::get<4>(bestHosts[0]);
-        writeToCSV(simTime(), Type, vehicleX, vehicleY, Speed, DataRate, bestDistance,Distance2, Distance3, minDistance, maxDistance, bestLoad,Load2, Load3, minLoad, maxLoad, LBD, C1, C2, closestMecHost, alpha_, betta_, lamda_);
-
-        return closestMecHost;  // Return the closest MEC host
+        Track.close();
     }
-*/
+    RsFile.open("Score.txt", std::ios::app);  // Open file for appending
 
-  //  cModule* mecHost = std::get<0>(bestHosts.front());
+    if (RsFile.is_open()) {
+        RsFile << "The closest MEC Host is : " << bestMecHost << std::endl;
+        RsFile.close();
+    }
+    ResourceDescriptor resources = appDesc.getVirtualResources();
+    UTsFile.open("Util.txt", std::ios::app);  // Open file for appending
+    if (UTsFile.is_open()) {
+        UTsFile << "The : " << bestMecHost << " , "<< " CPU "  << resources.cpu << std::endl;
+        UTsFile << "The : " << bestMecHost << " , "<< " RAM "  << resources.ram << std::endl;
+        UTsFile << "The : " << bestMecHost << " , "<< " Disk "  << resources.disk << std::endl;
+        UTsFile.close();
+    }
 
-   // return mecHost;
+    return bestMecHost;
 
 
     }

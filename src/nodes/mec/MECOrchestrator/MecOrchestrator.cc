@@ -504,6 +504,7 @@ void MecOrchestrator::stopMECApp(UALCMPMessage* msg){
          //meAppMap.erase(3);
          mecoMsg->setSuccess(true);
 
+
          OFile.open("output.txt", std::ios::app);
 
          if (OFile.is_open()) {
@@ -516,7 +517,7 @@ void MecOrchestrator::stopMECApp(UALCMPMessage* msg){
          EV << "MecOrchestrator::stopMECApp - mec Application ["<< meAppMap[contextId].mecUeAppID << "] not removed"<< endl;
          mecoMsg->setSuccess(false);
      }
-
+    take(mecoMsg); //teeeesssstttttt(2/7/2025)
     double processingTime = terminationTime;
     scheduleAt(simTime() + processingTime, mecoMsg);
 
@@ -667,7 +668,7 @@ bool MecOrchestrator::relocateMECApp(UALCMPMessage* msg){
 
          processingTime += 5;
          std::cout<<"Happen 3: "<< simTime() <<std::endl;
-         take(msg);
+         //take(msg);
          scheduleAt(simTime() + processingTime, msg);
          std::cout<<"Happen 4: "<< simTime() <<std::endl;
          delete appInfo;
