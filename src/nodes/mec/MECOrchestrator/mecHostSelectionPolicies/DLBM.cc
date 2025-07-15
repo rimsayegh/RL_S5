@@ -56,6 +56,7 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
 {
     auto start = std::chrono::high_resolution_clock::now();
     cModule* bestHost = nullptr;
+    cModule* AnyHost = nullptr;
     double maxCompositeScore = -1;
     std::vector<std::tuple<cModule*, double, double>> MEC;
     std::vector<std::tuple<cModule*, double, double>> ALL;
@@ -104,7 +105,7 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
 
     for (auto mecHost : mecOrchestrator_->mecHosts)
     {
-
+        AnyHost = mecHost;
         VirtualisationInfrastructureManager* vim = check_and_cast<VirtualisationInfrastructureManager*>(mecHost->getSubmodule("vim"));
         ResourceDescriptor resources = appDesc.getVirtualResources();
         bool res = vim->isAllocable(resources.ram, resources.disk, resources.cpu);
@@ -384,6 +385,9 @@ cModule* DLBM::findBestMecHost(const ApplicationDescriptor& appDesc)
         UTsFile.close();
     }
 
+    if (bestMecHost ==nullptr){
+        bestMecHost = AnyHost;
+    }
     return bestMecHost;
 
 

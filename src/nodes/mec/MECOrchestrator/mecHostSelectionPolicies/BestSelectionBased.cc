@@ -25,7 +25,7 @@
 
 std::ofstream RFile;
 std::ofstream UTFile;
-
+std::ofstream AT;
 // Function to calculate Euclidean distance between two points
 inline double calculateDistance(double x1, double y1, double x2, double y2)
 {
@@ -189,8 +189,10 @@ cModule* BestSelectionBased::findBestMecHost(const ApplicationDescriptor& appDes
         }
 
         auto end = std::chrono::high_resolution_clock::now();
-        long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        //long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        std::chrono::duration<double, std::milli> duration_ms = end - start;
 
+        /*
         RFile.open("Score.txt", std::ios::app);  // Open file for appending
         if (RFile.is_open()) {
             RFile << "The relocation duration is : " << duration << "ms" << std::endl;
@@ -202,7 +204,7 @@ cModule* BestSelectionBased::findBestMecHost(const ApplicationDescriptor& appDes
         if (RFile.is_open()) {
             RFile << "The closest MEC Host is : " << closestMecHost << std::endl;
             RFile.close();
-        }
+        }*/
         ResourceDescriptor resources = appDesc.getVirtualResources();
         UTFile.open("Util.txt", std::ios::app);  // Open file for appending
         if (UTFile.is_open()) {
@@ -211,6 +213,16 @@ cModule* BestSelectionBased::findBestMecHost(const ApplicationDescriptor& appDes
             UTFile << "The : " << closestMecHost << " , "<< " Disk "  << resources.disk << std::endl;
             UTFile.close();
         }
+
+       AT.open("Track.txt", std::ios::app);
+
+       if (AT.is_open()) {
+
+           AT << std::fixed << std::setprecision(10);  // Ensures 10 decimal places
+           AT << "Time:" << simTime()<< ";" << "Best Host is: " << closestMecHost << ";" << " Selection took: " << duration_ms.count()  << std::endl;
+
+           AT.close();
+       }
         //VirtualisationInfrastructureManager* vim = check_and_cast<VirtualisationInfrastructureManager*>(closestMecHost->getSubmodule("vim"));
        // vim->PrintResources();
         return closestMecHost;  // Return the closest MEC host

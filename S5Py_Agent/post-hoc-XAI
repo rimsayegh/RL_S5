@@ -1,10 +1,80 @@
 import shap
 import numpy as np
 import copy
+import pandas as pd
+import torch
+from torch import nn, optim
+from torch.nn import functional as F
+from torchvision import datasets, transforms
+
+import shap
+import numpy as np
+import ast  # To safely parse strings that look like lists
+import sys
+from stable_baselines3.common.callbacks import CallbackList
+from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize, VecMonitor
+from stable_baselines3.common.evaluation import evaluate_policy
+from stable_baselines3.common.vec_env import VecNormalize
+
+#from sb3_contrib.common.maskable.utils import ActionMasker
+from sb3_contrib.common.wrappers import ActionMasker
+from sb3_contrib import MaskablePPO
+from pathlib import Path
+
+from S5Py_Agent.Optuna_SB3 import Simu5GEnv  
+sys.path.append("/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G")
+
+model_path = "/home/rim/Documents/RL_Results/best_model_ppo_simu5g.zip"
+XGB_path = "/home/rim/Documents/RL_Results/data_ep200.pkl"
 
 
+model = MaskablePPO.load(model_path)
+model.policy
+
+# Load CSV
+df = pd.read_csv("/home/rim/Documents/RL_Results/converted_data.csv")  # replace with actual path
+
+# Parse the stringified observation lists into actual lists
+X_bg = df["obs"].apply(ast.literal_eval).to_list()
+
+# Convert to numpy array (required by SHAP)
+X_bg = np.array(X_bg, dtype=np.float32)
+
+print("Shape of background dataset:", X_bg.shape)
+
+
+# Convert background data to tensor
+X_tensor = torch.tensor(X_bg, dtype=torch.float32)
+
+# Extract PyTorch model
+policy_net = model.policy.mlp_extractor.policy_net  # You can also use model.policy if appropriate
+
+# Wrap the model for SHAP
+def model_forward(x):
+    with torch.no_grad():
+        logits = policy_net(x)
+        return logits
+
+# Use SHAP
+explainer = shap.DeepExplainer(model_forward, X_tensor[:100])  # Use a subset for background
+shap_values = explainer.shap_values(X_tensor[:10])  # Analyze a small batch first
+
+# Display SHAP values
+shap.summary_plot(shap_values, features=X_tensor[:10].numpy())
+
+
+
+
+
+
+
+
+
+
+"""
 def evaluate_model_performance(model, X):
-    """Compute average Q-value or policy confidence on dataset X."""
+    #Compute average Q-value or policy confidence on dataset X.
     q_values = model.predict(X)  # Assume q_values shape = (num_samples, num_actions)
     max_q = np.max(q_values, axis=1)
     return np.mean(max_q)
@@ -12,6 +82,7 @@ def evaluate_model_performance(model, X):
 
 def iterative_shap_feature_selection(model, X, X_bg, delta):
     """
+"""
     Post-hoc SHAP-based Feature Selection
     Args:
         model: Trained DRL model (only one agent)
@@ -21,6 +92,7 @@ def iterative_shap_feature_selection(model, X, X_bg, delta):
     Returns:
         selected_features: List of indices of retained features
     """
+""""
     explainer = shap.DeepExplainer(model, X_bg)
     shap_values = explainer.shap_values(X)[0]  # Get SHAP matrix S (n_samples x n_features)
 
@@ -48,3 +120,4 @@ def iterative_shap_feature_selection(model, X, X_bg, delta):
     # Final fallback
     retained = ranked_features[:-1]
     return list(retained)
+"""

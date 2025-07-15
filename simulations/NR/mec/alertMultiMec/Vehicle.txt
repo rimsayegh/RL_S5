@@ -1,3 +1,0 @@
-Coordinates: [2369.14;1400]
-Coordinates: [2367.94;1400]
-Coordinates: [2369.1;1400]
