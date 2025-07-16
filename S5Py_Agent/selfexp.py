@@ -92,7 +92,7 @@ def zmq_communication():
     context.term()
 
 
-def manage_simulation_logs(files_to_manage, episode_num, log_root="/home/rim/Documents/ITC_Extension/DLBM/lambda 0/50UEs"):
+def manage_simulation_logs(files_to_manage, episode_num, log_root="/home/rim/Documents/ITC_Extension/DLBM/MATM/40UEs"):
         ep_dir = os.path.join(log_root, f"ep_{episode_num}")
         os.makedirs(ep_dir, exist_ok=True)
         os.remove("/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/.cmdenv-log")
