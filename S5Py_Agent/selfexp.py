@@ -92,7 +92,7 @@ def zmq_communication():
     context.term()
 
 
-def manage_simulation_logs(files_to_manage, episode_num, log_root="/home/rim/Documents/ITC_Extension/DLBM/MATM/40UEs"):
+def manage_simulation_logs(files_to_manage, episode_num, log_root="/home/rim/Documents/ITC_Extension/Compare_RL/MATM/50UEs"):
         ep_dir = os.path.join(log_root, f"ep_{episode_num}")
         os.makedirs(ep_dir, exist_ok=True)
         os.remove("/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/.cmdenv-log")
@@ -136,8 +136,8 @@ for run_id in range(1, num_runs + 1):  # Try one first, then increase
     print("✅ Simulation completed.")
 
     # 4. Save outputs
-    run_folder = os.path.join(save_dir, f"run_{run_id}")
-    os.makedirs(run_folder, exist_ok=True)
+    #run_folder = os.path.join(save_dir, f"run_{run_id}")
+    #os.makedirs(run_folder, exist_ok=True)
 
     manage_simulation_logs(files_to_manage=result_files, episode_num=run_id)
 
