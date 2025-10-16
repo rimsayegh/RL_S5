@@ -689,7 +689,7 @@ void UESafetyApp::sendDataPacket(simtime_t interReqTime) {
     alert2->setIDframe(iDframe_);
 
     //string name = par("name").stringValue();
-    int payload;
+    double payload;
     payload = exponentialGenerator(1.0 / 40000);
 
     payload = (payload>65527)? 65527:payload;

@@ -668,7 +668,7 @@ bool MecOrchestrator::relocateMECApp(UALCMPMessage* msg){
 
          processingTime += 5;
          std::cout<<"Happen 3: "<< simTime() <<std::endl;
-         //take(msg);
+         take(msg);
          scheduleAt(simTime() + processingTime, msg);
          std::cout<<"Happen 4: "<< simTime() <<std::endl;
          delete appInfo;

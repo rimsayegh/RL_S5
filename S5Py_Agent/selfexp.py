@@ -45,6 +45,7 @@ result_files = [
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Vehicle.txt",
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Vinfo.txt",
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Enter.txt",
+            "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Headway.txt",
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Interruption.txt",
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/Migrate.txt",
             "/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/device.txt",
@@ -61,7 +62,7 @@ result_files = [
         
         ]
 # --- CONTROL ---
-num_runs = 10
+num_runs = 3
 # Ports
 ZMQ_PORT = "5560"
 
@@ -92,7 +93,7 @@ def zmq_communication():
     context.term()
 
 
-def manage_simulation_logs(files_to_manage, episode_num, log_root="/home/rim/Documents/ITC_Extension/Compare_RL/MATM/50UEs"):
+def manage_simulation_logs(files_to_manage, episode_num, log_root="/home/rim/Documents/ITC_Extension/Compare_RL/MATM/120UEs"):
         ep_dir = os.path.join(log_root, f"ep_{episode_num}")
         os.makedirs(ep_dir, exist_ok=True)
         os.remove("/home/rim/Downloads/omnetpp-6.0.1-linux-x86_64/omnetpp-6.0.1/Simu5G/simulations/NR/mec/alertMultiMec/.cmdenv-log")

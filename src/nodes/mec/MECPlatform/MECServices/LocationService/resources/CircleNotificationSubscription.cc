@@ -22,6 +22,7 @@
 using namespace omnetpp;
 
 std::ofstream EnFile;
+std::ofstream HFile;
 std::ofstream VeFile;
 
 CircleNotificationSubscription::CircleNotificationSubscription()
@@ -432,6 +433,15 @@ EventNotification* CircleNotificationSubscription::handleSubscription()
                      EnFile << "The vehicle is entering :"<< count << std::endl;
                      EnFile.close();
                  }
+
+
+                 HFile.open("Headway.txt", std::ios::app);  // Open file for appending
+
+                 if (HFile.is_open()) {
+                     HFile << "Enter:"<< isEnter << ";" << simTime() << std::endl;
+                     HFile.close();
+                 }
+
 
                  VeFile.open("Vehicle.txt", std::ios::app);  // Open file for appending
 
