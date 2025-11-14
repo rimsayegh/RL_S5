@@ -348,3 +348,263 @@ Send Create Context ACK, the contextId is: -152442555and the RequestId is:85
 UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4025
 UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4026
 UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4020
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost1 id=134
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost2 id=135
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost3 id=136
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost1 id=134
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost2 id=135
+Simulation started at 0
+The location service is in the mecHost: (omnetpp::cModule)mecHost3 id=136
+The request Id in the Orchestrator is : 0
+The ueAppID in the Orchestrator- StartMecApp- is : 1005
+The request Id in the Orchestrator is : 1
+The ueAppID in the Orchestrator- StartMecApp- is : 1057
+The request Id in the Orchestrator is : 2
+The ueAppID in the Orchestrator- StartMecApp- is : 2149
+The request Id in the Orchestrator is : 3
+The ueAppID in the Orchestrator- StartMecApp- is : 5113
+The request Id in the Orchestrator is : 4
+The ueAppID in the Orchestrator- StartMecApp- is : 3865
+The request Id in the Orchestrator is : 5
+The ueAppID in the Orchestrator- StartMecApp- is : 1473
+Send Create Context ACK, the contextId is: -429459296and the RequestId is:0
+Send Create Context ACK, the contextId is: -429459295and the RequestId is:1
+The request Id in the Orchestrator is : 6
+The ueAppID in the Orchestrator- StartMecApp- is : 2721
+The request Id in the Orchestrator is : 7
+The ueAppID in the Orchestrator- StartMecApp- is : 5529
+The request Id in the Orchestrator is : 8
+The ueAppID in the Orchestrator- StartMecApp- is : 4957
+The request Id in the Orchestrator is : 9
+The ueAppID in the Orchestrator- StartMecApp- is : 4021
+The request Id in the Orchestrator is : 10
+The ueAppID in the Orchestrator- StartMecApp- is : 1213
+The request Id in the Orchestrator is : 11
+The ueAppID in the Orchestrator- StartMecApp- is : 4229
+The request Id in the Orchestrator is : 12
+The ueAppID in the Orchestrator- StartMecApp- is : 1369
+The request Id in the Orchestrator is : 13
+The ueAppID in the Orchestrator- StartMecApp- is : 797
+Send Create Context ACK, the contextId is: -429459294and the RequestId is:2
+The request Id in the Orchestrator is : 14
+The ueAppID in the Orchestrator- StartMecApp- is : 4177
+Send Create Context ACK, the contextId is: -429459293and the RequestId is:3
+The request Id in the Orchestrator is : 15
+The ueAppID in the Orchestrator- StartMecApp- is : 1161
+Send Create Context ACK, the contextId is: -429459292and the RequestId is:4
+Send Create Context ACK, the contextId is: -429459291and the RequestId is:5
+The request Id in the Orchestrator is : 16
+The ueAppID in the Orchestrator- StartMecApp- is : 6153
+The request Id in the Orchestrator is : 17
+The ueAppID in the Orchestrator- StartMecApp- is : 2773
+The request Id in the Orchestrator is : 18
+The ueAppID in the Orchestrator- StartMecApp- is : 6205
+The request Id in the Orchestrator is : 19
+The ueAppID in the Orchestrator- StartMecApp- is : 2253
+The request Id in the Orchestrator is : 20
+The ueAppID in the Orchestrator- StartMecApp- is : 4593
+The request Id in the Orchestrator is : 21
+The ueAppID in the Orchestrator- StartMecApp- is : 1525
+Send Create Context ACK, the contextId is: -429459290and the RequestId is:6
+The request Id in the Orchestrator is : 22
+The ueAppID in the Orchestrator- StartMecApp- is : 4645
+The request Id in the Orchestrator is : 23
+The ueAppID in the Orchestrator- StartMecApp- is : 1577
+The request Id in the Orchestrator is : 24
+The ueAppID in the Orchestrator- StartMecApp- is : 4697
+The request Id in the Orchestrator is : 25
+The ueAppID in the Orchestrator- StartMecApp- is : 1681
+Send Create Context ACK, the contextId is: -429459289and the RequestId is:7
+Send Create Context ACK, the contextId is: -429459288and the RequestId is:8
+The request Id in the Orchestrator is : 26
+The ueAppID in the Orchestrator- StartMecApp- is : 6829
+The request Id in the Orchestrator is : 27
+The ueAppID in the Orchestrator- StartMecApp- is : 3293
+Send Create Context ACK, the contextId is: -429459287and the RequestId is:9
+Send Create Context ACK, the contextId is: -429459286and the RequestId is:10
+Send Create Context ACK, the contextId is: -429459285and the RequestId is:11
+Send Create Context ACK, the contextId is: -429459284and the RequestId is:12
+Send Create Context ACK, the contextId is: -429459283and the RequestId is:13
+The request Id in the Orchestrator is : 28
+The ueAppID in the Orchestrator- StartMecApp- is : 6621
+Send Create Context ACK, the contextId is: -429459282and the RequestId is:14
+Send Create Context ACK, the contextId is: -429459281and the RequestId is:15
+The request Id in the Orchestrator is : 29
+The ueAppID in the Orchestrator- StartMecApp- is : 5217
+The request Id in the Orchestrator is : 30
+The ueAppID in the Orchestrator- StartMecApp- is : 2201
+The request Id in the Orchestrator is : 31
+The ueAppID in the Orchestrator- StartMecApp- is : 5425
+The request Id in the Orchestrator is : 32
+The ueAppID in the Orchestrator- StartMecApp- is : 2305
+The request Id in the Orchestrator is : 33
+The ueAppID in the Orchestrator- StartMecApp- is : 5633
+Send Create Context ACK, the contextId is: -429459280and the RequestId is:16
+Send Create Context ACK, the contextId is: -429459279and the RequestId is:17
+Send Create Context ACK, the contextId is: -429459278and the RequestId is:18
+Send Create Context ACK, the contextId is: -429459277and the RequestId is:19
+Send Create Context ACK, the contextId is: -429459276and the RequestId is:20
+The request Id in the Orchestrator is : 34
+The ueAppID in the Orchestrator- StartMecApp- is : 3397
+Send Create Context ACK, the contextId is: -429459275and the RequestId is:21
+Send Create Context ACK, the contextId is: -429459274and the RequestId is:22
+Send Create Context ACK, the contextId is: -429459273and the RequestId is:23
+Send Create Context ACK, the contextId is: -429459272and the RequestId is:24
+Send Create Context ACK, the contextId is: -429459271and the RequestId is:25
+The request Id in the Orchestrator is : 35
+The ueAppID in the Orchestrator- StartMecApp- is : 6049
+The request Id in the Orchestrator is : 36
+The ueAppID in the Orchestrator- StartMecApp- is : 2617
+The request Id in the Orchestrator is : 37
+The ueAppID in the Orchestrator- StartMecApp- is : 6361
+The request Id in the Orchestrator is : 38
+The ueAppID in the Orchestrator- StartMecApp- is : 2669
+Send Create Context ACK, the contextId is: -429459270and the RequestId is:26
+Send Create Context ACK, the contextId is: -429459269and the RequestId is:27
+The request Id in the Orchestrator is : 39
+The ueAppID in the Orchestrator- StartMecApp- is : 5685
+The request Id in the Orchestrator is : 40
+The ueAppID in the Orchestrator- StartMecApp- is : 2409
+The request Id in the Orchestrator is : 41
+The ueAppID in the Orchestrator- StartMecApp- is : 5009
+Send Create Context ACK, the contextId is: -429459268and the RequestId is:28
+The request Id in the Orchestrator is : 42
+The ueAppID in the Orchestrator- StartMecApp- is : 5165
+Send Create Context ACK, the contextId is: -429459267and the RequestId is:29
+Send Create Context ACK, the contextId is: -429459266and the RequestId is:30
+Send Create Context ACK, the contextId is: -429459265and the RequestId is:31
+Send Create Context ACK, the contextId is: -429459264and the RequestId is:32
+Send Create Context ACK, the contextId is: -429459263and the RequestId is:33
+The request Id in the Orchestrator is : 43
+The ueAppID in the Orchestrator- StartMecApp- is : 3033
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4001
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4001
+Send Create Context ACK, the contextId is: -429459262and the RequestId is:34
+The request Id in the Orchestrator is : 44
+The ueAppID in the Orchestrator- StartMecApp- is : 2825
+Send Create Context ACK, the contextId is: -429459261and the RequestId is:35
+Send Create Context ACK, the contextId is: -429459260and the RequestId is:36
+Send Create Context ACK, the contextId is: -429459259and the RequestId is:37
+Send Create Context ACK, the contextId is: -429459258and the RequestId is:38
+Send Create Context ACK, the contextId is: -429459257and the RequestId is:39
+Send Create Context ACK, the contextId is: -429459256and the RequestId is:40
+The request Id in the Orchestrator is : 45
+The ueAppID in the Orchestrator- StartMecApp- is : 3761
+Send Create Context ACK, the contextId is: -429459255and the RequestId is:41
+Send Create Context ACK, the contextId is: -429459254and the RequestId is:42
+The request Id in the Orchestrator is : 46
+The ueAppID in the Orchestrator- StartMecApp- is : 2929
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4003
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4003
+Send Create Context ACK, the contextId is: -429459253and the RequestId is:43
+Send Create Context ACK, the contextId is: -429459252and the RequestId is:44
+The request Id in the Orchestrator is : 47
+The ueAppID in the Orchestrator- StartMecApp- is : 3605
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4002
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4005
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4002
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4006
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4007
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4005
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4006
+Send Create Context ACK, the contextId is: -429459251and the RequestId is:45
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4007
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4008
+Send Create Context ACK, the contextId is: -429459250and the RequestId is:46
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4008
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4004
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4009
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4010
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4004
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4012
+Send Create Context ACK, the contextId is: -429459249and the RequestId is:47
+The request Id in the Orchestrator is : 48
+The ueAppID in the Orchestrator- StartMecApp- is : 6881
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4009
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4015
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4016
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4011
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4012
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4011
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4013
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4014
+Send Create Context ACK, the contextId is: -429459248and the RequestId is:48
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4003
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4005
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4010
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4016
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4017
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4015
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4013
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4008
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4001
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4010
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.18.1, Port: 4014
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4002
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4007
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4017
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4006
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4009
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4004
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4012
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4013
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4011
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4014
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4015
+The request Id in the Orchestrator is : 49
+The ueAppID in the Orchestrator- StartMecApp- is : 2097
+Send Create Context ACK, the contextId is: -429459247and the RequestId is:49
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4016
+The request Id in the Orchestrator is : 50
+The ueAppID in the Orchestrator- StartMecApp- is : 4541
+Send Create Context ACK, the contextId is: -429459246and the RequestId is:50
+The request Id in the Orchestrator is : 51
+The ueAppID in the Orchestrator- StartMecApp- is : 2877
+Send Create Context ACK, the contextId is: -429459245and the RequestId is:51
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4018
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4017
+The request Id in the Orchestrator is : 52
+The ueAppID in the Orchestrator- StartMecApp- is : 1421
+Send Create Context ACK, the contextId is: -429459244and the RequestId is:52
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4018
+The request Id in the Orchestrator is : 53
+The ueAppID in the Orchestrator- StartMecApp- is : 5321
+The request Id in the Orchestrator is : 54
+The ueAppID in the Orchestrator- StartMecApp- is : 1993
+Send Create Context ACK, the contextId is: -429459243and the RequestId is:53
+The request Id in the Orchestrator is : 55
+The ueAppID in the Orchestrator- StartMecApp- is : 3137
+Send Create Context ACK, the contextId is: -429459242and the RequestId is:54
+Send Create Context ACK, the contextId is: -429459241and the RequestId is:55
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4019
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4019
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4020
+The request Id in the Orchestrator is : 56
+The ueAppID in the Orchestrator- StartMecApp- is : 6413
+The request Id in the Orchestrator is : 57
+The ueAppID in the Orchestrator- StartMecApp- is : 5373
+The request Id in the Orchestrator is : 58
+The ueAppID in the Orchestrator- StartMecApp- is : 2045
+The request Id in the Orchestrator is : 59
+The ueAppID in the Orchestrator- StartMecApp- is : 6101
+Send Create Context ACK, the contextId is: -429459240and the RequestId is:56
+The request Id in the Orchestrator is : 60
+The ueAppID in the Orchestrator- StartMecApp- is : 4385
+Send Create Context ACK, the contextId is: -429459239and the RequestId is:57
+Send Create Context ACK, the contextId is: -429459238and the RequestId is:58
+Send Create Context ACK, the contextId is: -429459237and the RequestId is:59
+The request Id in the Orchestrator is : 61
+The ueAppID in the Orchestrator- StartMecApp- is : 4437
+Send Create Context ACK, the contextId is: -429459236and the RequestId is:60
+Send Create Context ACK, the contextId is: -429459235and the RequestId is:61
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4020
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4022
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4021
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4022
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.19.1, Port: 4021
+UESafetyApp::sendCircleNotificationSubscription() - Subscription Message sent to the MEC app. Address: 192.168.20.1, Port: 4023

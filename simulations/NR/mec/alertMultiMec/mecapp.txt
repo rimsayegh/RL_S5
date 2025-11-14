@@ -1641,3 +1641,481 @@ MECSafetyApp - sending to address: 10.0.0.13 port: 4000
 MECSafetyApp - sending to address: 10.0.0.13 port: 4000
 MECSafetyApp - sending to address: 10.0.0.13 port: 4000
 MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+Teeeesssssttttttt at: 2.014767789817
+Teeeesssssttttttt at: 2.014771873039
+Teeeesssssttttttt at: 2.016016050856
+Teeeesssssttttttt at: 2.016031357189
+Teeeesssssttttttt at: 2.016256446055
+Teeeesssssttttttt at: 2.01626532205
+Teeeesssssttttttt at: 2.017004264994
+Teeeesssssttttttt at: 2.017262228917
+Teeeesssssttttttt at: 2.017551585395
+Teeeesssssttttttt at: 2.017758966383
+Teeeesssssttttttt at: 2.017763263379
+Teeeesssssttttttt at: 2.017785801322
+Teeeesssssttttttt at: 2.017816496912
+Teeeesssssttttttt at: 2.018014294684
+Teeeesssssttttttt at: 2.018019791171
+Teeeesssssttttttt at: 2.018256947454
+Teeeesssssttttttt at: 2.018512548742
+Teeeesssssttttttt at: 2.018519657881
+Teeeesssssttttttt at: 2.01852258392
+Teeeesssssttttttt at: 2.018763602628
+Teeeesssssttttttt at: 2.019001561569
+Teeeesssssttttttt at: 2.019005207534
+Teeeesssssttttttt at: 2.019026846382
+Teeeesssssttttttt at: 2.01902820781
+Teeeesssssttttttt at: 2.019032501969
+Teeeesssssttttttt at: 2.019036770566
+Teeeesssssttttttt at: 2.019756136975
+Teeeesssssttttttt at: 2.019767275402
+Teeeesssssttttttt at: 2.020013604493
+Teeeesssssttttttt at: 2.020261947503
+Teeeesssssttttttt at: 2.020279065707
+Teeeesssssttttttt at: 2.02028937379
+Teeeesssssttttttt at: 2.020300881671
+Teeeesssssttttttt at: 2.020302062563
+Teeeesssssttttttt at: 2.021009313264
+Teeeesssssttttttt at: 2.021551104448
+Teeeesssssttttttt at: 2.021554748933
+Teeeesssssttttttt at: 2.021556351773
+Teeeesssssttttttt at: 2.021560544098
+Teeeesssssttttttt at: 2.021762138114
+Teeeesssssttttttt at: 2.021764301692
+Teeeesssssttttttt at: 2.022009153448
+Teeeesssssttttttt at: 2.022019231828
+Teeeesssssttttttt at: 2.022777802264
+ Scheduling stop message at: 2.023
+ Scheduling stop message at: 2.023
+Teeeesssssttttttt at: 2.02308876639
+Teeeesssssttttttt at: 2.024005032984
+Teeeesssssttttttt at: 2.024262353562
+ Scheduling stop message at: 2.0245
+ Scheduling stop message at: 2.0245
+MECSafetyApp - Received message from UEs: 1057 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+Teeeesssssttttttt at: 2.025503822093
+ Scheduling stop message at: 2.02575
+ Scheduling stop message at: 2.02575
+ Scheduling stop message at: 2.02575
+ Scheduling stop message at: 2.026
+ Scheduling stop message at: 2.026
+ Scheduling stop message at: 2.026
+ Scheduling stop message at: 2.026
+ Scheduling stop message at: 2.02625
+ Scheduling stop message at: 2.02625
+ Scheduling stop message at: 2.0265
+ Scheduling stop message at: 2.02675
+ Scheduling stop message at: 2.02675
+ Scheduling stop message at: 2.027
+ Scheduling stop message at: 2.027
+ Scheduling stop message at: 2.02725
+Teeeesssssttttttt at: 2.027509554082
+MECSafetyApp - Received message from UEs: 4957 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 5113 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 4229 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 1473 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+ Scheduling stop message at: 2.02825
+ Scheduling stop message at: 2.02825
+ Scheduling stop message at: 2.0285
+ Scheduling stop message at: 2.02875
+ Scheduling stop message at: 2.02875
+ Scheduling stop message at: 2.02875
+ Scheduling stop message at: 2.02875
+MECSafetyApp - Received message from UEs: 2773 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+MECSafetyApp - Received message from UEs: 5529 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+ Scheduling stop message at: 2.0295
+MECSafetyApp - Received message from UEs: 3865 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+ Scheduling stop message at: 2.02975
+ Scheduling stop message at: 2.02975
+ Scheduling stop message at: 2.02975
+MECSafetyApp - Received message from UEs: 4177 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 797 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+ Scheduling stop message at: 2.03
+ Scheduling stop message at: 2.03
+ Scheduling stop message at: 2.03
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.030037984389
+ Scheduling stop message at: 2.03025
+ Scheduling stop message at: 2.03025
+MECSafetyApp - Received message from UEs: 6621 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 2253 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+ Scheduling stop message at: 2.03075
+MECSafetyApp - Received message from UEs: 4645 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+ Scheduling stop message at: 2.031
+ Scheduling stop message at: 2.031
+MECSafetyApp - Received message from UEs: 4021 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+ Scheduling stop message at: 2.03125
+ Scheduling stop message at: 2.0315
+ Scheduling stop message at: 2.0315
+ Scheduling stop message at: 2.0315
+MECSafetyApp - Received message from UEs: 1161 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+ Scheduling stop message at: 2.03175
+MECSafetyApp - Received message from UEs: 2617 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+MECSafetyApp - Received message from UEs: 5425 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 4593 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+ Scheduling stop message at: 2.03275
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.032767806462
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.032787277405
+MECSafetyApp - Received message from UEs: 3293 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.033015404345
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.033023146455
+MECSafetyApp - Received message from UEs: 6153 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 2669 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+MECSafetyApp - Received message from UEs: 6205 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 5217 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 5633 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+ Scheduling stop message at: 2.03375
+MECSafetyApp - Received message from UEs: 4697 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 1525 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+MECSafetyApp - Received message from UEs: 1577 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.033772025877
+ Scheduling stop message at: 2.034
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.034011927481
+ Scheduling stop message at: 2.03425
+MECSafetyApp - Received message from UEs: 3397 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+MECSafetyApp - Received message from UEs: 6829 and the mecHost is: (omnetpp::cModule)mecHost1 id=134
+The centerX: 2600
+MECSafetyApp - Received message from UEs: 3033 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.034508858072
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.034756282084
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.034771697939
+MECSafetyApp - Received message from UEs: 2409 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+ Scheduling stop message at: 2.03525
+MECSafetyApp - Received message from UEs: 1681 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.035273369096
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.035558111883
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.035766180987
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.036013668611
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.036534183489
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.036808743041
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.037023756799
+ Scheduling stop message at: 2.03725
+MECSafetyApp - Received message from UEs: 3761 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.037342582605
+MECSafetyApp - Received message from UEs: 2825 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038037608948
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038262827555
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038287728991
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038310412939
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038517357471
+Teeeesssssttttttt at: 2.038519129471
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038773032999
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038793080546
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.038801291905
+MECSafetyApp - Received message from UEs: 2929 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.039262641051
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.039527532372
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.039551209143
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.040014982564
+MECSafetyApp - Received message from UEs: 3605 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.040271466028
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.042278481101
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.042786878703
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.044039331044
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 2.045270437306
+Teeeesssssttttttt at: 4.64977967101
+ Scheduling stop message at: 4.6595
+MECSafetyApp - Received message from UEs: 2097 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 4.668011452792
+Teeeesssssttttttt at: 5.014753147291
+Teeeesssssttttttt at: 5.017779923094
+ Scheduling stop message at: 5.026
+ Scheduling stop message at: 5.026
+MECSafetyApp - Received message from UEs: 2877 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 5.03302626415
+Teeeesssssttttttt at: 5.639787392129
+ Scheduling stop message at: 5.6495
+MECSafetyApp - Received message from UEs: 1421 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+Teeeesssssttttttt at: 5.652766146111
+Teeeesssssttttttt at: 5.654517916519
+Teeeesssssttttttt at: 5.655260417357
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 5.656524870149
+ Scheduling stop message at: 5.6625
+ Scheduling stop message at: 5.66275
+ Scheduling stop message at: 5.665
+MECSafetyApp - Received message from UEs: 1993 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+MECSafetyApp - Received message from UEs: 3137 and the mecHost is: (omnetpp::cModule)mecHost3 id=136
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 5.674279975367
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 5.678011709698
+Teeeesssssttttttt at: 6.013301806484
+Teeeesssssttttttt at: 6.014770933203
+Teeeesssssttttttt at: 6.014776634245
+Teeeesssssttttttt at: 6.01477964544
+Teeeesssssttttttt at: 6.016257493524
+Teeeesssssttttttt at: 6.017765218181
+ Scheduling stop message at: 6.0215
+MECSafetyApp - Received message from UEs: 6413 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+ Scheduling stop message at: 6.0245
+ Scheduling stop message at: 6.0245
+ Scheduling stop message at: 6.0245
+ Scheduling stop message at: 6.026
+ Scheduling stop message at: 6.0275
+MECSafetyApp - Received message from UEs: 4385 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2600
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 6.02851986933
+MECSafetyApp - Received message from UEs: 2045 and the mecHost is: (omnetpp::cModule)mecHost2 id=135
+The centerX: 2300
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 6.033096725413
+The notifyURL: example.com/notification/1234
+The clientUri_: /notification/1234
+Teeeesssssttttttt at: 6.034517740621
+MECSafetyApp - sending to address: 10.0.0.91 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.99 port: 4000
+MECSafetyApp - sending to address: 10.0.0.41 port: 4000
+MECSafetyApp - sending to address: 10.0.0.60 port: 4000
+MECSafetyApp - sending to address: 10.0.0.42 port: 4000
+MECSafetyApp - sending to address: 10.0.0.81 port: 4000
+MECSafetyApp - sending to address: 10.0.0.68 port: 4000
+MECSafetyApp - sending to address: 10.0.0.110 port: 4000
+MECSafetyApp - sending to address: 10.0.0.71 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.110 port: 4000
+MECSafetyApp - sending to address: 10.0.0.118 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.42 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.110 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.54 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.45 port: 4000
+MECSafetyApp - sending to address: 10.0.0.56 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.81 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.63 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.110 port: 4000
+MECSafetyApp - sending to address: 10.0.0.65 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.54 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.65 port: 4000
+MECSafetyApp - sending to address: 10.0.0.6 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.6 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.21 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.6 port: 4000
+MECSafetyApp - sending to address: 10.0.0.6 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.54 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.6 port: 4000
+MECSafetyApp - sending to address: 10.0.0.37 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.42 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.81 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.110 port: 4000
+MECSafetyApp - sending to address: 10.0.0.47 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.21 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.49 port: 4000
+MECSafetyApp - sending to address: 10.0.0.23 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.99 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.20 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.54 port: 4000
+MECSafetyApp - sending to address: 10.0.0.46 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.19 port: 4000
+MECSafetyApp - sending to address: 10.0.0.13 port: 4000
+MECSafetyApp - sending to address: 10.0.0.31 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.34 port: 4000
+MECSafetyApp - sending to address: 10.0.0.18 port: 4000

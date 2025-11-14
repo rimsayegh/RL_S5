@@ -230,3 +230,171 @@ The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
 The minimum distance between vehicle and MEC host is : 1050.0000000000 units
 The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
 The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 1050.0000000000
+The minimum distance between vehicle and MEC host is : 1050.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 4135.5168963504
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2258.8713996153
+The minimum distance between vehicle and MEC host is : 2258.8713996153 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2236.0679774998
+The minimum distance between vehicle and MEC host is : 2236.0679774998 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2236.0679774998
+The minimum distance between vehicle and MEC host is : 2236.0679774998 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2236.0679774998
+The minimum distance between vehicle and MEC host is : 2236.0679774998 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2236.0679774998
+The minimum distance between vehicle and MEC host is : 2236.0679774998 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost2 id=135 with distance: 2236.0679774998
+The minimum distance between vehicle and MEC host is : 2236.0679774998 units
+The mecHost : (omnetpp::cModule)mecHost1 id=134 with distance: 4123.1056256177
+The mecHost : (omnetpp::cModule)mecHost3 id=136 with distance: 1000.0000000000
+The minimum distance between vehicle and MEC host is : 1000.0000000000 units
